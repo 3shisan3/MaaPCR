@@ -1,0 +1,37 @@
+{
+    "LogStart": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "Log",
+        "custom_action_param": {
+            "level": "info",
+            "message": "MaaPCR task started"
+        }
+    },
+    "Noop": {
+        "recognition": "DirectHit",
+        "action": "DoNothing"
+    },
+    "ClosePopup": {
+        "recognition": "TemplateMatch",
+        "template": "common/close.png",
+        "roi": [
+            900,
+            40,
+            120,
+            120
+        ],
+        "action": "Click"
+    },
+    "Back": {
+        "recognition": "TemplateMatch",
+        "template": "common/back.png",
+        "roi": [
+            0,
+            0,
+            160,
+            120
+        ],
+        "action": "Click"
+    }
+}

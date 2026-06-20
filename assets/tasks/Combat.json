@@ -1,0 +1,21 @@
+{
+    "task": [
+        {
+            "name": "SweepStage",
+            "label": "扫荡关卡",
+            "entry": "PCRSweepStageMain",
+            "group": [
+                "combat"
+            ]
+        }
+    ],
+    "PCRSweepStageMain": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "PCRSweep",
+        "custom_action_param": {
+            "stage": "",
+            "times": 3
+        }
+    }
+}

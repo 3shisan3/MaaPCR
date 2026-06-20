@@ -1,0 +1,27 @@
+{
+    "task": [
+        {
+            "name": "DailyFull",
+            "label": "完整日常",
+            "entry": "PCRDailyFullMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+    "PCRDailyFullMain": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "SubTask",
+        "custom_action_param": {
+            "sub": [
+                "StartGame",
+                "DailyReward",
+                "ShopBuy",
+                "SweepStage"
+            ],
+            "continue": true,
+            "strict": false
+        }
+    }
+}

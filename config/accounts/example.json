@@ -1,0 +1,11 @@
+{
+    "account_id": "example",
+    "name": "示例账号",
+    "server": "CN",
+    "username": "",
+    "password": "",
+    "daily": {
+        "enabled": true,
+        "sweep_times": 3
+    }
+}

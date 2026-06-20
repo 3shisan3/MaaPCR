@@ -1,0 +1,25 @@
+{
+    "task": [
+        {
+            "name": "DailyReward",
+            "label": "领取日常奖励",
+            "entry": "PCRDailyRewardMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+    "PCRDailyRewardMain": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "PCRDailyReward",
+        "custom_action_param": {
+            "max_attempts": 10,
+            "types": [
+                "mission",
+                "mail",
+                "present"
+            ]
+        }
+    }
+}

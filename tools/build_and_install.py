@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""构建 MaaPCR：C++ Agent + Python 工具层 + 多客户端安装目录。
+
+支持产物：
+- install/：基础 ProjectInterface 目录，可由 MaaX 手动加载。
+- install-mxu/：MXU 单文件客户端目录，双击 MaaPCR.exe 启动 GUI。
+- install-cli/：MaaPiCli 风格目录，预留给命令行版本。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / "build"
+INSTALL = ROOT / "install"
+INSTALL_MXU = ROOT / "install-mxu"
+INSTALL_CLI = ROOT / "install-cli"
+
+
+def run(cmd: list[str], cwd: Path | None = None) -> None:
+    print("$", " ".join(str(x) for x in cmd))
+    subprocess.run(cmd, cwd=cwd, check=True)
+
+
+def copytree(src: Path, dst: Path) -> None:
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst)
+
+
+def ensure_clean_dir(path: Path) -> None:
+    if path.exists():
+        shutil.rmtree(path)
+    path.mkdir(parents=True)
+
+
+def detect_maadeps_triplet() -> str:
+    machine = platform.machine().lower()
+    if machine in {"arm64", "aarch64"}:
+        arch = "arm64"
+    elif machine in {"x86", "i386", "i686"}:
+        arch = "x86"
+    else:
+        arch = "x64"
+
+    system = platform.system().lower()
+    if system == "windows":
+        os_name = "windows"
+    elif system == "darwin":
+        os_name = "osx"
+    elif system == "linux":
+        os_name = "linux"
+    else:
+        os_name = system
+
+    return f"maa-{arch}-{os_name}"
+
+
+def detect_maadeps_prefix() -> Path | None:
+    installed = ROOT / "third_party" / "MaaFramework" / "source" / "MaaUtils" / "MaaDeps" / "vcpkg" / "installed"
+    if not installed.exists():
+        return None
+    preferred = installed / detect_maadeps_triplet()
+    if preferred.exists():
+        return preferred
+    candidates = [p for p in installed.iterdir() if p.is_dir()]
+    return candidates[0] if candidates else None
+
+
+def build_cpp_agent(maafw_install: Path, generator: str | None, config: str) -> Path:
+    build_dir = BUILD / "cpp-agent"
+    build_dir.mkdir(parents=True, exist_ok=True)
+    configure = ["cmake", "-S", str(ROOT), "-B", str(build_dir), f"-DMAAFW_INSTALL={maafw_install}"]
+    maadeps_prefix = detect_maadeps_prefix()
+    if maadeps_prefix:
+        configure.append(f"-DCMAKE_PREFIX_PATH={maadeps_prefix};{maafw_install}")
+    if generator:
+        configure.extend(["-G", generator])
+    run(configure)
+    run(["cmake", "--build", str(build_dir), "--config", config])
+
+    exe_name = "cpp-agent.exe" if os.name == "nt" else "cpp-agent"
+    candidates = list(build_dir.rglob(exe_name))
+    if not candidates:
+        raise FileNotFoundError(f"cpp-agent build output not found under {build_dir}")
+    return candidates[0]
+
+
+def copy_common_project_files(dst: Path) -> None:
+    assets = ROOT / "assets"
+    shutil.copy2(assets / "interface.json", dst / "interface.json")
+    copytree(assets / "resource", dst / "resource")
+    copytree(assets / "tasks", dst / "tasks")
+    if (assets / "logo.png").exists():
+        shutil.copy2(assets / "logo.png", dst / "logo.png")
+    if (ROOT / "README.md").exists():
+        shutil.copy2(ROOT / "README.md", dst / "README.md")
+    if (ROOT / "LICENSE").exists():
+        shutil.copy2(ROOT / "LICENSE", dst / "LICENSE")
+    if (ROOT / "config").exists():
+        copytree(ROOT / "config", dst / "config")
+    python_tools = ROOT / "agent" / "python-tools"
+    if python_tools.exists():
+        copytree(python_tools, dst / "python-tools")
+
+
+def update_interface_for_build(dst: Path, version: str, title: str | None = None, mirrorchyan_rid: str | None = None) -> None:
+    interface_path = dst / "interface.json"
+    data = json.loads(interface_path.read_text(encoding="utf-8"))
+    data["version"] = version
+    if title:
+        data["title"] = title
+    if mirrorchyan_rid:
+        data["mirrorchyan_rid"] = mirrorchyan_rid
+    interface_path.write_text(json.dumps(data, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
+
+
+def detect_deps_maafw() -> Path | None:
+    deps = ROOT / "deps"
+    if (deps / "bin").exists() and (deps / "share" / "MaaAgentBinary").exists():
+        return deps
+    return None
+
+
+def install_maafw_to(dst: Path, maafw_install: Path) -> None:
+    bin_dir = maafw_install / "bin"
+    share_agent = maafw_install / "share" / "MaaAgentBinary"
+    if not bin_dir.exists():
+        raise FileNotFoundError(f"MaaFramework bin directory not found: {bin_dir}")
+    maafw_dir = dst / "maafw"
+    maafw_dir.mkdir(parents=True, exist_ok=True)
+    for item in bin_dir.iterdir():
+        target = maafw_dir / item.name
+        if item.is_dir():
+            copytree(item, target)
+        else:
+            shutil.copy2(item, target)
+    if share_agent.exists():
+        copytree(share_agent, maafw_dir / "MaaAgentBinary")
+
+
+def detect_deps_mxu() -> Path | None:
+    mxu_dir = ROOT / "deps" / "mxu"
+    if os.name == "nt" and (mxu_dir / "mxu.exe").exists():
+        return mxu_dir
+    if os.name != "nt" and (mxu_dir / "mxu").exists():
+        return mxu_dir
+    return None
+
+
+def build_mxu_from_source(config: str) -> Path | None:
+    mxu_root = ROOT / "third_party" / "MXU"
+    if not (mxu_root / "package.json").exists():
+        return None
+    run(["pnpm", "install"], cwd=mxu_root)
+    run(["pnpm", "tauri", "build"], cwd=mxu_root)
+    exe_name = "mxu.exe" if os.name == "nt" else "mxu"
+    candidates = list((mxu_root / "src-tauri" / "target").rglob(exe_name))
+    if not candidates:
+        raise FileNotFoundError("MXU build output not found")
+    return candidates[0]
+
+
+def install_mxu_executable(dst: Path, mxu_path: Path | None, build_from_source: bool, config: str) -> bool:
+    executable = mxu_path
+    if executable is None:
+        deps = detect_deps_mxu()
+        if deps:
+            executable = deps / ("mxu.exe" if os.name == "nt" else "mxu")
+    if executable is None and build_from_source:
+        executable = build_mxu_from_source(config)
+    if executable is None or not executable.exists():
+        return False
+    target = dst / ("MaaPCR.exe" if os.name == "nt" else "MaaPCR")
+    shutil.copy2(executable, target)
+    return True
+
+
+def install_basic(cpp_agent: Path, maafw_install: Path, version: str) -> None:
+    ensure_clean_dir(INSTALL)
+    (INSTALL / "agent").mkdir()
+    copy_common_project_files(INSTALL)
+    shutil.copy2(cpp_agent, INSTALL / "agent" / cpp_agent.name)
+    install_maafw_to(INSTALL, maafw_install)
+    update_interface_for_build(INSTALL, version, title=f"MaaPCR {version}")
+
+
+def install_mxu(cpp_agent: Path, maafw_install: Path, version: str, mxu_path: Path | None, build_mxu: bool, config: str) -> bool:
+    ensure_clean_dir(INSTALL_MXU)
+    (INSTALL_MXU / "agent").mkdir()
+    copy_common_project_files(INSTALL_MXU)
+    shutil.copy2(cpp_agent, INSTALL_MXU / "agent" / cpp_agent.name)
+    install_maafw_to(INSTALL_MXU, maafw_install)
+    update_interface_for_build(INSTALL_MXU, version, title=f"MaaPCR {version}", mirrorchyan_rid="MaaPCR-MXU")
+    return install_mxu_executable(INSTALL_MXU, mxu_path, build_mxu, config)
+
+
+def install_cli(cpp_agent: Path, maafw_install: Path, version: str) -> None:
+    ensure_clean_dir(INSTALL_CLI)
+    (INSTALL_CLI / "agent").mkdir()
+    copy_common_project_files(INSTALL_CLI)
+    shutil.copy2(cpp_agent, INSTALL_CLI / "agent" / cpp_agent.name)
+    install_maafw_to(INSTALL_CLI, maafw_install)
+    update_interface_for_build(INSTALL_CLI, version, title=f"MaaPCR {version} CLI")
+
+
+def explain_maafw_source(maafw_source: Path) -> None:
+    if not (maafw_source / "CMakeLists.txt").exists():
+        raise FileNotFoundError(f"MaaFramework source root invalid: {maafw_source}")
+    print("MaaFramework source detected:", maafw_source)
+    print("Build MaaFramework first, then rerun this script with --maafw-install <install-dir> or populate deps/.")
+    print("Expected MaaFramework install shape: <install-dir>/bin, <install-dir>/lib and <install-dir>/share/MaaAgentBinary")
+    print("Platform:", platform.platform())
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--maafw-install", type=Path, help="Built MaaFramework install directory containing bin/, lib/ and share/")
+    parser.add_argument("--maafw-source", type=Path, default=ROOT / "third_party" / "MaaFramework")
+    parser.add_argument("--mxu-install", type=Path, help="MXU executable or directory containing mxu(.exe)")
+    parser.add_argument("--build-mxu", action="store_true", help="Build MXU from third_party/MXU source if deps/mxu is not available")
+    parser.add_argument("--generator", help="CMake generator, e.g. Ninja or Visual Studio 17 2022")
+    parser.add_argument("--config", default="Release")
+    parser.add_argument("--version", default="v0.1.0-dev")
+    parser.add_argument("--skip-mxu", action="store_true")
+    parser.add_argument("--skip-cli", action="store_true")
+    args = parser.parse_args()
+
+    maafw_install = args.maafw_install.resolve() if args.maafw_install else detect_deps_maafw()
+    if not maafw_install:
+        if args.maafw_source.exists():
+            explain_maafw_source(args.maafw_source.resolve())
+        else:
+            print("No MaaFramework runtime installed. Put MaaFramework release files into deps/ or pass --maafw-install.")
+        raise SystemExit(2)
+
+    mxu_path = None
+    if args.mxu_install:
+        mxu_candidate = args.mxu_install.resolve()
+        if mxu_candidate.is_dir():
+            mxu_path = mxu_candidate / ("mxu.exe" if os.name == "nt" else "mxu")
+        else:
+            mxu_path = mxu_candidate
+
+    cpp_agent = build_cpp_agent(maafw_install, args.generator, args.config)
+    install_basic(cpp_agent, maafw_install, args.version)
+
+    if not args.skip_mxu:
+        installed = install_mxu(cpp_agent, maafw_install, args.version, mxu_path, args.build_mxu, args.config)
+        if installed:
+            print("MXU layout generated:", INSTALL_MXU)
+        else:
+            print("MXU executable not found. Put it in deps/mxu, pass --mxu-install, or use --build-mxu.")
+
+    if not args.skip_cli:
+        install_cli(cpp_agent, maafw_install, args.version)
+        print("CLI layout generated:", INSTALL_CLI)
+
+    print("Basic layout generated:", INSTALL)
+
+
+if __name__ == "__main__":
+    main()

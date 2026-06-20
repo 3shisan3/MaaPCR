@@ -1,0 +1,48 @@
+# Build and install outputs
+build/
+out/
+install/
+install-*/
+
+# Runtime outputs
+logs/
+debug/
+cache/
+
+# MaaFramework/MXU runtime drops; keep README placeholders
+/deps/**
+!/deps/
+!/deps/README.md
+!/deps/mxu/
+!/deps/mxu/README.md
+
+# Binaries and symbols
+*.exe
+*.dll
+*.so
+*.dylib
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.obj
+*.o
+*.a
+
+# CMake/IDE generated
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+.vs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node/Rust generated if MXU is built from source
+node_modules/
+dist/
+target/

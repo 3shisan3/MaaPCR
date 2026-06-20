@@ -1,0 +1,21 @@
+{
+    "task": [
+        {
+            "name": "ShopBuy",
+            "label": "商店购买",
+            "entry": "PCRShopBuyMain",
+            "group": [
+                "shop"
+            ]
+        }
+    ],
+    "PCRShopBuyMain": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "PCRShopBuy",
+        "custom_action_param": {
+            "shop_type": "normal",
+            "auto_refresh": false
+        }
+    }
+}

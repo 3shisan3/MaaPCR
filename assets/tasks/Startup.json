@@ -1,0 +1,20 @@
+{
+    "task": [
+        {
+            "name": "StartGame",
+            "label": "启动游戏",
+            "entry": "PCRStartGame",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+    "PCRStartGame": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "PCRLogin",
+        "custom_action_param": {
+            "account_id": ""
+        }
+    }
+}

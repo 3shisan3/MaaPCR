@@ -1,0 +1,74 @@
+{
+    "interface_version": 2,
+    "name": "MaaPCR",
+    "description": "Princess Connect Re:Dive automation based on MaaFramework",
+    "version": "v0.1.0-dev",
+    "contact": "README.md",
+    "license": "LICENSE",
+    "welcome": "README.md",
+    "icon": "logo.png",
+    "controller": [
+        {
+            "name": "ADB",
+            "label": "Android / Emulator",
+            "type": "Adb"
+        },
+        {
+            "name": "Win32-Window",
+            "label": "PC Window",
+            "type": "Win32",
+            "win32": {
+                "class_regex": ".*",
+                "window_regex": ".*(Princess|公主连结|公主連結|プリンセス).*",
+                "screencap": "PrintWindow",
+                "mouse": "SendMessageWithWindowPos",
+                "keyboard": "PostMessage"
+            },
+            "permission_required": true
+        }
+    ],
+    "resource": [
+        {
+            "name": "CN",
+            "label": "官服 / B服",
+            "path": [
+                "./resource"
+            ],
+            "controller": [
+                "ADB",
+                "Win32-Window"
+            ]
+        }
+    ],
+    "agent": [
+        {
+            "child_exec": "agent/cpp-agent",
+            "child_args": []
+        }
+    ],
+    "group": [
+        {
+            "name": "daily",
+            "label": "日常任务",
+            "default_expand": true
+        },
+        {
+            "name": "combat",
+            "label": "战斗相关",
+            "default_expand": true
+        },
+        {
+            "name": "shop",
+            "label": "商店",
+            "default_expand": true
+        }
+    ],
+    "task": [],
+    "import": [
+        "tasks/Startup.json",
+        "tasks/DailyReward.json",
+        "tasks/Combat.json",
+        "tasks/Shop.json",
+        "tasks/preset/DailyFull.json"
+    ]
+}

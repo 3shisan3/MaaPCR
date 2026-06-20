@@ -1,0 +1,8 @@
+[submodule "third_party/MaaFramework"]
+	path = third_party/MaaFramework
+	url = git@github.com:MaaXYZ/MaaFramework.git
+	branch = main
+[submodule "third_party/MXU"]
+	path = third_party/MXU
+	url = https://github.com/MistEO/MXU.git
+	branch = main
