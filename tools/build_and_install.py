@@ -15,6 +15,9 @@ import os
 import platform
 import shutil
 import subprocess
+import tarfile
+import urllib.request
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +25,8 @@ BUILD = ROOT / "build"
 INSTALL = ROOT / "install"
 INSTALL_MXU = ROOT / "install-mxu"
 INSTALL_CLI = ROOT / "install-cli"
+MXU_RELEASE_REPO = "MistEO/MXU"
+MXU_RELEASE_DOWNLOAD = BUILD / "downloads" / "mxu"
 
 
 def run(cmd: list[str], cwd: Path | None = None) -> None:
@@ -77,7 +82,15 @@ def detect_maadeps_prefix() -> Path | None:
 def build_cpp_agent(maafw_install: Path, generator: str | None, config: str) -> Path:
     build_dir = BUILD / "cpp-agent"
     build_dir.mkdir(parents=True, exist_ok=True)
-    configure = ["cmake", "-S", str(ROOT), "-B", str(build_dir), f"-DMAAFW_INSTALL={maafw_install}"]
+    configure = [
+        "cmake",
+        "-S",
+        str(ROOT),
+        "-B",
+        str(build_dir),
+        f"-DMAAPCR_MAAFW_INSTALL={maafw_install}",
+        "-DMAAPCR_BUILD_MAAFW=OFF",
+    ]
     maadeps_prefix = detect_maadeps_prefix()
     if maadeps_prefix:
         configure.append(f"-DCMAKE_PREFIX_PATH={maadeps_prefix};{maafw_install}")
@@ -155,27 +168,124 @@ def detect_deps_mxu() -> Path | None:
     return None
 
 
+def mxu_exe_name() -> str:
+    return "mxu.exe" if os.name == "nt" else "mxu"
+
+
+def detect_mxu_release_asset() -> tuple[str, str]:
+    machine = platform.machine().lower()
+    if machine in {"arm64", "aarch64"}:
+        arch = "aarch64"
+    elif machine in {"amd64", "x86_64", "x64"}:
+        arch = "x86_64"
+    else:
+        raise RuntimeError(f"Unsupported MXU release architecture: {machine}")
+
+    system = platform.system().lower()
+    if system == "windows":
+        os_name = "win"
+        suffix = ".zip"
+    elif system == "darwin":
+        os_name = "macos"
+        suffix = ".tar.gz"
+    elif system == "linux":
+        os_name = "linux"
+        suffix = ".tar.gz"
+    else:
+        raise RuntimeError(f"Unsupported MXU release system: {system}")
+
+    return f"MXU-{os_name}-{arch}-", suffix
+
+
+def download_file(url: str, dst: Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        print("Reusing downloaded MXU release:", dst)
+        return
+    print("Downloading MXU release:", url)
+    urllib.request.urlretrieve(url, dst)
+
+
+def extract_archive(src: Path, dst: Path) -> None:
+    ensure_clean_dir(dst)
+    if src.suffix == ".zip":
+        with zipfile.ZipFile(src) as archive:
+            archive.extractall(dst)
+    elif src.name.endswith(".tar.gz"):
+        with tarfile.open(src, "r:gz") as archive:
+            archive.extractall(dst)
+    else:
+        raise RuntimeError(f"Unsupported MXU release archive: {src}")
+
+
+def download_mxu_release() -> Path | None:
+    prefix, suffix = detect_mxu_release_asset()
+    api_url = f"https://api.github.com/repos/{MXU_RELEASE_REPO}/releases/latest"
+    print("Fetching latest MXU release:", api_url)
+    with urllib.request.urlopen(api_url) as response:
+        release = json.loads(response.read().decode("utf-8"))
+
+    asset = next(
+        (
+            item
+            for item in release.get("assets", [])
+            if item.get("name", "").startswith(prefix) and item.get("name", "").endswith(suffix)
+        ),
+        None,
+    )
+    if not asset:
+        names = ", ".join(item.get("name", "") for item in release.get("assets", []))
+        raise FileNotFoundError(f"No MXU release asset matching {prefix}*{suffix}. Available assets: {names}")
+
+    archive_path = MXU_RELEASE_DOWNLOAD / asset["name"]
+    download_file(asset["browser_download_url"], archive_path)
+    extract_dir = MXU_RELEASE_DOWNLOAD / archive_path.stem.replace(".tar", "")
+    extract_archive(archive_path, extract_dir)
+
+    candidates = list(extract_dir.rglob(mxu_exe_name()))
+    if not candidates:
+        raise FileNotFoundError(f"MXU executable not found in downloaded release: {archive_path}")
+    return candidates[0]
+
+
+def mxu_source_toolchain_available() -> bool:
+    for tool in ["pnpm", "cargo"]:
+        if shutil.which(tool) is None:
+            print(f"MXU source build tool not found: {tool}")
+            return False
+    return True
+
+
 def build_mxu_from_source(config: str) -> Path | None:
     mxu_root = ROOT / "third_party" / "MXU"
     if not (mxu_root / "package.json").exists():
         return None
+    if not mxu_source_toolchain_available():
+        return None
     run(["pnpm", "install"], cwd=mxu_root)
     run(["pnpm", "tauri", "build"], cwd=mxu_root)
-    exe_name = "mxu.exe" if os.name == "nt" else "mxu"
-    candidates = list((mxu_root / "src-tauri" / "target").rglob(exe_name))
+    candidates = list((mxu_root / "src-tauri" / "target").rglob(mxu_exe_name()))
     if not candidates:
         raise FileNotFoundError("MXU build output not found")
     return candidates[0]
 
 
-def install_mxu_executable(dst: Path, mxu_path: Path | None, build_from_source: bool, config: str) -> bool:
+def install_mxu_executable(
+    dst: Path,
+    mxu_path: Path | None,
+    build_from_source: bool,
+    download_release: bool,
+    config: str,
+) -> bool:
     executable = mxu_path
     if executable is None:
         deps = detect_deps_mxu()
         if deps:
-            executable = deps / ("mxu.exe" if os.name == "nt" else "mxu")
+            executable = deps / mxu_exe_name()
     if executable is None and build_from_source:
         executable = build_mxu_from_source(config)
+    if executable is None and download_release:
+        executable = download_mxu_release()
     if executable is None or not executable.exists():
         return False
     target = dst / ("MaaPCR.exe" if os.name == "nt" else "MaaPCR")
@@ -192,14 +302,22 @@ def install_basic(cpp_agent: Path, maafw_install: Path, version: str) -> None:
     update_interface_for_build(INSTALL, version, title=f"MaaPCR {version}")
 
 
-def install_mxu(cpp_agent: Path, maafw_install: Path, version: str, mxu_path: Path | None, build_mxu: bool, config: str) -> bool:
+def install_mxu(
+    cpp_agent: Path,
+    maafw_install: Path,
+    version: str,
+    mxu_path: Path | None,
+    build_mxu: bool,
+    download_mxu: bool,
+    config: str,
+) -> bool:
     ensure_clean_dir(INSTALL_MXU)
     (INSTALL_MXU / "agent").mkdir()
     copy_common_project_files(INSTALL_MXU)
     shutil.copy2(cpp_agent, INSTALL_MXU / "agent" / cpp_agent.name)
     install_maafw_to(INSTALL_MXU, maafw_install)
     update_interface_for_build(INSTALL_MXU, version, title=f"MaaPCR {version}", mirrorchyan_rid="MaaPCR-MXU")
-    return install_mxu_executable(INSTALL_MXU, mxu_path, build_mxu, config)
+    return install_mxu_executable(INSTALL_MXU, mxu_path, build_mxu, download_mxu, config)
 
 
 def install_cli(cpp_agent: Path, maafw_install: Path, version: str) -> None:
@@ -226,6 +344,8 @@ def main() -> None:
     parser.add_argument("--maafw-source", type=Path, default=ROOT / "third_party" / "MaaFramework")
     parser.add_argument("--mxu-install", type=Path, help="MXU executable or directory containing mxu(.exe)")
     parser.add_argument("--build-mxu", action="store_true", help="Build MXU from third_party/MXU source if deps/mxu is not available")
+    parser.add_argument("--download-mxu", action="store_true", help="Download the latest MXU release if no local executable is available")
+    parser.add_argument("--no-download-mxu", action="store_true", help="Do not download MXU release as a fallback")
     parser.add_argument("--generator", help="CMake generator, e.g. Ninja or Visual Studio 17 2022")
     parser.add_argument("--config", default="Release")
     parser.add_argument("--version", default="v0.1.0-dev")
@@ -245,19 +365,20 @@ def main() -> None:
     if args.mxu_install:
         mxu_candidate = args.mxu_install.resolve()
         if mxu_candidate.is_dir():
-            mxu_path = mxu_candidate / ("mxu.exe" if os.name == "nt" else "mxu")
+            mxu_path = mxu_candidate / mxu_exe_name()
         else:
             mxu_path = mxu_candidate
+    download_mxu = args.download_mxu or (args.build_mxu and not args.no_download_mxu)
 
     cpp_agent = build_cpp_agent(maafw_install, args.generator, args.config)
     install_basic(cpp_agent, maafw_install, args.version)
 
     if not args.skip_mxu:
-        installed = install_mxu(cpp_agent, maafw_install, args.version, mxu_path, args.build_mxu, args.config)
+        installed = install_mxu(cpp_agent, maafw_install, args.version, mxu_path, args.build_mxu, download_mxu, args.config)
         if installed:
             print("MXU layout generated:", INSTALL_MXU)
         else:
-            print("MXU executable not found. Put it in deps/mxu, pass --mxu-install, or use --build-mxu.")
+            print("MXU executable not found. Put it in deps/mxu, pass --mxu-install, use --build-mxu, or use --download-mxu.")
 
     if not args.skip_cli:
         install_cli(cpp_agent, maafw_install, args.version)

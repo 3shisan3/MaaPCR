@@ -2,7 +2,7 @@
 
 ## 阶段 0：构建环境
 
-目标：生成可被 MaaX 加载的 `install/`。
+目标：生成可被 MaaX/MXU 加载的基础 `install/`，并在提供 MXU 时生成可双击启动的 `install-mxu/MaaPCR.exe`。
 
 步骤：
 
@@ -12,24 +12,32 @@
    .\tools\init_submodules.ps1
    ```
 
-2. 构建 MaaFramework，得到 `<maafw-install>`：
-
-   ```text
-   <maafw-install>/bin
-   <maafw-install>/lib
-   <maafw-install>/share/MaaAgentBinary
-   ```
-
-3. 构建 MaaPCR：
+2. 构建 MaaFramework，得到 `build/maafw-install`：
 
    ```powershell
-   python tools\build_and_install.py --maafw-install <maafw-install>
+   cmake -S . -B build
+   cmake --build build --config Release --target build_maafw
    ```
 
-4. MaaX 加载：
+   该 target 会自动下载 MaaDeps，并生成：
 
    ```text
-   install/interface.json
+   build/maafw-install/bin
+   build/maafw-install/lib
+   build/maafw-install/share/MaaAgentBinary
+   ```
+
+3. 构建 MaaPCR 安装目录：
+
+   ```powershell
+   python tools\build_and_install.py --maafw-install build\maafw-install
+   ```
+
+4. 运行方式：
+
+   ```text
+   MaaX / MXU 手动加载 install/interface.json
+   或在提供 MXU 后双击 install-mxu/MaaPCR.exe
    ```
 
 验收：执行 `DailyFull`，看到 C++ Agent 输出 `PCRLogin/PCRDailyReward/PCRShopBuy/PCRSweep` 日志。
@@ -130,8 +138,9 @@ C++ 侧：`PCRLogin` 只负责账号参数读取/注入，不写长流程。
 
 - 账号配置加密或脱敏；
 - 多账号切换；
-- `install/` 打包；
+- `install/` 基础项目包打包；
+- `install-mxu/` GUI 包打包；
 - CI 构建；
 - 文档完善。
 
-验收：新机器解压后可通过 MaaX 加载运行。
+验收：新机器解压后可通过 MaaX 加载 `install/interface.json`，或在带 MXU 的包中双击 `install-mxu/MaaPCR.exe` 运行。

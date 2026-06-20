@@ -1,39 +1,20 @@
 # MaaPCR 图形界面方案
 
-MaaPCR 当前采用 MaaFramework 通用客户端提供图形界面，而不是从零编写 GUI。
+MaaPCR 当前不自研 GUI。它通过 MaaFramework 通用客户端提供界面，例如 MaaX、MXU、MaaPiCli 或其他兼容 ProjectInterfaceV2 的客户端。
 
-## 1. 参考 M9A 的多界面发布方式
+## 1. 三类安装目录
 
-M9A 发布时会生成多种界面/运行版本：
-
-```text
-install/       # MFAAvalonia 版本
-install-mxu/   # MXU 版本
-install-cli/   # MaaPiCli 命令行版本
-```
-
-M9A 的关键实现方式：
-
-- 下载 MaaFramework release 到 `deps/`；
-- 下载 MFAAvalonia release 到 `MFA/`；
-- 下载 MXU release 到 `MXU/`；
-- 通过不同 install 脚本生成不同产物；
-- MXU 版本将 MaaFramework 运行库复制到 `maafw/`；
-- MXU 版本将 `mxu.exe` 复制并重命名为项目名，例如 `M9A.exe`。
-
-MaaPCR 同步这个思路，但当前主线是：
+当前构建脚本会围绕三种目录组织产物：
 
 ```text
-C++ Agent + MXU GUI + MaaFramework runtime
+install/       # 基础 ProjectInterface 项目包，不包含 GUI exe
+install-mxu/   # MXU GUI 目录，提供 MXU 时包含 MaaPCR.exe
+install-cli/   # MaaPiCli 风格预留目录
 ```
 
-而不是 M9A 的 Python Agent。
+## 2. `install/`：基础项目包
 
-## 2. MaaPCR 当前支持的界面形态
-
-### 2.1 基础 ProjectInterface 目录
-
-构建后生成：
+`install/` 的用途是被外部客户端加载，不是直接双击运行。
 
 ```text
 install/
@@ -42,14 +23,25 @@ install/
 ├── agent/cpp-agent.exe
 ├── resource/
 ├── tasks/
-└── config/
+├── config/
+└── python-tools/
 ```
 
-这个目录可以被 MaaX 手动加载。
+运行关系：
 
-### 2.2 MXU 图形界面目录
+```text
+MaaX / MaaPiCli / MXU
+  -> 加载 install/interface.json
+  -> 读取 install/resource 和 install/tasks
+  -> 启动 install/agent/cpp-agent.exe <socket_id>
+  -> cpp-agent 注册 MaaFramework CustomAction / CustomRecognition
+```
 
-如果提供 MXU 可执行文件，构建后会生成：
+因此，只生成 `install/` 时看不到 `MaaPCR.exe` 是正常的。
+
+## 3. `install-mxu/`：可双击 GUI 目录
+
+如果提供 MXU 可执行文件，构建脚本会复制它并重命名为 `MaaPCR.exe`：
 
 ```text
 install-mxu/
@@ -66,108 +58,128 @@ install-mxu/
 用户双击：
 
 ```text
-MaaPCR.exe
+install-mxu/MaaPCR.exe
 ```
 
-即可进入图形界面。
+即可打开 MXU 图形界面。
 
-### 2.3 CLI 预留目录
-
-构建脚本也会生成：
-
-```text
-install-cli/
-```
-
-当前是预留目录，后续可接入 MaaPiCli 或其他命令行客户端。
-
-## 3. 为什么优先使用 MXU
-
-MXU 是基于 MaaFramework ProjectInterfaceV2 协议的通用 GUI 客户端。
-
-优点：
-
-- 不需要 MaaPCR 自己写 GUI；
-- 用户不需要额外安装 Python、Node、Rust；
-- release 形态是单可执行文件；
-- 支持任务列表、控制器配置、日志、截图、实例管理；
-- 能直接读取 `interface.json`、`tasks/`、`resource/`；
-- 可以与 C++ Agent 配合；
-- 比自研 GUI 更快进入可用状态。
+注意：`MaaPCR.exe` 本质上是 MXU 通用客户端，不是 MaaPCR 自研 GUI。
 
 ## 4. MXU 来源
 
-MaaPCR 现在将 MXU 作为 submodule 引入：
+构建脚本按以下顺序寻找或生成 MXU：
 
 ```text
-third_party/MXU
-```
-
-同时支持 release 快速接入：
-
-```text
-deps/mxu/mxu.exe
-```
-
-优先级：
-
-```text
---mxu-install
-> deps/mxu
+--mxu-install <path>
+> deps/mxu/mxu.exe
 > --build-mxu 从 third_party/MXU 构建
-> 不生成 MaaPCR.exe，仅生成 install-mxu 项目目录
+> --build-mxu 工具链不可用时自动下载 GitHub 最新 release
+> --download-mxu 直接下载 GitHub 最新 release
+> 找不到 MXU 且禁用下载：仍生成项目目录，但不生成 MaaPCR.exe
 ```
 
-## 5. 构建命令
-
-### 使用 deps/mxu
-
-```powershell
-python tools\build_and_install.py
-```
-
-要求：
+### 4.1 使用 `deps/mxu/mxu.exe`
 
 ```text
 deps/mxu/mxu.exe
 ```
 
-### 显式指定 MXU
+然后执行：
 
 ```powershell
-python tools\build_and_install.py --mxu-install <path-to-mxu.exe>
+python tools\build_and_install.py --maafw-install build\maafw-install
 ```
 
-### 从源码构建 MXU
+### 4.2 显式指定 MXU
 
 ```powershell
-python tools\build_and_install.py --build-mxu
+python tools\build_and_install.py --maafw-install build\maafw-install --mxu-install <path-to-mxu.exe>
 ```
 
-这需要：
+### 4.3 从源码构建 MXU
+
+```powershell
+python tools\build_and_install.py --maafw-install build\maafw-install --build-mxu
+```
+
+需要：
 
 - Node.js；
 - pnpm；
 - Rust；
 - Tauri 构建环境。
 
-该方式适合开发者，不适合普通用户。
+如果工具链缺失，脚本会退回到下载 MXU GitHub 最新 release。若只想尝试源码构建、不允许下载，可追加：
 
-## 6. 当前是否有界面
-
-当前 MaaPCR 不自研 GUI。
-
-- 只生成 `install/` 时：需要用户用 MaaX 加载 `install/interface.json`；
-- 生成 `install-mxu/` 且包含 `MaaPCR.exe` 时：双击即可打开 MXU 图形界面。
-
-## 7. 后续可扩展的界面类型
-
-可以继续参考 M9A，后续支持：
-
-```text
-install-mfa/    # MFAAvalonia 图形界面
-install-mxu/    # MXU 图形界面
-install-cli/    # MaaPiCli 命令行界面
+```powershell
+python tools\build_and_install.py --maafw-install build\maafw-install --build-mxu --no-download-mxu
 ```
 
-当前优先实现 MXU，因为它更轻量，单文件分发，且不需要额外安装环境依赖。
+也可以不构建源码，直接下载最新 release：
+
+```powershell
+python tools\build_and_install.py --maafw-install build\maafw-install --download-mxu
+```
+
+## 5. `install-cli/`：CLI 预留目录
+
+`install-cli/` 当前生成 MaaPiCli 风格项目目录：
+
+```text
+install-cli/
+├── interface.json
+├── maafw/
+├── agent/cpp-agent.exe
+├── resource/
+├── tasks/
+├── config/
+└── python-tools/
+```
+
+目前它还没有复制或封装独立的 CLI 启动器。后续可以接入 MaaPiCli release，形成可直接命令行运行的包。
+
+## 6. 当前推荐使用方式
+
+### 6.1 开发阶段
+
+使用基础项目包：
+
+```powershell
+python tools\build_and_install.py --maafw-install build\maafw-install --skip-mxu --skip-cli
+```
+
+然后用 MaaX 或 MXU 手动加载：
+
+```text
+install/interface.json
+```
+
+### 6.2 想要双击 GUI
+
+准备 MXU 后构建：
+
+```powershell
+python tools\build_and_install.py --maafw-install build\maafw-install --mxu-install <path-to-mxu.exe>
+```
+
+然后运行：
+
+```text
+install-mxu/MaaPCR.exe
+```
+
+## 7. 和 M9A / MaaEnd 的关系
+
+MaaPCR 借鉴的是多目录发布思路：
+
+```text
+基础项目包 + GUI 客户端包 + CLI 包
+```
+
+但 MaaPCR 当前运行时是 C++ Agent：
+
+```text
+C++ Agent + MaaFramework runtime + 可选 MXU GUI
+```
+
+而不是 M9A 的 Python Agent，也不引入 MaaEnd 的 Go Agent 技术栈。

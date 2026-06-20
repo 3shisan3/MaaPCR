@@ -12,9 +12,9 @@ MaaPCR 当前采用 **C++ Agent + Python 工具层** 的结构。
 ## 运行流程
 
 ```text
-MaaX / MaaPiCli
-  -> 加载 install/interface.json
-  -> 启动 install/agent/cpp-agent(.exe) <socket_id>
+MaaX / MaaPiCli / MXU
+  -> 加载 install/interface.json 或 install-mxu/interface.json
+  -> 启动 agent/cpp-agent(.exe) <socket_id>
   -> cpp-agent 注册 C++ 回调
   -> MaaAgentServerStartUp(socket_id)
   -> Pipeline 执行时调用 C++ 回调
@@ -60,6 +60,8 @@ Python 不作为主 Agent 运行时，而用于：
 
 ## 构建后的运行目录
 
+基础项目包：
+
 ```text
 install/
 ├── interface.json
@@ -74,6 +76,24 @@ install/
 └── python-tools/
 ```
 
+`install/` 不包含 GUI exe，需要由 MaaX、MaaPiCli、MXU 等客户端加载 `install/interface.json`。
+
+可选 MXU GUI 包：
+
+```text
+install-mxu/
+├── MaaPCR.exe
+├── interface.json
+├── maafw/
+├── agent/cpp-agent(.exe)
+├── resource/
+├── tasks/
+├── config/
+└── python-tools/
+```
+
+提供 `mxu.exe`、使用 `--build-mxu` 成功构建 MXU，或使用 release 下载回退时，`install-mxu/` 中才会存在 `MaaPCR.exe`。
+
 ## MaaFramework 源码与运行时的区别
 
 `third_party/MaaFramework` 是源码 submodule，不是可直接运行的运行时。
@@ -86,17 +106,25 @@ install/
 <maafw-install>/share/MaaAgentBinary
 ```
 
-然后通过 `tools/build_and_install.py` 复制到：
+当前 CMake 的 `build_maafw` target 会自动下载 MaaDeps，然后把 MaaFramework 安装到默认目录：
+
+```text
+build/maafw-install
+```
+
+之后 `tools/build_and_install.py` 会把 runtime 复制到：
 
 ```text
 install/maafw
+install-mxu/maafw
+install-cli/maafw
 ```
 
 ## 推荐开发顺序
 
-1. 初始化 MaaFramework submodule；
-2. 构建 MaaFramework，生成 `<maafw-install>`；
-3. 使用 `--maafw-install` 构建 MaaPCR C++ Agent；
-4. 用 MaaX 加载 `install/interface.json`；
+1. 初始化 submodule；
+2. 运行 `cmake --build build --config Release --target build_maafw`，生成 `build/maafw-install`；
+3. 运行 `python tools/build_and_install.py --maafw-install build/maafw-install` 生成安装目录；
+4. 用 MaaX 加载 `install/interface.json`，或准备 MXU 后运行 `install-mxu/MaaPCR.exe`；
 5. 将占位 DirectHit 任务替换为真实 PCR Pipeline；
 6. 只把 Pipeline 难以表达的逻辑放入 C++ 回调。

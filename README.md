@@ -15,13 +15,18 @@ MaaPCR/
 ├── agent/cpp-agent              # 主要 MaaFramework Agent，负责运行时回调
 ├── agent/python-tools           # 配置、迁移、生成、分析等 Python 工具
 ├── assets                       # interface、tasks、resource 等 Maa 资源
+├── cmake                        # MaaPCR CMake 辅助 target
 ├── tools                        # 构建、验证、submodule 初始化脚本
-└── install                      # 构建后生成的可运行目录
+├── install                      # 基础 ProjectInterface 目录，不包含 GUI exe
+├── install-mxu                  # 可选 MXU GUI 目录，存在 MXU 时生成 MaaPCR.exe
+└── install-cli                  # CLI 预留目录
 ```
 
-## 运行目录形态
+## 构建产物的区别
 
-MaaPCR 借鉴 MaaEnd 的发布包结构，但 Agent 使用 C++，不使用 Go：
+### `install/`
+
+`install/` 是基础 ProjectInterface 项目包，不是可双击启动的 GUI 程序目录：
 
 ```text
 install/
@@ -34,14 +39,37 @@ install/
 └── python-tools/
 ```
 
-其中：
+用途：由 MaaX、MaaPiCli、MXU 或其他兼容 MaaFramework ProjectInterfaceV2 的客户端加载：
 
-- `maafw/` 存放 MaaFramework 编译后的运行时文件；
-- `agent/cpp-agent(.exe)` 是 MaaPCR 的 C++ Agent；
-- `resource/` 与 `tasks/` 是 MaaFramework Pipeline 资源；
-- `python-tools/` 只作为工具层，不作为主 Agent 运行时。
+```text
+客户端加载 install/interface.json
+  -> 启动 install/agent/cpp-agent(.exe)
+  -> 使用 install/maafw 中的 MaaFramework runtime
+```
 
-## 初始化 MaaFramework submodule
+### `install-mxu/`
+
+只有提供 MXU 可执行文件或选择从源码构建 MXU 时，才会生成可双击启动的 GUI 入口：
+
+```text
+install-mxu/
+├── MaaPCR.exe                   # 由 mxu.exe 复制并重命名而来
+├── interface.json
+├── maafw/
+├── agent/cpp-agent(.exe)
+├── resource/
+├── tasks/
+├── config/
+└── python-tools/
+```
+
+如果未提供 MXU，脚本仍会生成项目文件，但不会生成 `MaaPCR.exe`，并会提示如何提供 MXU。
+
+### `install-cli/`
+
+`install-cli/` 当前是 MaaPiCli 风格的预留目录，会复制项目文件和 MaaFramework runtime，但还没有额外封装独立 CLI 启动器。
+
+## 初始化 submodule
 
 ```powershell
 .\tools\init_submodules.ps1
@@ -53,80 +81,99 @@ install/
 git submodule update --init --recursive
 ```
 
-## 构建
+> 注意：`third_party/MaaFramework` 是源码，不是可直接链接/运行的 runtime。
 
-MaaPCR 支持两种 MaaFramework 运行时来源。
+## 构建 MaaFramework runtime
 
-方式一：显式传入已经构建好的 MaaFramework 安装目录：
+MaaPCR 的 C++ Agent 需要 MaaFramework 的头文件、导入库和运行时文件。当前支持三种来源：
+
+1. **CMake 默认内建构建**：构建 `cpp-agent` 或 `package_maapcr` 时，如果使用默认 `build/maafw-install`，会先运行 `build_maafw`。
+2. **显式传入已构建目录**：`--maafw-install <maafw-install>`。
+3. **使用 `deps/`**：将官方 release 或本地构建产物放入 `deps/bin`、`deps/lib`、`deps/share/MaaAgentBinary`。
+
+内建 `build_maafw` 会先运行：
+
+```powershell
+python third_party\MaaFramework\tools\maadeps-download.py
+```
+
+然后构建 MaaFramework 并安装到：
+
+```text
+build/maafw-install
+```
+
+## 推荐构建方式
+
+### 方式 A：一键生成基础项目目录
+
+```powershell
+python tools\build_and_install.py --maafw-install build\maafw-install
+```
+
+如果 `build/maafw-install` 尚不存在，可以先通过 CMake target 构建：
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Release --target build_maafw
+python tools\build_and_install.py --maafw-install build\maafw-install
+```
+
+### 方式 B：直接用 CMake target
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Release --target package_maapcr
+```
+
+`package_maapcr` 会依赖 `build_maafw` 和 `cpp-agent`，并生成 `install/`、`install-mxu/`、`install-cli/`。
+
+### 方式 C：使用外部 MaaFramework runtime
 
 ```powershell
 python tools\build_and_install.py --maafw-install <maafw-install>
 ```
 
-方式二：按官方模板思路，把 MaaFramework release 或本地构建产物放入 `deps/`：
+`<maafw-install>` 应至少包含：
 
 ```text
-deps/
-├── bin/
-├── lib/
-└── share/MaaAgentBinary/
+<maafw-install>/bin
+<maafw-install>/lib
+<maafw-install>/share/MaaAgentBinary
 ```
 
-然后直接执行：
+### 方式 D：生成 MXU GUI 目录
+
+任选一种提供 MXU 的方式：
 
 ```powershell
-python tools\build_and_install.py
+# 1. 放入 deps/mxu/mxu.exe 后直接构建
+python tools\build_and_install.py --maafw-install build\maafw-install
+
+# 2. 显式指定 mxu.exe
+python tools\build_and_install.py --maafw-install build\maafw-install --mxu-install <path-to-mxu.exe>
+
+# 3. 从 third_party/MXU 构建；需 Node.js / pnpm / Rust / Tauri 环境 工具链不可用时会退回下载最新 MXU release
+python tools\build_and_install.py --maafw-install build\maafw-install --build-mxu
+
+# 4. 直接下载最新 MXU release
+python tools\build_and_install.py --maafw-install build\maafw-install --download-mxu
 ```
-
-如果目前只有源码，请先构建 MaaFramework，得到 `<maafw-install>` 或填充 `deps/` 后再执行构建。
-
-## 运行和程序界面
-
-MaaPCR 当前自身不提供独立 GUI 程序界面。它的界面来自 MaaFramework 客户端，例如：
-
-- MaaX；
-- MaaPiCli；
-- 其他兼容 MaaFramework ProjectInterfaceV2 的客户端。
-
-构建完成后，用 MaaX 或 MaaPiCli 加载：
-
-```text
-install/interface.json
-```
-
-因此当前运行形态是：
-
-```text
-MaaX/MaaPiCli 作为界面
-+ MaaPCR C++ Agent 作为后台子进程
-+ install/maafw 作为 MaaFramework 运行时
-```
-
-## 文档
-
-- `docs/DEVELOPER_MANUAL.md` — 详细开发手册，包含设计说明、实现细节、构建流程、模块职责和迁移指南。
-- `docs/BUILD.md` — 简明构建指南。
-- `docs/ARCHITECTURE.md` — 架构概览。
-- `docs/ROADMAP.md` — 分阶段开发路线图。
-- `docs/GO_CONSIDERATION.md` — 为什么当前不使用 Go、Go 的优势和未来可能角色。
-- `docs/GUI.md` — MaaPCR 的 MaaX/MXU/CLI 多界面方案，以及参考 M9A 的多界面发布策略。
-- `docs/FULL_BUILD_RUN_RECORD.md` — 本机完整构建、安装和启动 MXU 界面的实测记录。
-- `docs/VSCODE_CMAKE_WORKFLOW.md` — VS Code + CMake Tools 的配置、编译、打包、运行流程。
-
-## 当前模式的额外优势
-
-相比单纯 Python Agent 或只下载 release 的模板模式，当前模式有这些额外优势：
-
-- 能同时支持 `third_party/MaaFramework` 源码开发和 `deps/` release 运行时；
-- C++ Agent 直接对接 MaaFramework C API，适合性能敏感和稳定发布；
-- Python 仍保留为工具层，用于迁移、生成、配置和离线分析；
-- 最终 `install/` 结构接近 MaaEnd，便于后续 CI 和发布；
-- 不引入 Go，语言栈更集中。
 
 ## 当前状态
 
 - C++ Agent 已按 MaaAgentServer C API 实现启动骨架；
 - 已实现通用回调：`Log`、`SubTask`、`PipelineOverride`、`Expression`；
 - 已实现 PCR 业务占位回调：`PCRLogin`、`PCRDailyReward`、`PCRSweep`、`PCRShopBuy`；
-- Python 工具层保留用于配置、迁移、生成和离线分析；
-- 当前仍需要先构建 MaaFramework 产物，才能完成最终链接和运行。
+- `build_maafw` 会自动下载 MaaDeps 并构建 MaaFramework；
+- `cpp-agent` 可在 MaaFramework runtime 准备好后完成链接；
+- `install/` 是项目包，不包含 GUI exe；`install-mxu/` 在提供 MXU 时生成 `MaaPCR.exe`。
+
+## 文档
+
+- `docs/BUILD.md` — 构建和打包指南；
+- `docs/ARCHITECTURE.md` — 架构概览；
+- `docs/GUI.md` — `install/`、`install-mxu/`、`install-cli/` 的界面形态说明；
+- `docs/DEVELOPER_MANUAL.md` — 开发手册；
+- `docs/ROADMAP.md` — 分阶段开发路线图；
+- `docs/GO_CONSIDERATION.md` — 为什么当前不使用 Go、Go 的优势和未来可能角色。

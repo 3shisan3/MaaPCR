@@ -139,24 +139,33 @@ deps/                     # 官方 release 或本地构建产物，用于快速�
 
 ### 3.4 当前是否有程序界面
 
-MaaPCR 当前不提供独立 GUI。
+MaaPCR 当前不自研 GUI。
 
 程序界面来自 MaaFramework 客户端，例如：
 
 - MaaX；
+- MXU；
 - MaaPiCli；
 - 其他兼容 ProjectInterfaceV2 的客户端。
 
-MaaPCR 提供的是：
+MaaPCR 的基础产物是 ProjectInterface 项目包：
 
 ```text
-interface.json
-resource/
-tasks/
-agent/cpp-agent
+install/interface.json
+install/resource/
+install/tasks/
+install/agent/cpp-agent
 ```
 
-MaaX 负责展示任务列表、配置控制器、启动任务和显示日志；MaaPCR 的 C++ Agent 作为后台子进程被 MaaX 启动。
+`install/` 不包含可双击启动的 GUI exe，需要由 MaaX/MXU/MaaPiCli 加载 `install/interface.json`。
+
+如果提供 MXU，可额外生成：
+
+```text
+install-mxu/MaaPCR.exe
+```
+
+这个 exe 是 `mxu.exe` 复制并重命名后的通用客户端，不是 MaaPCR 自研 GUI。客户端负责展示任务列表、配置控制器、启动任务和显示日志；MaaPCR 的 C++ Agent 作为后台子进程被客户端启动。
 
 ---
 
@@ -275,7 +284,9 @@ MaaAgentServerRegisterCustomAction("PCRShopBuy", pcr_shop_buy_action, nullptr);
 
 ## 5. install 目录设计
 
-MaaPCR 最终运行目录不是源码目录，而是生成后的 `install/`：
+MaaPCR 最终运行目录不是源码目录，而是生成后的安装目录。
+
+基础 ProjectInterface 包：
 
 ```text
 install/
@@ -292,6 +303,23 @@ install/
 ├── config/
 └── python-tools/
 ```
+
+MXU GUI 包：
+
+```text
+install-mxu/
+├── MaaPCR.exe
+├── interface.json
+├── maafw/
+├── agent/
+│   └── cpp-agent.exe
+├── resource/
+├── tasks/
+├── config/
+└── python-tools/
+```
+
+`install/` 本身没有 GUI exe；`install-mxu/MaaPCR.exe` 只有在提供 MXU 后才会生成。
 
 ### 5.1 为什么需要 install/maafw
 
@@ -311,7 +339,7 @@ MaaFramework 源码本身不是运行时。必须先构建 MaaFramework，再复
 ### 6.1 初始化 MaaFramework submodule
 
 ```powershell
-cd D:\CodeSpace\_game_tools_deving\MaaPCR
+cd D:\CodeSpace\MaaPCR
 .\tools\init_submodules.ps1
 ```
 
@@ -342,35 +370,72 @@ lib/MaaAgentServer.lib
 share/MaaAgentBinary/
 ```
 
-具体 MaaFramework 构建命令取决于当前 MaaFramework 的 CMake preset 和平台工具链。建议先独立在 MaaFramework 仓库中完成构建与 install。
+当前项目提供 `build_maafw` target，可自动下载 MaaDeps 并构建 MaaFramework：
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Release --target build_maafw
+```
+
+生成默认安装目录：
+
+```text
+build/maafw-install
+```
+
+也可以使用外部已经构建好的 MaaFramework install 目录，或把官方 release / 本地构建产物放入 `deps/`。
 
 ### 6.3 构建 MaaPCR
 
+使用默认 MaaFramework install：
+
 ```powershell
-python tools\build_and_install.py --maafw-install <maafw-install>
+python tools\build_and_install.py --maafw-install build\maafw-install
+```
+
+或者直接使用 CMake target：
+
+```powershell
+cmake --build build --config Release --target package_maapcr
 ```
 
 脚本执行：
 
-1. 清空并重建 `install/`；
-2. 复制 `assets/interface.json`；
-3. 复制 `assets/resource`；
-4. 复制 `assets/tasks`；
-5. 复制 `config`；
-6. 复制 `agent/python-tools`；
-7. 编译 `agent/cpp-agent`；
+1. 编译 `agent/cpp-agent`；
+2. 清空并重建 `install/`；
+3. 复制 `assets/interface.json`；
+4. 复制 `assets/resource`；
+5. 复制 `assets/tasks`；
+6. 复制 `config`；
+7. 复制 `agent/python-tools`；
 8. 复制 C++ Agent 到 `install/agent/cpp-agent.exe`；
-9. 复制 MaaFramework 运行时到 `install/maafw`。
+9. 复制 MaaFramework 运行时到 `install/maafw`；
+10. 未跳过时生成 `install-mxu/` 和 `install-cli/`；
+11. 如果提供了 MXU，则复制并重命名为 `install-mxu/MaaPCR.exe`。
 
 ### 6.4 当前验证状态
 
-当前本机 CMake 配置已通过，C++ 源码已通过编译阶段。链接阶段会因为缺少 MaaFramework `.lib` 失败：
+当前本机已验证：
 
-```text
-LNK1181: cannot open input file MaaAgentServer.lib
+```powershell
+cmake --build build --config Debug --target cpp-agent
+python tools\build_and_install.py --maafw-install build\maafw-install --skip-mxu --skip-cli --config Debug
 ```
 
-这是预期状态，说明下一步是准备 `<maafw-install>`。
+结果：
+
+- MaaDeps 可自动下载；
+- MaaFramework 可构建并安装到 `build/maafw-install`；
+- `cpp-agent.exe` 可完成链接；
+- 基础 `install/` 可生成。
+
+如果出现：
+
+```text
+LNK1104: cannot open input file MaaAgentServer.lib
+```
+
+说明 MaaFramework install 目录缺少 `lib/MaaAgentServer.lib`，需要先运行 `build_maafw` 或传入有效的 `--maafw-install`。
 
 ---
 
@@ -878,12 +943,15 @@ GetProcAddress("MaaAgentServerStartUp")
 - Python 工具层；
 - MaaEnd 风格 install 构建脚本；
 - 本地 MaaFramework 源码链接；
+- `build_maafw` 自动下载 MaaDeps 并构建 MaaFramework；
+- `cpp-agent.exe` 可在本地完成链接；
+- 基础 `install/` 可生成；
 - 文档和验证脚本。
 
 待完成：
 
-- MaaFramework install 构建；
-- 完整链接并生成 `cpp-agent.exe`；
+- MXU release 获取/打包流程；
+- `install-cli/` 独立 CLI 启动器封装；
 - 真实 PCR 模板资源；
 - 真实 Pipeline 流程；
 - 业务 Action 实现；
