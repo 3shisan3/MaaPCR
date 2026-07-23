@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """从 Rino_PCRautomation 项目导入资源作为 MaaPCR 的迁移参考。
 
+上游仓库：https://github.com/miaoyu2233/Rino_PCRautomation
+
 Rino_PCRautomation 是一份成熟的 PCR MaaFramework 实现（Python Agent），
 提供了 314+ 图片模板 和 46 份 pipeline JSON，覆盖 PCR 绝大多数日常玩法：
 启动、行程表、竞技场、公主竞技场、扫荡、露娜塔、地下城、探险、公会之家、
@@ -20,7 +22,11 @@ MaaPCR 主运行时是 C++ Agent，不会直接复用 Rino 的 Python custom_act
 默认 **不会覆盖** MaaPCR 已有资源，也不会自动加入 interface.json 的 import 列表，
 避免影响主运行时。
 
-用法::
+使用前请先在本地克隆 Rino 仓库（默认脚本会在 MaaPCR 的上级目录寻找同名文件夹）::
+
+    git clone https://github.com/miaoyu2233/Rino_PCRautomation.git ../Rino_PCRautomation
+
+然后运行::
 
     python tools/import_from_rino.py
     python tools/import_from_rino.py --source ..\\Rino_PCRautomation
@@ -120,7 +126,8 @@ def write_manifest(source: Path, dst: Path, imported: dict[str, int]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE,
-                        help="Rino_PCRautomation 项目根目录，默认 ../Rino_PCRautomation")
+                        help="Rino_PCRautomation 本地克隆目录，默认 ../Rino_PCRautomation "
+                             "(https://github.com/miaoyu2233/Rino_PCRautomation)")
     parser.add_argument("--dest", type=Path, default=REF_DIR,
                         help="MaaPCR 参考目录，默认 assets/resource-rino-ref")
     parser.add_argument("--clean", action="store_true", help="导入前清空目标目录")

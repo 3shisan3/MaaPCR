@@ -1,11 +1,11 @@
 # Rino_PCRautomation 集成参考
 
-MaaPCR 在参考已存在的一份 **成熟的 PCR MaaFramework 实现**：
-[`Rino_PCRautomation`]（"璃乃"）。它使用 Python Agent
-+ MaaFramework，覆盖了 PCR 绝大多数日常玩法。
+MaaPCR 参考已存在的一份 **成熟的 PCR MaaFramework 实现**：
+[`Rino_PCRautomation`](https://github.com/miaoyu2233/Rino_PCRautomation)（"璃乃"）。
+它使用 Python Agent + MaaFramework，覆盖了 PCR 绝大多数日常玩法。
 
 MaaPCR **目前直接复用 Rino 的图片模板和 pipeline 结构**，只重写 custom
-回调实现。文档记录 MaaPCR 迁移工作的**主要素材图**。
+回调实现。本文档记录 MaaPCR 迁移工作的**主要素材图**。
 
 ---
 
@@ -219,9 +219,9 @@ Rino 的 `configure.py` 用 MaaCommonAssets 的 `ppocr_v5/zh_cn` 作为默认 OC
 
 ## 8. 参考
 
-- Rino 项目根：`../../Rino_PCRautomation/`
-- Rino 任务清单（interface）：`../../Rino_PCRautomation/assets/interface.json`
-- Rino pipeline 文件：`../../Rino_PCRautomation/assets/resource/pipeline/*.json`
+- Rino 项目仓库：<https://github.com/miaoyu2233/Rino_PCRautomation>
+- Rino 任务清单（interface）：源仓库 `assets/interface.json`
+- Rino pipeline 文件：源仓库 `assets/resource/pipeline/*.json`
 - 参考目录说明：[`../assets/resource-rino-ref/README.md`](../assets/resource-rino-ref/README.md)
 - 参考项目对照：[`REFERENCE_PROJECTS.md`](./REFERENCE_PROJECTS.md)
 - MaaPCR 迁移路线：[`ROADMAP.md`](./ROADMAP.md)

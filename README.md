@@ -6,7 +6,7 @@ MaaPCR 是一个面向《公主连结 Re:Dive》的 MaaFramework 自动化项目
 C++ Agent 主运行时 + Python 工具层 + MaaFramework submodule + install/ 发布目录
 ```
 
-> 本项目借鉴了同 workspace 下多个上游 / 同类 / 前代项目的经验，完整对照见
+> 本项目借鉴了多个上游 / 同类 / 前代项目的经验，完整对照（含仓库链接）见
 > [`docs/REFERENCE_PROJECTS.md`](docs/REFERENCE_PROJECTS.md)。同时提供
 > [`tools/import_from_rino.py`](tools/import_from_rino.py) 用于按需导入 PCR 域的
 > pipeline 与图片素材，详见 [`docs/RINO_INTEGRATION.md`](docs/RINO_INTEGRATION.md)。
@@ -62,7 +62,7 @@ MaaPCR/
 ├── tools/
 │   ├── init_submodules.ps1       # 初始化 submodule
 │   ├── build_and_install.py      # 构建 + 打包 install / install-mxu / install-cli
-│   ├── import_from_rino.py       # 从同 workspace 参考项目导入 pipeline / 图片素材
+│   ├── import_from_rino.py       # 从参考项目 Rino_PCRautomation 导入 pipeline / 图片素材
 │   └── verify.py                 # 校验 install 结构
 ├── install/                      # 基础 ProjectInterface 包（生成物，不包含 GUI exe）
 ├── install-mxu/                  # MXU GUI 目录（有 MXU 时才生成 MaaPCR.exe）

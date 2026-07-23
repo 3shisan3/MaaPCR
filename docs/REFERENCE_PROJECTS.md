@@ -1,22 +1,20 @@
 # MaaPCR 参考项目对照
 
-MaaPCR 不是从零起步的，它在同一 workspace 下同时参考了 **5 个**项目和一份重构设计
-文档。本文档说明每个项目提供了什么、MaaPCR 借鉴到什么程度、以及 **不** 借鉴哪些
-部分。
+MaaPCR 不是从零起步的，借鉴了 6 个上游 / 同类 / 前代项目和一份本地重构设计
+文档。本文档说明每个项目提供了什么、MaaPCR 借鉴到什么程度、以及 **不** 借鉴
+哪些部分。
 
-同 workspace 布局：
+参考项目一览：
 
-```text
-_game_tools_deving/
-├── MaaFramework/               # 上游框架，作为 third_party/MaaFramework submodule
-├── MaaPracticeBoilerplate/     # 官方项目模板
-├── MaaEnd/                     # 大型 MaaFramework 项目样板（终末地）
-├── M9A/                        # 大型 MaaFramework 项目样板（重返未来:1999）
-├── Rino_PCRautomation/         # 成熟的 PCR MaaFramework 实现（璃乃）
-├── Princess-connection-farm/   # 上一代 PCR 项目（已归档，纯 Python + OpenCV）
-├── PCR重构详细文档.md          # PCR → MaaFramework 的重构设计文档
-└── MaaPCR/                     # ← 本项目
-```
+| 项目                         | 仓库                                                                                                       |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| MaaFramework                 | <https://github.com/MaaXYZ/MaaFramework>                                                                    |
+| MaaPracticeBoilerplate       | <https://github.com/MaaXYZ/MaaPracticeBoilerplate>                                                          |
+| MaaEnd                       | <https://github.com/MaaEnd/MaaEnd>                                                                          |
+| M9A                          | <https://github.com/MAA1999/M9A>                                                                            |
+| Rino_PCRautomation           | <https://github.com/miaoyu2233/Rino_PCRautomation>                                                          |
+| Princess-connection-farm     | <https://github.com/SimonShi1994/Princess-connection-farm>                                                  |
+| PCR重构详细文档.md           | 本仓库外部的本地设计文档（非公开仓库）                                                                     |
 
 ---
 
@@ -36,7 +34,7 @@ _game_tools_deving/
 
 ## 2. MaaFramework（上游框架）
 
-- 位置：`../MaaFramework/`
+- 仓库：<https://github.com/MaaXYZ/MaaFramework>
 - 引入方式：`third_party/MaaFramework` submodule + `build_maafw` CMake target
 - 用到的东西：
   - **C API**：`MaaAgentServerStartUp` / `MaaAgentServerRegisterCustomAction` / `MaaAgentServerRegisterCustomRecognition`。
@@ -50,7 +48,7 @@ _game_tools_deving/
 
 ## 3. MaaPracticeBoilerplate（官方模板）
 
-- 位置：`../MaaPracticeBoilerplate/`
+- 仓库：<https://github.com/MaaXYZ/MaaPracticeBoilerplate>
 - 参考文件：
   - `assets/interface.json`（controller / resource / agent / task 结构）
   - `agent/main.py` + `my_action.py` + `my_reco.py`（AgentServer 启动骨架）
@@ -67,7 +65,7 @@ _game_tools_deving/
 
 ## 4. MaaEnd（大型样板 — 终末地）
 
-- 位置：`../MaaEnd/`
+- 仓库：<https://github.com/MaaEnd/MaaEnd>
 - 参考文件：
   - `agent/cpp-algo/` — C++ 侧目录 & CMake 分层；
   - `agent/go-service/` — 按功能域拆分子模块（`autofight/` / `dailyrewards/` / `essencefilter/` …），
@@ -91,7 +89,7 @@ _game_tools_deving/
 
 ## 5. M9A（大型样板 — 重返未来:1999）
 
-- 位置：`../M9A/`
+- 仓库：<https://github.com/MAA1999/M9A>
 - 参考文件：
   - `agent/main.py` + `agent/agent_runtime.py` + `agent/bootstrap.py` — Python Agent 生命周期；
   - `agent/custom/{action,reco,sink}/` — Custom Action / Recognition / Sink 三分层；
@@ -114,17 +112,17 @@ _game_tools_deving/
 
 ## 6. Rino_PCRautomation（同类 PCR 实现）
 
-- 位置：`../Rino_PCRautomation/`
+- 仓库：<https://github.com/miaoyu2233/Rino_PCRautomation>
 - 详细集成方式：见 [`RINO_INTEGRATION.md`](./RINO_INTEGRATION.md)。
 - 概要：
-  - Rino 是当前 workspace 里 **最完整的 PCR MaaFramework 实现**（Python Agent）；
+  - Rino 是目前公开的 **最完整的 PCR MaaFramework 实现**（Python Agent）；
   - 314+ 图片模板、46 份 pipeline JSON，覆盖启动、日程、竞技场、公主竞技场、
     主线扫荡、露娜塔、地下城、探险、公会、巡游、支线/当期活动、剧情、商店买
     碎片、究极炼成刷贯通、角色倒下/时间暂停等；
   - 截图基准同为 1280x720，pipeline 结构完全兼容 MaaPCR。
 - 用法：
   ```powershell
-  python tools\import_from_rino.py
+  python tools\import_from_rino.py --source <本地 clone 的 Rino_PCRautomation 目录>
   ```
   把 Rino 的 assets 拷到 `assets/resource-rino-ref/`（只读参考目录）。
 - **不做的事**：
@@ -136,7 +134,7 @@ _game_tools_deving/
 
 ## 7. Princess-connection-farm（上一代 PCR）
 
-- 位置：`../Princess-connection-farm/`（**已归档 2026-01-30**，只读参考）
+- 仓库：<https://github.com/SimonShi1994/Princess-connection-farm>（**已归档 2026-01-30**，只读参考）
 - 参考文件：
   - `core/Automator.py` + `automator_mixins/_*.py` — 功能域 mixin：
     `_login` / `_routine` / `_jjc` / `_dxc` / `_shop` / `_juqing` / `_enhance` / `_tools` / `_shuatu` …
@@ -160,7 +158,7 @@ _game_tools_deving/
 
 ## 8. PCR重构详细文档.md
 
-- 位置：`../PCR重构详细文档.md`
+- 类型：本仓库外部的本地设计文档（**非公开仓库**）。
 - 参考内容：
   - **重构背景**（§1.1 / §2）— MaaPCR 引言直接复用；
   - **目标架构**（§3）— MaaPCR 的三层模型：`Pipeline JSON` + `C++ Callback` + `Python Tools` 与此对齐；
