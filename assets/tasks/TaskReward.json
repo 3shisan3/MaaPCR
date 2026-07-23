@@ -1,0 +1,99 @@
+{
+    "task": [
+        {
+            "name": "TaskReward",
+            "label": "领取每日任务奖励",
+            "entry": "PCRTaskRewardMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+
+    "PCRTaskRewardMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRTaskAllClaimed",
+            "PCRTaskAllClaim",
+            "PCRTaskOpenIcon"
+        ]
+    },
+
+    "PCRTaskOpenIcon": {
+        "recognition": "TemplateMatch",
+        "template": "task/task_icon.png",
+        "action": "Click",
+        "post_delay": 3520,
+        "timeout": 60000,
+        "next": [
+            "PCRTaskAllClaim"
+        ]
+    },
+
+    "PCRTaskAllClaim": {
+        "recognition": "TemplateMatch",
+        "template": "task/panel.png",
+        "timeout": 60000,
+        "next": [
+            "PCRTaskAllClaimBtn"
+        ]
+    },
+
+    "PCRTaskAllClaimBtn": {
+        "recognition": "TemplateMatch",
+        "template": "task/claim_all.png",
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRTaskClose"
+        ]
+    },
+
+    "PCRTaskClose": {
+        "recognition": "TemplateMatch",
+        "template": "task/close.png",
+        "action": "Click",
+        "post_delay": 2130,
+        "timeout": 60000,
+        "next": [
+            "PCRTaskLevelUp",
+            "PCRTaskAllClaimedBack"
+        ]
+    },
+
+    "PCRTaskAllClaimed": {
+        "recognition": "FeatureMatch",
+        "template": "task/all_claimed.png",
+        "green_mask": true,
+        "timeout": 60000,
+        "next": [
+            "PCRTaskAllClaimedBack"
+        ]
+    },
+
+    "PCRTaskAllClaimedBack": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111
+    },
+
+    "PCRTaskLevelUp": {
+        "recognition": "TemplateMatch",
+        "template": "common/level_up.png",
+        "timeout": 60000,
+        "next": [
+            "PCRTaskLevelUpOk"
+        ]
+    },
+
+    "PCRTaskLevelUpOk": {
+        "recognition": "TemplateMatch",
+        "template": "common/level_up_ok.png",
+        "action": "Click",
+        "timeout": 60000
+    }
+}

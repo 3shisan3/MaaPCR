@@ -1,0 +1,363 @@
+{
+    "task": [
+        {
+            "name": "Breeding",
+            "label": "角色养成（最喜爱角色自动强化）",
+            "entry": "PCRBreedingMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+
+    "PCRBreedingMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRBreedingSelectRolePage"
+        ]
+    },
+
+    "PCRBreedingSelectRolePage": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            269,
+            680,
+            0,
+            0
+        ],
+        "post_delay": 3000,
+        "next": [
+            "PCRBreedingSelectAll"
+        ]
+    },
+
+    "PCRBreedingSelectAll": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            363,
+            43,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCRBreedingSelectCategory"
+        ]
+    },
+
+    "PCRBreedingSelectCategory": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            977,
+            324,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCRBreedingSelectCategory2"
+        ]
+    },
+
+    "PCRBreedingSelectCategory2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            388,
+            331,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCRBreedingSelectCategory3"
+        ]
+    },
+
+    "PCRBreedingSelectCategory3": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            819,
+            633,
+            0,
+            0
+        ],
+        "post_delay": 1500,
+        "timeout": 60000,
+        "next": [
+            "PCRBreedingCheckDescending",
+            "PCRBreedingSelectCategory4"
+        ]
+    },
+
+    "PCRBreedingSelectCategory4": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1057,
+            28,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCRBreedingSelectCategory5"
+        ]
+    },
+
+    "PCRBreedingCheckDescending": {
+        "recognition": "OCR",
+        "expected": "降序",
+        "pre_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRBreedingSelectCategory5"
+        ]
+    },
+
+    "PCRBreedingSelectCategory5": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            244,
+            198,
+            0,
+            0
+        ],
+        "post_delay": 1500,
+        "next": [
+            "PCRBreedingPickFavRole"
+        ]
+    },
+
+    "PCRBreedingPickFavRole": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            237,
+            219,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "next": [
+            "PCRBreedingCheckFav",
+            "PCRBreedingBackToHome"
+        ]
+    },
+
+    "PCRBreedingBackToHome": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            136,
+            680,
+            0,
+            0
+        ]
+    },
+
+    "PCRBreedingCheckFav": {
+        "recognition": "TemplateMatch",
+        "template": "breeding/fav_role.png",
+        "timeout": 60000,
+        "next": [
+            "PCRBreedingNoneToEnhance",
+            "PCRBreedingAutoEnhance"
+        ]
+    },
+
+    "PCRBreedingNoneToEnhance": {
+        "recognition": "TemplateMatch",
+        "template": "breeding/none_to_enhance.png",
+        "action": "Click",
+        "target": [
+            1233,
+            363,
+            0,
+            0
+        ],
+        "timeout": 60000
+    },
+
+    "PCRBreedingAutoEnhance": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            488,
+            590,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCRBreedingStateLoop"
+        ]
+    },
+
+    "PCRBreedingStateLoop": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 60000,
+        "next": [
+            "PCRBreedingConfirm",
+            "PCRBreedingSuggestList"
+        ]
+    },
+
+    "PCRBreedingConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "breeding/confirm.png",
+        "action": "Click",
+        "target": [
+            794,
+            633,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRBreedingOreCost",
+            "PCRBreedingNoOrePopup"
+        ]
+    },
+
+    "PCRBreedingNoOrePopup": {
+        "recognition": "DirectHit",
+        "action": "DoNothing"
+    },
+
+    "PCRBreedingOreCost": {
+        "recognition": "TemplateMatch",
+        "template": "breeding/ore_cost.png",
+        "action": "Click",
+        "target": [
+            787,
+            579,
+            0,
+            0
+        ]
+    },
+
+    "PCRBreedingSuggestList": {
+        "recognition": "TemplateMatch",
+        "template": "breeding/suggest.png",
+        "action": "Click",
+        "target": [
+            636,
+            270,
+            0,
+            0
+        ],
+        "pre_delay": 400,
+        "timeout": 60000,
+        "next": [
+            "PCRBreedingEnhanceGear",
+            "PCRBreedingStagePage"
+        ]
+    },
+
+    "PCRBreedingStagePage": {
+        "recognition": "TemplateMatch",
+        "template": "breeding/stage_page.png",
+        "timeout": 60000,
+        "next": [
+            "PCRBreedingUseTicket"
+        ]
+    },
+
+    "PCRBreedingUseTicket": {
+        "recognition": "TemplateMatch",
+        "template": "breeding/use_ticket.png",
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "PCRBreedingUseTicketConfirm"
+        ]
+    },
+
+    "PCRBreedingUseTicketConfirm": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            787,
+            500,
+            0,
+            0
+        ],
+        "next": [
+            "PCRBreedingUseTicketOk"
+        ]
+    },
+
+    "PCRBreedingUseTicketOk": {
+        "recognition": "OCR",
+        "expected": [
+            "OK",
+            "确认"
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRBreedingStoryUnlock"
+        ]
+    },
+
+    "PCRBreedingStoryUnlock": {
+        "recognition": "TemplateMatch",
+        "template": "breeding/story_unlock.png",
+        "timeout": 120000,
+        "next": [
+            "PCRBreedingStoryUnlockNext"
+        ]
+    },
+
+    "PCRBreedingStoryUnlockNext": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1000,
+        "next": [
+            "PCRBreedingBackToSuggest"
+        ]
+    },
+
+    "PCRBreedingBackToSuggest": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1000,
+        "next": [
+            "PCRBreedingBackToBreeding"
+        ]
+    },
+
+    "PCRBreedingBackToBreeding": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111
+    },
+
+    "PCRBreedingEnhanceGear": {
+        "recognition": "TemplateMatch",
+        "template": "breeding/enhance_gear.png",
+        "action": "Click",
+        "target": [
+            798,
+            640,
+            0,
+            0
+        ],
+        "pre_delay": 400,
+        "post_delay": 1000,
+        "timeout": 60000
+    }
+}

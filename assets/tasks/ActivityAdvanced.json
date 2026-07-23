@@ -1,0 +1,46 @@
+{
+    "task": [
+        {
+            "name": "AutoActivity",
+            "label": "当期活动（自动，占位：目前复用日常活动）",
+            "entry": "PCRAutoActivityMain",
+            "group": [
+                "combat"
+            ]
+        },
+        {
+            "name": "SideActivity",
+            "label": "支线活动（占位：目前复用日常活动）",
+            "entry": "PCRSideActivityMain",
+            "group": [
+                "combat"
+            ]
+        }
+    ],
+
+    "PCRAutoActivityMain": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "SubTask",
+        "custom_action_param": {
+            "sub": [
+                "PCRDailyActivityMain"
+            ],
+            "continue": true,
+            "strict": false
+        }
+    },
+
+    "PCRSideActivityMain": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "SubTask",
+        "custom_action_param": {
+            "sub": [
+                "PCRDailyActivityMain"
+            ],
+            "continue": true,
+            "strict": false
+        }
+    }
+}

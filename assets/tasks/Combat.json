@@ -2,20 +2,314 @@
     "task": [
         {
             "name": "SweepStage",
-            "label": "扫荡关卡",
+            "label": "主线扫荡预设",
             "entry": "PCRSweepStageMain",
             "group": [
                 "combat"
             ]
         }
     ],
+
     "PCRSweepStageMain": {
         "recognition": "DirectHit",
         "action": "Custom",
         "custom_action": "PCRSweep",
         "custom_action_param": {
-            "stage": "",
+            "stage": "preset",
             "times": 3
-        }
+        },
+        "next": [
+            "PCRSweepEnterAdventure"
+        ]
+    },
+
+    "_comment_flow": "===== 主线扫荡预设：主页 → 冒险入口 → 主线冒险 → 扫荡 → 选队 → 开始 → 处理弹窗 → 返回主页 =====",
+
+    "PCRSweepEnterAdventure": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            722,
+            687,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepSelectMainAdventure",
+            "PCRSweepEnterAdventure"
+        ]
+    },
+
+    "PCRSweepSelectMainAdventure": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/main_adventure.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRSweepClickSweep"
+        ]
+    },
+
+    "PCRSweepClickSweep": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/main_sweep_btn.png",
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepPresetTeam"
+        ]
+    },
+
+    "PCRSweepPresetTeam": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 1500,
+        "next": [
+            "PCRSweepPresetNext"
+        ]
+    },
+
+    "PCRSweepPresetNext": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1128,
+            655,
+            0,
+            0
+        ],
+        "post_delay": 3000,
+        "next": [
+            "PCRSweepAttemptsDispatch"
+        ]
+    },
+
+    "PCRSweepAttemptsDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "rate_limit": 2000,
+        "next": [
+            "PCRSweepRestoreAttempts",
+            "PCRSweepNoStaminaAdventure",
+            "PCRSweepNoStaminaMain",
+            "PCRSweepBegin"
+        ]
+    },
+
+    "PCRSweepNoStaminaMain": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/main_no_stamina.png",
+        "action": "Click",
+        "target": [
+            488,
+            496,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepBackToHome"
+        ]
+    },
+
+    "PCRSweepNoStaminaAdventure": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/adventure_no_stamina.png",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepNoStaminaAdventureOk"
+        ]
+    },
+
+    "PCRSweepNoStaminaAdventureOk": {
+        "recognition": "OCR",
+        "expected": [
+            "OK",
+            "确认"
+        ],
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRSweepBegin"
+        ]
+    },
+
+    "PCRSweepRestoreAttempts": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/restore_attempts.png",
+        "action": "Click",
+        "target": [
+            521,
+            644,
+            0,
+            0
+        ],
+        "post_delay": 1500,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepBackToHome"
+        ]
+    },
+
+    "PCRSweepBegin": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "sweep/sweep_challenge_1.png",
+            "sweep/sweep_challenge_2.png"
+        ],
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRSweepConfirmResult"
+        ]
+    },
+
+    "PCRSweepConfirmResult": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/sweep_result.png",
+        "threshold": 0.6,
+        "action": "Click",
+        "target": [
+            636,
+            640,
+            0,
+            0
+        ],
+        "pre_delay": 300,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepOk"
+        ]
+    },
+
+    "PCRSweepOk": {
+        "recognition": "OCR",
+        "expected": [
+            "OK",
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepLevelUp",
+            "PCRSweepLimitedShop",
+            "PCRSweepGuildBattleBonus",
+            "PCRSweepActivityContent",
+            "PCRSweepBackToHome"
+        ]
+    },
+
+    "PCRSweepActivityContent": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/activity_content.png",
+        "timeout": 1800000,
+        "next": [
+            "PCRSweepActivityContentOk"
+        ]
+    },
+
+    "PCRSweepActivityContentOk": {
+        "recognition": "OCR",
+        "expected": [
+            "OK",
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepBackToHome"
+        ]
+    },
+
+    "PCRSweepGuildBattleBonus": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/guild_battle_bonus.png",
+        "action": "Click",
+        "target": [
+            514,
+            583,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepBackToHome"
+        ]
+    },
+
+    "PCRSweepLevelUp": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/level_up.png",
+        "timeout": 60000,
+        "next": [
+            "PCRSweepLevelUpOk"
+        ]
+    },
+
+    "PCRSweepLevelUpOk": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/level_up_ok.png",
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepLimitedShop",
+            "PCRSweepGuildBattleBonus",
+            "PCRSweepBackToHome"
+        ]
+    },
+
+    "PCRSweepLimitedShop": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/limited_shop.png",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSweepLimitedShopBack"
+        ]
+    },
+
+    "PCRSweepLimitedShopBack": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 2500,
+        "next": [
+            "PCRSweepBackToHome"
+        ]
+    },
+
+    "PCRSweepBackToHome": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            787,
+            633,
+            0,
+            0
+        ],
+        "post_delay": 3000,
+        "next": [
+            "PCRSweepReturnHomeFinal"
+        ]
+    },
+
+    "PCRSweepReturnHomeFinal": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            129,
+            684,
+            0,
+            0
+        ]
     }
 }

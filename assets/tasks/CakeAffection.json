@@ -1,0 +1,271 @@
+{
+    "task": [
+        {
+            "name": "CakeAffection",
+            "label": "喂蛋糕好感（羁绊剧情）",
+            "entry": "PCRCakeAffectionMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+
+    "PCRCakeAffectionMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRCakeStory",
+            "PCRCakePickRolePage"
+        ]
+    },
+
+    "PCRCakePickRolePage": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            269,
+            680,
+            0,
+            0
+        ],
+        "post_delay": 3000,
+        "timeout": 180000,
+        "next": [
+            "PCRCakePickCategory"
+        ]
+    },
+
+    "PCRCakePickCategory": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            924,
+            36,
+            0,
+            0
+        ],
+        "post_delay": 1220,
+        "timeout": 60000,
+        "next": [
+            "PCRCakePickCategory2"
+        ]
+    },
+
+    "PCRCakePickCategory2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            388,
+            331,
+            0,
+            0
+        ],
+        "post_delay": 1310,
+        "next": [
+            "PCRCakePickCategory3"
+        ]
+    },
+
+    "PCRCakePickCategory3": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            819,
+            633,
+            0,
+            0
+        ],
+        "post_delay": 1790,
+        "timeout": 60000,
+        "next": [
+            "PCRCakeCheckAscending",
+            "PCRCakePickCategory4"
+        ]
+    },
+
+    "PCRCakePickCategory4": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1057,
+            28,
+            0,
+            0
+        ],
+        "post_delay": 2213,
+        "next": [
+            "PCRCakePickCategory5"
+        ]
+    },
+
+    "PCRCakeCheckAscending": {
+        "recognition": "OCR",
+        "expected": "升序",
+        "pre_delay": 1879,
+        "timeout": 60000,
+        "next": [
+            "PCRCakePickCategory5"
+        ]
+    },
+
+    "PCRCakePickCategory5": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            244,
+            198,
+            0,
+            0
+        ],
+        "post_delay": 3250
+    },
+
+    "PCRCakeStory": {
+        "recognition": "TemplateMatch",
+        "template": "cake/story.png",
+        "action": "Click",
+        "post_delay": 1835,
+        "timeout": 60000,
+        "next": [
+            "PCRCakeStory1"
+        ]
+    },
+
+    "PCRCakeStory1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            801,
+            637,
+            0,
+            0
+        ],
+        "post_delay": 2550,
+        "next": [
+            "PCRCakeStory2"
+        ]
+    },
+
+    "PCRCakeStory2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            891,
+            295,
+            0,
+            0
+        ],
+        "post_delay": 1800,
+        "timeout": 120000,
+        "next": [
+            "PCRCakeMax",
+            "PCRCakeStory3"
+        ]
+    },
+
+    "PCRCakeMax": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "cake/max.png",
+            "cake/no_cake.png"
+        ],
+        "action": "Key",
+        "key": 111,
+        "post_delay": 710,
+        "timeout": 60000,
+        "next": [
+            "PCRCakeMax2"
+        ]
+    },
+
+    "PCRCakeMax2": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 597,
+        "next": [
+            "PCRCakeMax3"
+        ]
+    },
+
+    "PCRCakeMax3": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1236,
+        "next": [
+            "PCRCakeMax4"
+        ]
+    },
+
+    "PCRCakeMax4": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1301
+    },
+
+    "PCRCakeStory3": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            819,
+            648,
+            0,
+            0
+        ],
+        "post_delay": 2810,
+        "timeout": 60000,
+        "next": [
+            "PCRCakeStory4",
+            "PCRCakeStorySkip"
+        ]
+    },
+
+    "PCRCakeStorySkip": {
+        "recognition": "TemplateMatch",
+        "template": "cake/story_skip.png",
+        "action": "Click",
+        "timeout": 120000
+    },
+
+    "PCRCakeStory4": {
+        "recognition": "TemplateMatch",
+        "template": "cake/story_leave.png",
+        "action": "Click",
+        "post_delay": 1220,
+        "timeout": 60000,
+        "next": [
+            "PCRCakeStory5"
+        ]
+    },
+
+    "PCRCakeStory5": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            517,
+            640,
+            0,
+            0
+        ],
+        "post_delay": 1817,
+        "next": [
+            "PCRCakeStory6"
+        ]
+    },
+
+    "PCRCakeStory6": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1236,
+            363,
+            0,
+            0
+        ],
+        "post_delay": 3217
+    }
+}

@@ -2,7 +2,7 @@
     "task": [
         {
             "name": "DailyFull",
-            "label": "完整日常",
+            "label": "完整日常（涵盖大部分日常操作）",
             "entry": "PCRDailyFullMain",
             "group": [
                 "daily"
@@ -15,10 +15,28 @@
         "custom_action": "SubTask",
         "custom_action_param": {
             "sub": [
-                "StartGame",
-                "DailyReward",
-                "ShopBuy",
-                "SweepStage"
+                "PCRStartGameMain",
+                "PCRTaskRewardMain",
+                "PCRDailyRewardMain",
+                "PCRFreeGachaMain",
+                "PCRExploreDailyMain",
+                "PCRAlchemyDailyMain",
+                "PCRSweepStageMain",
+                "PCRDungeonSweepMain",
+                "PCRDailyActivityMain",
+                "PCRRelicMain",
+                "PCRTempleMain",
+                "PCRShopBuyMain",
+                "PCRBuyStaminaMain",
+                "PCRArenaMain",
+                "PCRPrincessArenaMain",
+                "PCRGuildBattleLikeMain",
+                "PCRGuildBegMain",
+                "PCRGuildHouseRewardMain",
+                "PCRGuildHouseLikeMain",
+                "PCRKnightMain",
+                "PCREnhanceMain",
+                "PCRCakeAffectionMain"
             ],
             "continue": true,
             "strict": false

@@ -1,0 +1,245 @@
+{
+    "task": [
+        {
+            "name": "Relic",
+            "label": "遗迹 / 圣迹",
+            "entry": "PCRRelicMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+
+    "PCRRelicMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRRelicEnterFromAdventure",
+            "PCRRelicAdventureEntry"
+        ]
+    },
+
+    "PCRRelicAdventureEntry": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            729,
+            684,
+            0,
+            0
+        ],
+        "post_delay": 3900,
+        "timeout": 60000,
+        "next": [
+            "PCRRelicEnterFromAdventure"
+        ]
+    },
+
+    "PCRRelicEnterFromAdventure": {
+        "recognition": "TemplateMatch",
+        "template": "relic/adventure_entry.png",
+        "action": "Click",
+        "pre_delay": 3200,
+        "post_delay": 1500,
+        "timeout": 60000,
+        "next": [
+            "PCRRelicSelect"
+        ]
+    },
+
+    "PCRRelicSelect": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            787,
+            453,
+            0,
+            0
+        ],
+        "post_delay": 2990,
+        "next": [
+            "PCRRelicPickSubStage"
+        ]
+    },
+
+    "PCRRelicPickSubStage": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            963,
+            216,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "next": [
+            "PCRRelicSweepButton"
+        ]
+    },
+
+    "PCRRelicSweepButton": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1021,
+            450,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRRelicTicketConfirm"
+        ]
+    },
+
+    "PCRRelicTicketConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "relic/ticket_confirm.png",
+        "action": "Click",
+        "target": [
+            751,
+            493,
+            0,
+            0
+        ],
+        "post_delay": 1730,
+        "timeout": 60000,
+        "next": [
+            "PCRRelicNoAttempts",
+            "PCRRelicSweepResult"
+        ]
+    },
+
+    "PCRRelicNoAttempts": {
+        "recognition": "TemplateMatch",
+        "template": "relic/restore_confirm.png",
+        "action": "Click",
+        "target": [
+            496,
+            493,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRRelicNoAttemptsBack"
+        ]
+    },
+
+    "PCRRelicNoAttemptsBack": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            884,
+            604,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCRRelicLeave"
+        ]
+    },
+
+    "PCRRelicSweepResult": {
+        "recognition": "TemplateMatch",
+        "template": "relic/sweep_result.png",
+        "action": "Click",
+        "target": [
+            672,
+            633,
+            0,
+            0
+        ],
+        "pre_delay": 300,
+        "post_delay": 300,
+        "timeout": 60000,
+        "next": [
+            "PCRRelicSweepDone"
+        ]
+    },
+
+    "PCRRelicSweepDone": {
+        "recognition": "TemplateMatch",
+        "template": "relic/sweep_done.png",
+        "action": "Click",
+        "target": [
+            672,
+            633,
+            0,
+            0
+        ],
+        "pre_delay": 500,
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRRelicPostSweepDispatch"
+        ]
+    },
+
+    "PCRRelicPostSweepDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 60000,
+        "next": [
+            "PCRRelicLimitedShop",
+            "PCRRelicLevelUp",
+            "PCRRelicPreLeave"
+        ]
+    },
+
+    "PCRRelicLimitedShop": {
+        "recognition": "TemplateMatch",
+        "template": "relic/limited_shop.png",
+        "action": "Click",
+        "target": [
+            819,
+            640,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRRelicPreLeave"
+        ]
+    },
+
+    "PCRRelicLevelUp": {
+        "recognition": "TemplateMatch",
+        "template": "relic/level_up.png",
+        "timeout": 60000,
+        "next": [
+            "PCRRelicPreLeave"
+        ]
+    },
+
+    "PCRRelicPreLeave": {
+        "recognition": "TemplateMatch",
+        "template": "relic/leave_btn.png",
+        "threshold": 0.6,
+        "action": "Key",
+        "key": 111,
+        "post_delay": 2310,
+        "timeout": 60000,
+        "next": [
+            "PCRRelicLeave"
+        ]
+    },
+
+    "PCRRelicLeave": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            129,
+            680,
+            0,
+            0
+        ],
+        "post_delay": 1910
+    }
+}

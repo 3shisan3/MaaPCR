@@ -1,0 +1,123 @@
+{
+    "task": [
+        {
+            "name": "DungeonSweep",
+            "label": "露娜塔日常扫荡",
+            "entry": "PCRDungeonSweepMain",
+            "group": [
+                "combat"
+            ]
+        }
+    ],
+
+    "PCRDungeonSweepMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRDungeonEnterAdventure"
+        ]
+    },
+
+    "PCRDungeonEnterAdventure": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            722,
+            687,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRDungeonPickMainAdventure",
+            "PCRDungeonEnterAdventure"
+        ]
+    },
+
+    "PCRDungeonPickMainAdventure": {
+        "recognition": "TemplateMatch",
+        "template": "dungeon/main_adventure.png",
+        "timeout": 60000,
+        "next": [
+            "PCRDungeonEnterTower"
+        ]
+    },
+
+    "PCRDungeonEnterTower": {
+        "recognition": "TemplateMatch",
+        "template": "dungeon/tower.png",
+        "action": "Click",
+        "timeout": 4000,
+        "next": [
+            "PCRDungeonSweep"
+        ]
+    },
+
+    "PCRDungeonSweep": {
+        "recognition": "TemplateMatch",
+        "template": "dungeon/tower_sweep.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "timeout": 4000,
+        "next": [
+            "PCRDungeonSweepOk1"
+        ]
+    },
+
+    "PCRDungeonSweepOk1": {
+        "recognition": "OCR",
+        "expected": [
+            "OK",
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRDungeonSweepConfirm"
+        ]
+    },
+
+    "PCRDungeonSweepConfirm": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            564,
+            648,
+            0,
+            0
+        ],
+        "next": [
+            "PCRDungeonSweepOk2"
+        ]
+    },
+
+    "PCRDungeonSweepOk2": {
+        "recognition": "OCR",
+        "expected": [
+            "OK",
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRDungeonReturnHome"
+        ]
+    },
+
+    "PCRDungeonReturnHome": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            136,
+            680,
+            0,
+            0
+        ],
+        "post_delay": 1000
+    }
+}

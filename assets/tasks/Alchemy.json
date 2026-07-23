@@ -1,0 +1,372 @@
+{
+    "task": [
+        {
+            "name": "AlchemyDaily",
+            "label": "究极炼成日常（每日炼成一次）",
+            "entry": "PCRAlchemyDailyMain",
+            "group": [
+                "daily"
+            ]
+        },
+        {
+            "name": "AlchemyPerforate",
+            "label": "究极炼成刷贯通3（需先进入炼成界面）",
+            "entry": "PCRAlchemyPerforateMain",
+            "group": [
+                "combat"
+            ]
+        }
+    ],
+
+    "_comment_daily": "===== 究极炼成日常 =====",
+
+    "PCRAlchemyDailyMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyDailyEnter"
+        ]
+    },
+
+    "PCRAlchemyDailyEnter": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/alchemy_icon.png",
+        "action": "Click",
+        "post_delay": 6000,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyDailyBadge",
+            "PCRAlchemyDailyLeave"
+        ]
+    },
+
+    "PCRAlchemyDailyBadge": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "alchemy/badge.png",
+            "alchemy/badge2.png"
+        ],
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyDailySkip"
+        ]
+    },
+
+    "PCRAlchemyDailySkip": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/skip.png",
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyDailySkipStory"
+        ]
+    },
+
+    "PCRAlchemyDailySkipStory": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            801,
+            496,
+            0,
+            0
+        ],
+        "next": [
+            "PCRAlchemyDailyGained"
+        ]
+    },
+
+    "PCRAlchemyDailyGained": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/gained.png",
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyDailyLeave"
+        ]
+    },
+
+    "PCRAlchemyDailyLeave": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1500
+    },
+
+    "_comment_perforate": "===== 刷贯通3 =====",
+
+    "PCRAlchemyPerforateMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PCRAlchemyAtPerforatePage"
+        ]
+    },
+
+    "PCRAlchemyAtPerforatePage": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/perforate.png",
+        "threshold": 0.9,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyStartPerforate"
+        ]
+    },
+
+    "PCRAlchemyStartPerforate": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/perforate.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyConfirmPerforate"
+        ]
+    },
+
+    "PCRAlchemyConfirmPerforate": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/ok.png",
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyResultSpeedUp"
+        ]
+    },
+
+    "PCRAlchemyResultSpeedUp": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            647,
+            381,
+            0,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyResultOk"
+        ]
+    },
+
+    "PCRAlchemyResultOk": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/result_ok.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyReturnedToPerforate"
+        ]
+    },
+
+    "PCRAlchemyReturnedToPerforate": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/perforate.png",
+        "threshold": 0.9,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyEvalRolls"
+        ]
+    },
+
+    "PCRAlchemyEvalRolls": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PCRAlchemyCheckLv1",
+            "PCRAlchemyCheckLv2",
+            "PCRAlchemyCheckLv3",
+            "PCRAlchemyCheckLv4",
+            "PCRAlchemyAtPerforatePage"
+        ]
+    },
+
+    "PCRAlchemyCheckLv1": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/perforate_lv3.png",
+        "roi": [
+            201,
+            316,
+            100,
+            40
+        ],
+        "threshold": 0.8,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyCheckLocked1",
+            "PCRAlchemyLockLv3_1"
+        ]
+    },
+
+    "PCRAlchemyCheckLocked1": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/locked.png",
+        "roi": [
+            150,
+            316,
+            100,
+            40
+        ],
+        "threshold": 0.8,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyCheckLv2",
+            "PCRAlchemyCheckLv3",
+            "PCRAlchemyCheckLv4",
+            "PCRAlchemyAtPerforatePage"
+        ]
+    },
+
+    "PCRAlchemyLockLv3_1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            176,
+            331,
+            0,
+            0
+        ]
+    },
+
+    "PCRAlchemyCheckLv2": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/perforate_lv3.png",
+        "roi": [
+            453,
+            320,
+            100,
+            36
+        ],
+        "threshold": 0.8,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyCheckLocked2",
+            "PCRAlchemyLockLv3_2"
+        ]
+    },
+
+    "PCRAlchemyCheckLocked2": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/locked.png",
+        "roi": [
+            399,
+            316,
+            100,
+            40
+        ],
+        "threshold": 0.8,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyCheckLv3",
+            "PCRAlchemyCheckLv4",
+            "PCRAlchemyAtPerforatePage"
+        ]
+    },
+
+    "PCRAlchemyLockLv3_2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            427,
+            331,
+            0,
+            0
+        ]
+    },
+
+    "PCRAlchemyCheckLv3": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/perforate_lv3.png",
+        "roi": [
+            190,
+            352,
+            100,
+            36
+        ],
+        "threshold": 0.8,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyCheckLocked3",
+            "PCRAlchemyLockLv3_3"
+        ]
+    },
+
+    "PCRAlchemyCheckLocked3": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/locked.png",
+        "roi": [
+            97,
+            349,
+            100,
+            40
+        ],
+        "threshold": 0.8,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyCheckLv4",
+            "PCRAlchemyAtPerforatePage"
+        ]
+    },
+
+    "PCRAlchemyLockLv3_3": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            176,
+            370,
+            0,
+            0
+        ]
+    },
+
+    "PCRAlchemyCheckLv4": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/perforate_lv3.png",
+        "roi": [
+            453,
+            356,
+            100,
+            36
+        ],
+        "threshold": 0.8,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyCheckLocked4",
+            "PCRAlchemyLockLv3_4"
+        ]
+    },
+
+    "PCRAlchemyCheckLocked4": {
+        "recognition": "TemplateMatch",
+        "template": "alchemy/locked.png",
+        "roi": [
+            381,
+            352,
+            100,
+            40
+        ],
+        "threshold": 0.8,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyAtPerforatePage"
+        ]
+    },
+
+    "PCRAlchemyLockLv3_4": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            427,
+            367,
+            0,
+            0
+        ]
+    }
+}

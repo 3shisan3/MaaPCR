@@ -1,0 +1,419 @@
+{
+    "task": [
+        {
+            "name": "Arena",
+            "label": "竞技场（含公主竞技场衔接）",
+            "entry": "PCRArenaMain",
+            "group": [
+                "combat"
+            ]
+        },
+        {
+            "name": "PrincessArena",
+            "label": "公主竞技场",
+            "entry": "PCRPrincessArenaMain",
+            "group": [
+                "combat"
+            ]
+        }
+    ],
+
+    "PCRArenaMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRArenaStart",
+            "PCRArenaEnterAdventure"
+        ]
+    },
+
+    "PCRArenaEnterAdventure": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            729,
+            684,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "next": [
+            "PCRArenaStart"
+        ]
+    },
+
+    "PCRArenaStart": {
+        "recognition": "TemplateMatch",
+        "template": "arena/arena_battle.png",
+        "post_delay": 3000,
+        "rate_limit": 400,
+        "timeout": 60000,
+        "next": [
+            "PCRArenaCooldownReturn",
+            "PCRArenaAlreadyDone",
+            "PCRArenaBattleStartHook",
+            "PCRArenaEnterBattlePage"
+        ]
+    },
+
+    "PCRArenaAlreadyDone": {
+        "recognition": "TemplateMatch",
+        "template": "arena/arena_done.png",
+        "post_delay": 1000,
+        "timeout": 60000
+    },
+
+    "PCRArenaEnterBattlePage": {
+        "recognition": "TemplateMatch",
+        "template": "arena/arena_battle.png",
+        "action": "Click",
+        "pre_delay": 3000,
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRArenaDefenseResultTemplate",
+            "PCRArenaDefenseResultOcr",
+            "PCRArenaBattlePick"
+        ]
+    },
+
+    "PCRArenaBattlePick": {
+        "recognition": "TemplateMatch",
+        "template": "arena/arena_entered.png",
+        "action": "Click",
+        "target": [
+            661,
+            514,
+            0,
+            0
+        ],
+        "pre_delay": 3000,
+        "post_delay": 2870,
+        "timeout": 60000
+    },
+
+    "PCRArenaDefenseResultTemplate": {
+        "recognition": "TemplateMatch",
+        "template": "arena/defense_result.png",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRArenaLeaveDefenseResult"
+        ]
+    },
+
+    "PCRArenaDefenseResultOcr": {
+        "recognition": "OCR",
+        "expected": [
+            "防御结果",
+            "防守结果"
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRArenaLeaveDefenseResult"
+        ]
+    },
+
+    "PCRArenaLeaveDefenseResult": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1500
+    },
+
+    "PCRArenaBattleStartHook": {
+        "recognition": "TemplateMatch",
+        "template": "arena/battle_start.png",
+        "action": "Click",
+        "post_delay": 200,
+        "timeout": 120000,
+        "next": [
+            "PCRArenaSkip"
+        ]
+    },
+
+    "PCRArenaSkip": {
+        "recognition": "TemplateMatch",
+        "template": "arena/battle_skip.png",
+        "action": "Click",
+        "pre_delay": 300,
+        "post_delay": 1000,
+        "timeout": 240000,
+        "next": [
+            "PCRArenaNextStep"
+        ]
+    },
+
+    "PCRArenaNextStep": {
+        "recognition": "OCR",
+        "expected": "下一步",
+        "action": "Click",
+        "post_delay": 8000,
+        "timeout": 240000,
+        "next": [
+            "PCRArenaRankDispatch"
+        ]
+    },
+
+    "PCRArenaRankDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 60000,
+        "next": [
+            "PCRArenaRankFound",
+            "PCRArenaNoRank"
+        ]
+    },
+
+    "PCRArenaRankFound": {
+        "recognition": "TemplateMatch",
+        "template": "arena/rank.png",
+        "post_delay": 2510,
+        "timeout": 60000,
+        "next": [
+            "PCRArenaRankFoundBack"
+        ]
+    },
+
+    "PCRArenaRankFoundBack": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 2013,
+        "next": [
+            "PCRArenaBackToAdventure"
+        ]
+    },
+
+    "PCRArenaNoRank": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 2120,
+        "next": [
+            "PCRArenaReturnHome"
+        ]
+    },
+
+    "PCRArenaBackToAdventure": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 2810,
+        "next": [
+            "PCRArenaReturnHome"
+        ]
+    },
+
+    "PCRArenaReturnHome": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 3000
+    },
+
+    "PCRArenaCooldownReturn": {
+        "recognition": "TemplateMatch",
+        "template": "arena/cooldown.png",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1500,
+        "next": [
+            "PCRArenaCooldownReturn2"
+        ]
+    },
+
+    "PCRArenaCooldownReturn2": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1000,
+        "next": [
+            "PCRArenaCooldownReturn3"
+        ]
+    },
+
+    "PCRArenaCooldownReturn3": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1010
+    },
+
+    "_comment_princess": "===== 公主竞技场 =====",
+
+    "PCRPrincessArenaMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 1000,
+        "next": [
+            "PCRPrincessArenaEnter"
+        ]
+    },
+
+    "PCRPrincessArenaEnter": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            686,
+            698,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCRPrincessArenaPick",
+            "PCRPrincessArenaEnter"
+        ]
+    },
+
+    "PCRPrincessArenaPick": {
+        "recognition": "TemplateMatch",
+        "template": "arena/princess_arena.png",
+        "action": "Click",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRArenaDefenseResultTemplate",
+            "PCRArenaDefenseResultOcr",
+            "PCRPrincessArenaBattlePick"
+        ]
+    },
+
+    "PCRPrincessArenaBattlePick": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            661,
+            514,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCRPrincessArenaTeamSelect1"
+        ]
+    },
+
+    "PCRPrincessArenaTeamSelect1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1146,
+            594,
+            0,
+            0
+        ],
+        "pre_delay": 1100,
+        "next": [
+            "PCRPrincessArenaTeamSelect2"
+        ]
+    },
+
+    "PCRPrincessArenaTeamSelect2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1103,
+            586,
+            0,
+            0
+        ],
+        "pre_delay": 700,
+        "timeout": 60000,
+        "next": [
+            "PCRPrincessArenaBattleStart"
+        ]
+    },
+
+    "PCRPrincessArenaBattleStart": {
+        "recognition": "TemplateMatch",
+        "template": "arena/battle_start.png",
+        "action": "Click",
+        "timeout": 420000,
+        "next": [
+            "PCRPrincessArenaSkip"
+        ]
+    },
+
+    "PCRPrincessArenaSkip": {
+        "recognition": "TemplateMatch",
+        "template": "arena/battle_skip.png",
+        "action": "Click",
+        "pre_delay": 300,
+        "post_delay": 12000,
+        "timeout": 420000,
+        "next": [
+            "PCRPrincessArenaNextStep"
+        ]
+    },
+
+    "PCRPrincessArenaNextStep": {
+        "recognition": "OCR",
+        "expected": "下一步",
+        "action": "Click",
+        "post_delay": 10000,
+        "timeout": 240000,
+        "next": [
+            "PCRPrincessArenaRankDispatch"
+        ]
+    },
+
+    "PCRPrincessArenaRankDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 60000,
+        "next": [
+            "PCRPrincessArenaRankFound",
+            "PCRPrincessArenaNoRank"
+        ]
+    },
+
+    "PCRPrincessArenaRankFound": {
+        "recognition": "TemplateMatch",
+        "template": "arena/rank.png",
+        "post_delay": 3510,
+        "timeout": 60000,
+        "next": [
+            "PCRPrincessArenaRankFoundBack"
+        ]
+    },
+
+    "PCRPrincessArenaRankFoundBack": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 3210,
+        "next": [
+            "PCRPrincessArenaBackToAdventure"
+        ]
+    },
+
+    "PCRPrincessArenaNoRank": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 2230,
+        "next": [
+            "PCRPrincessArenaReturnHome"
+        ]
+    },
+
+    "PCRPrincessArenaBackToAdventure": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 2810,
+        "next": [
+            "PCRPrincessArenaReturnHome"
+        ]
+    },
+
+    "PCRPrincessArenaReturnHome": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 2930
+    }
+}

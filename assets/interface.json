@@ -61,14 +61,2228 @@
             "name": "shop",
             "label": "商店",
             "default_expand": true
+        },
+        {
+            "name": "tools",
+            "label": "小工具",
+            "default_expand": false
         }
     ],
-    "task": [],
+    "task": [
+        {
+            "name": "LaunchAccelerator",
+            "entry": "PCRLaunchAcceleratorMain"
+        },
+        {
+            "name": "StartGame",
+            "entry": "PCRStartGameMain"
+        },
+        {
+            "name": "TaskReward",
+            "entry": "PCRTaskRewardMain"
+        },
+        {
+            "name": "DailyReward",
+            "entry": "PCRDailyRewardMain"
+        },
+        {
+            "name": "DailySchedule",
+            "entry": "PCRDailyScheduleEntry"
+        },
+        {
+            "name": "DailyGift",
+            "entry": "PCRDailyGiftEntry"
+        },
+        {
+            "name": "DailyActivity",
+            "entry": "PCRDailyActivityMain"
+        },
+        {
+            "name": "ExploreDaily",
+            "entry": "PCRExploreDailyMain"
+        },
+        {
+            "name": "ExploreAccelerate",
+            "entry": "PCRExploreAccelerateMain"
+        },
+        {
+            "name": "SweepStage",
+            "entry": "PCRSweepStageMain"
+        },
+        {
+            "name": "DungeonSweep",
+            "entry": "PCRDungeonSweepMain"
+        },
+        {
+            "name": "Temple",
+            "entry": "PCRTempleMain"
+        },
+        {
+            "name": "Relic",
+            "entry": "PCRRelicMain"
+        },
+        {
+            "name": "Arena",
+            "entry": "PCRArenaMain"
+        },
+        {
+            "name": "PrincessArena",
+            "entry": "PCRPrincessArenaMain"
+        },
+        {
+            "name": "AlchemyDaily",
+            "entry": "PCRAlchemyDailyMain"
+        },
+        {
+            "name": "AlchemyPerforate",
+            "entry": "PCRAlchemyPerforateMain"
+        },
+        {
+            "name": "ShopBuy",
+            "entry": "PCRShopBuyMain"
+        },
+        {
+            "name": "BuyStamina",
+            "entry": "PCRBuyStaminaMain"
+        },
+        {
+            "name": "FreeGacha",
+            "entry": "PCRFreeGachaMain"
+        },
+        {
+            "name": "Knight",
+            "entry": "PCRKnightMain"
+        },
+        {
+            "name": "Enhance",
+            "entry": "PCREnhanceMain"
+        },
+        {
+            "name": "CakeAffection",
+            "entry": "PCRCakeAffectionMain"
+        },
+        {
+            "name": "GuildHouseReward",
+            "entry": "PCRGuildHouseRewardMain"
+        },
+        {
+            "name": "GuildHouseLike",
+            "entry": "PCRGuildHouseLikeMain"
+        },
+        {
+            "name": "GuildBeg",
+            "entry": "PCRGuildBegMain"
+        },
+        {
+            "name": "GuildBattleLike",
+            "entry": "PCRGuildBattleLikeMain"
+        },
+        {
+            "name": "ToolCharSurvive",
+            "entry": "PCRToolCharSurviveMain"
+        },
+        {
+            "name": "ToolTimeRemain",
+            "entry": "PCRToolTimeRemainMain"
+        },
+        {
+            "name": "DailyFull",
+            "entry": "PCRDailyFullMain"
+        },
+        {
+            "name": "FragmentDungeon",
+            "entry": "PCRFragmentDungeonMain"
+        },
+        {
+            "name": "FragmentArena",
+            "entry": "PCRFragmentArenaMain"
+        },
+        {
+            "name": "FragmentPrincessArena",
+            "entry": "PCRFragmentPrincessMain"
+        },
+        {
+            "name": "StoryRole",
+            "entry": "PCRStoryRoleMain"
+        },
+        {
+            "name": "StoryTower",
+            "entry": "PCRStoryTowerMain"
+        },
+        {
+            "name": "StoryActivity",
+            "entry": "PCRStoryActivityMain"
+        },
+        {
+            "name": "StoryMain",
+            "entry": "PCRStoryMainMain"
+        },
+        {
+            "name": "StoryBirthday",
+            "entry": "PCRStoryBirthdayMain"
+        },
+        {
+            "name": "Cruise",
+            "entry": "PCRCruiseMain"
+        },
+        {
+            "name": "ExploreEvent",
+            "entry": "PCRExploreEventMain"
+        },
+        {
+            "name": "Breeding",
+            "entry": "PCRBreedingMain"
+        },
+        {
+            "name": "AutoActivity",
+            "entry": "PCRAutoActivityMain"
+        },
+        {
+            "name": "SideActivity",
+            "entry": "PCRSideActivityMain"
+        }
+    ],
     "import": [
+        "tasks/Accelerator.json",
         "tasks/Startup.json",
+        "tasks/TaskReward.json",
         "tasks/DailyReward.json",
+        "tasks/DailyActivity.json",
+        "tasks/Explore.json",
         "tasks/Combat.json",
+        "tasks/Dungeon.json",
+        "tasks/Temple.json",
+        "tasks/Relic.json",
+        "tasks/Arena.json",
+        "tasks/Alchemy.json",
         "tasks/Shop.json",
+        "tasks/BuyStamina.json",
+        "tasks/Gacha.json",
+        "tasks/Enhance.json",
+        "tasks/CakeAffection.json",
+        "tasks/Guild.json",
+        "tasks/Tools.json",
+        "tasks/Fragments.json",
+        "tasks/Story.json",
+        "tasks/Cruise.json",
+        "tasks/ExploreEvent.json",
+        "tasks/Breeding.json",
+        "tasks/ActivityAdvanced.json",
         "tasks/preset/DailyFull.json"
-    ]
+    ],
+    "option": {
+        "地下城碎片1": {
+            "cases": [
+                {
+                    "name": "不额外购买",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "DirectHit",
+                            "action": "DoNothing"
+                        }
+                    }
+                },
+                {
+                    "name": "杏奈_海盗",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/杏奈_海盗.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "玲奈_万圣节",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/玲奈_万圣节.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "克萝依_圣学祭",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/克萝依_圣学祭.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "步末",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/步末.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "茉莉",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/茉莉.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "美里",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/美里.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "铃",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/铃.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "凯露",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/凯露.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "由加利",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/由加利.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "茜里",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/茜里.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "空花",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/空花.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "深月",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/深月.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "真步",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/真步.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "望",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/望.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "地下城碎片2": {
+            "cases": [
+                {
+                    "name": "不额外购买",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "DirectHit",
+                            "action": "DoNothing"
+                        }
+                    }
+                },
+                {
+                    "name": "杏奈_海盗",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/杏奈_海盗.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "玲奈_万圣节",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/玲奈_万圣节.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "克萝依_圣学祭",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/克萝依_圣学祭.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "步末",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/步末.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "茉莉",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/茉莉.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "美里",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/美里.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "铃",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/铃.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "凯露",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/凯露.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "由加利",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/由加利.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "茜里",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/茜里.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "空花",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/空花.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "深月",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/深月.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "真步",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/真步.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "望",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/望.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "地下城碎片3": {
+            "cases": [
+                {
+                    "name": "不额外购买",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "DirectHit",
+                            "action": "DoNothing"
+                        }
+                    }
+                },
+                {
+                    "name": "杏奈_海盗",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/杏奈_海盗.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "玲奈_万圣节",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/玲奈_万圣节.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "克萝依_圣学祭",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/克萝依_圣学祭.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "步末",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/步末.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "茉莉",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/茉莉.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "美里",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/美里.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "铃",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/铃.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "凯露",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/凯露.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "由加利",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/由加利.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "茜里",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/茜里.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "空花",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/空花.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "深月",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/深月.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "真步",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/真步.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "望",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/望.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "地下城刷新次数": {
+            "cases": [
+                {
+                    "name": "不刷新",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "刷新到50停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_50.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "刷新到100停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_100.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "刷新到200停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_200.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "刷新到500停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_500.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "无限刷新",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/shop_icon.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "竞技场碎片1": {
+            "cases": [
+                {
+                    "name": "不额外购买",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "DirectHit",
+                            "action": "DoNothing"
+                        }
+                    }
+                },
+                {
+                    "name": "优衣_夏日",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/优衣_夏日.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "璃乃_圣诞节_妹妹真可爱",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/璃乃_圣诞节_妹妹真可爱.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "碧_工作服",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/碧_工作服.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "七七香",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/七七香.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "铃音",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/铃音.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "日和",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/日和.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "未奏希",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/未奏希.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "珠希",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/珠希.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "莫妮卡",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/莫妮卡.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "璃乃_好可爱",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/璃乃_好可爱.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "竞技场碎片2": {
+            "cases": [
+                {
+                    "name": "不额外购买",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "DirectHit",
+                            "action": "DoNothing"
+                        }
+                    }
+                },
+                {
+                    "name": "优衣_夏日",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/优衣_夏日.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "璃乃_圣诞节_妹妹真可爱",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/璃乃_圣诞节_妹妹真可爱.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "碧_工作服",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/碧_工作服.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "七七香",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/七七香.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "铃音",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/铃音.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "日和",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/日和.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "未奏希",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/未奏希.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "珠希",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/珠希.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "莫妮卡",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/莫妮卡.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "璃乃_好可爱",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/璃乃_好可爱.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "竞技场碎片3": {
+            "cases": [
+                {
+                    "name": "不额外购买",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "DirectHit",
+                            "action": "DoNothing"
+                        }
+                    }
+                },
+                {
+                    "name": "优衣_夏日",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/优衣_夏日.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "璃乃_圣诞节_妹妹真可爱",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/璃乃_圣诞节_妹妹真可爱.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "碧_工作服",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/碧_工作服.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "七七香",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/七七香.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "铃音",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/铃音.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "日和",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/日和.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "未奏希",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/未奏希.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "珠希",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/珠希.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "莫妮卡",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/莫妮卡.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "璃乃_好可爱",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/璃乃_好可爱.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "竞技场刷新次数": {
+            "cases": [
+                {
+                    "name": "不刷新",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "刷新到50停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_50.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "刷新到100停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_100.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "刷新到200停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_200.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "刷新到500停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_500.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "无限刷新",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/shop_icon.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "公主竞技场碎片1": {
+            "cases": [
+                {
+                    "name": "不额外购买",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "DirectHit",
+                            "action": "DoNothing"
+                        }
+                    }
+                },
+                {
+                    "name": "千歌_夏日",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/千歌_夏日.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "真琴_灰姑娘",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/真琴_灰姑娘.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "坊希",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/坊希.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "玲奈",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/玲奈.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "宫子",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/宫子.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "香织",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/香织.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "初音",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/初音.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "杏奈",
+                    "pipeline_override": {
+                        "PCRFragmentSlot1": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/杏奈.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "公主竞技场碎片2": {
+            "cases": [
+                {
+                    "name": "不额外购买",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "DirectHit",
+                            "action": "DoNothing"
+                        }
+                    }
+                },
+                {
+                    "name": "千歌_夏日",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/千歌_夏日.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "真琴_灰姑娘",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/真琴_灰姑娘.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "坊希",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/坊希.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "玲奈",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/玲奈.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "宫子",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/宫子.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "香织",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/香织.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "初音",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/初音.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "杏奈",
+                    "pipeline_override": {
+                        "PCRFragmentSlot2": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/杏奈.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "公主竞技场碎片3": {
+            "cases": [
+                {
+                    "name": "不额外购买",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "DirectHit",
+                            "action": "DoNothing"
+                        }
+                    }
+                },
+                {
+                    "name": "千歌_夏日",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/千歌_夏日.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "真琴_灰姑娘",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/真琴_灰姑娘.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "坊希",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/坊希.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "玲奈",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/玲奈.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "宫子",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/宫子.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "香织",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/香织.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "初音",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/初音.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "杏奈",
+                    "pipeline_override": {
+                        "PCRFragmentSlot3": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/role/杏奈.png",
+                            "threshold": 0.9,
+                            "action": "Click",
+                            "target_offset": [
+                                70,
+                                -12,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "公主竞技场刷新次数": {
+            "cases": [
+                {
+                    "name": "不刷新",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "刷新到50停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_50.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "刷新到100停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_100.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "刷新到200停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_200.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "刷新到500停止",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/refresh_500.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "无限刷新",
+                    "pipeline_override": {
+                        "PCRFragmentRefreshDispatch": {
+                            "recognition": "TemplateMatch",
+                            "template": "fragments/shop_icon.png",
+                            "threshold": 0.9,
+                            "next": [
+                                "PCRFragmentBackToHome"
+                            ],
+                            "interrupt": [
+                                "PCRFragmentClickRefresh"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    }
 }

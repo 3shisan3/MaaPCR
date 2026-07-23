@@ -1,0 +1,65 @@
+{
+    "task": [
+        {
+            "name": "Temple",
+            "label": "神殿",
+            "entry": "PCRTempleMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+
+    "PCRTempleMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRTempleEnterFromAdventure",
+            "PCRTempleAdventureEntry"
+        ]
+    },
+
+    "PCRTempleAdventureEntry": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            729,
+            684,
+            0,
+            0
+        ],
+        "post_delay": 3900,
+        "next": [
+            "PCRTempleEnterFromAdventure"
+        ]
+    },
+
+    "PCRTempleEnterFromAdventure": {
+        "recognition": "TemplateMatch",
+        "template": "temple/adventure_entry.png",
+        "action": "Click",
+        "pre_delay": 3200,
+        "post_delay": 1600,
+        "timeout": 60000,
+        "next": [
+            "PCRTemplePick"
+        ]
+    },
+
+    "PCRTemplePick": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1096,
+            453,
+            0,
+            0
+        ],
+        "post_delay": 2990,
+        "next": [
+            "PCRRelicPickSubStage"
+        ]
+    }
+}

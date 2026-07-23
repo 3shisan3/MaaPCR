@@ -1,0 +1,97 @@
+{
+    "task": [
+        {
+            "name": "FreeGacha",
+            "label": "免费扭蛋 10 连",
+            "entry": "PCRFreeGachaMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+
+    "PCRFreeGachaMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRGachaAllDone",
+            "PCRGachaUpdated",
+            "PCRGachaStartFree10",
+            "PCRGachaNormalTab",
+            "PCRGachaMenu"
+        ]
+    },
+
+    "PCRGachaMenu": {
+        "recognition": "TemplateMatch",
+        "template": "gacha/menu.png",
+        "action": "Click"
+    },
+
+    "PCRGachaNormalTab": {
+        "recognition": "OCR",
+        "expected": "普通",
+        "action": "Click",
+        "post_delay": 1330
+    },
+
+    "PCRGachaStartFree10": {
+        "recognition": "TemplateMatch",
+        "template": "gacha/free10.png",
+        "action": "Click",
+        "next": [
+            "PCRGachaConfirm"
+        ]
+    },
+
+    "PCRGachaConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "gacha/ok.png",
+        "action": "Click",
+        "next": [
+            "PCRGachaConfirmOk3"
+        ]
+    },
+
+    "PCRGachaConfirmOk3": {
+        "recognition": "TemplateMatch",
+        "template": "gacha/ok3.png",
+        "action": "Click",
+        "post_delay": 1510
+    },
+
+    "PCRGachaAllDone": {
+        "recognition": "FeatureMatch",
+        "template": "gacha/done.png",
+        "green_mask": true,
+        "action": "Key",
+        "key": 111
+    },
+
+    "PCRGachaUpdated": {
+        "recognition": "TemplateMatch",
+        "template": "gacha/updated.png",
+        "post_delay": 3320,
+        "next": [
+            "PCRGachaUpdatedNext"
+        ]
+    },
+
+    "PCRGachaUpdatedNext": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 2810,
+        "next": [
+            "PCRGachaUpdatedClose"
+        ]
+    },
+
+    "PCRGachaUpdatedClose": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111
+    }
+}

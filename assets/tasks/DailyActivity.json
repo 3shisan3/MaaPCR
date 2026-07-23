@@ -1,0 +1,287 @@
+{
+    "task": [
+        {
+            "name": "DailyActivity",
+            "label": "日常活动（含扫荡 + Very Hard BOSS + 领奖）",
+            "entry": "PCRDailyActivityMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+
+    "PCRDailyActivityMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityFromShop"
+        ]
+    },
+
+    "PCRDailyActivityFromShop": {
+        "recognition": "TemplateMatch",
+        "template": "startup/home_shop.png",
+        "action": "Click",
+        "target": [
+            726,
+            680,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityEnter",
+            "PCRDailyActivityFromShop"
+        ]
+    },
+
+    "PCRDailyActivityEnter": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "activity/activity.png",
+            "activity/rerun.png"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityDispatch"
+        ]
+    },
+
+    "PCRDailyActivityDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PCRDailyActivityStoryMenu",
+            "PCRDailyActivityLoginReward",
+            "PCRDailyActivityDispatch"
+        ]
+    },
+
+    "PCRDailyActivityStoryMenu": {
+        "recognition": "TemplateMatch",
+        "template": "activity/story_menu.png",
+        "threshold": 0.6,
+        "action": "Click",
+        "target": [
+            643,
+            493,
+            0,
+            0
+        ],
+        "timeout": 360000,
+        "next": [
+            "PCRDailyActivityLoginReward",
+            "PCRDailyActivityStoryMenu"
+        ]
+    },
+
+    "PCRDailyActivityLoginReward": {
+        "recognition": "TemplateMatch",
+        "template": "activity/login_reward.png",
+        "action": "Click",
+        "target": [
+            643,
+            493,
+            0,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityAdventureList",
+            "PCRDailyActivitySweep"
+        ]
+    },
+
+    "PCRDailyActivitySweep": {
+        "recognition": "TemplateMatch",
+        "template": "activity/sweep_btn.png",
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivitySweepStart"
+        ]
+    },
+
+    "PCRDailyActivitySweepStart": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1128,
+            655,
+            0,
+            0
+        ],
+        "post_delay": 3000,
+        "next": [
+            "PCRSweepAttemptsDispatch"
+        ]
+    },
+
+    "PCRDailyActivityAdventureList": {
+        "recognition": "TemplateMatch",
+        "template": "activity/sweep_done.png",
+        "action": "Key",
+        "key": 111,
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityBossPress"
+        ]
+    },
+
+    "PCRDailyActivityBossPress": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityPickBoss"
+        ]
+    },
+
+    "PCRDailyActivityPickBoss": {
+        "recognition": "OCR",
+        "expected": [
+            "BOSS"
+        ],
+        "roi": [
+            898,
+            93,
+            360,
+            320
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivitySwipeBoss"
+        ]
+    },
+
+    "PCRDailyActivitySwipeBoss": {
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [
+            1064,
+            363,
+            0,
+            0
+        ],
+        "end": [
+            1085,
+            230,
+            0,
+            0
+        ],
+        "duration": 200,
+        "post_delay": 800,
+        "next": [
+            "PCRDailyActivityPickVeryHard"
+        ]
+    },
+
+    "PCRDailyActivityPickVeryHard": {
+        "recognition": "OCR",
+        "expected": [
+            "VERYHARD",
+            "VERY"
+        ],
+        "roi": [
+            898,
+            93,
+            360,
+            320
+        ],
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityBeatBoss"
+        ]
+    },
+
+    "PCRDailyActivityBeatBoss": {
+        "recognition": "TemplateMatch",
+        "template": "activity/beat_boss.png",
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityBeatBoss2"
+        ]
+    },
+
+    "PCRDailyActivityBeatBoss2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            798,
+            496,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityBeatBoss3"
+        ]
+    },
+
+    "PCRDailyActivityBeatBoss3": {
+        "recognition": "OCR",
+        "expected": [
+            "OK",
+            "确认"
+        ],
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityClaimTask"
+        ]
+    },
+
+    "PCRDailyActivityClaimTask": {
+        "recognition": "TemplateMatch",
+        "template": "activity/task_reward.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityClaimTask2"
+        ]
+    },
+
+    "PCRDailyActivityClaimTask2": {
+        "recognition": "TemplateMatch",
+        "template": "activity/claim_task.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityLeave"
+        ]
+    },
+
+    "PCRDailyActivityLeave": {
+        "recognition": "TemplateMatch",
+        "template": "activity/leave.png",
+        "action": "Click",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRDailyActivityReturnHome"
+        ]
+    },
+
+    "PCRDailyActivityReturnHome": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            136,
+            680,
+            0,
+            0
+        ],
+        "post_delay": 1000
+    }
+}

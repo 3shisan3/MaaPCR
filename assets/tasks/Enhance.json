@@ -1,0 +1,281 @@
+{
+    "task": [
+        {
+            "name": "Knight",
+            "label": "公主骑士（装备一键强化）",
+            "entry": "PCRKnightMain",
+            "group": [
+                "daily"
+            ]
+        },
+        {
+            "name": "Enhance",
+            "label": "角色全部强化",
+            "entry": "PCREnhanceMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+
+    "_comment_knight": "===== 公主骑士 =====",
+
+    "PCRKnightMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 4000,
+        "timeout": 60000,
+        "next": [
+            "PCRKnightSelectPage"
+        ]
+    },
+
+    "PCRKnightSelectPage": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            424,
+            687,
+            0,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCRKnightEnhanceAll",
+            "PCRKnightSelectPage"
+        ]
+    },
+
+    "PCRKnightEnhanceAll": {
+        "recognition": "TemplateMatch",
+        "template": "knight/enhance_all.png",
+        "action": "Click",
+        "post_delay": 500,
+        "timeout": 60000,
+        "next": [
+            "PCRKnightNoMaterial",
+            "PCRKnightEnhanceAll2"
+        ]
+    },
+
+    "PCRKnightNoMaterial": {
+        "recognition": "TemplateMatch",
+        "template": "knight/no_material.png",
+        "post_delay": 1000,
+        "next": [
+            "PCRKnightReturnHome"
+        ]
+    },
+
+    "PCRKnightEnhanceAll2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            801,
+            640,
+            0,
+            0
+        ],
+        "post_delay": 4000,
+        "next": [
+            "PCRKnightReturnHome"
+        ]
+    },
+
+    "PCRKnightReturnHome": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111
+    },
+
+    "_comment_enhance": "===== 角色全部强化 =====",
+
+    "PCREnhanceMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCREnhanceSelectPage"
+        ]
+    },
+
+    "PCREnhanceSelectPage": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            269,
+            680,
+            0,
+            0
+        ],
+        "post_delay": 3000,
+        "timeout": 180000,
+        "next": [
+            "PCREnhanceAllButton",
+            "PCREnhanceSelectPage"
+        ]
+    },
+
+    "PCREnhanceAllButton": {
+        "recognition": "TemplateMatch",
+        "template": "enhance/all_enhance.png",
+        "action": "Click",
+        "post_delay": 2500,
+        "timeout": 60000,
+        "next": [
+            "PCREnhancePickAll"
+        ]
+    },
+
+    "PCREnhancePickAll": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            93,
+            154,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCREnhancePickTarget"
+        ]
+    },
+
+    "PCREnhancePickTarget": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            133,
+            518,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCREnhanceDoneCheck"
+        ]
+    },
+
+    "PCREnhanceDoneCheck": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PCREnhanceAutoSelect"
+        ]
+    },
+
+    "PCREnhanceAutoSelect": {
+        "recognition": "TemplateMatch",
+        "template": "enhance/auto_select.png",
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCREnhanceConfirm"
+        ]
+    },
+
+    "PCREnhanceConfirm": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            794,
+            644,
+            0,
+            0
+        ],
+        "next": [
+            "PCREnhanceAllDone",
+            "PCREnhanceConfirmModal",
+            "PCREnhanceConfirm"
+        ]
+    },
+
+    "PCREnhanceAllDone": {
+        "recognition": "TemplateMatch",
+        "template": "enhance/pick_role.png",
+        "timeout": 60000,
+        "next": [
+            "PCREnhanceRankUp",
+            "PCREnhanceRankNext"
+        ]
+    },
+
+    "PCREnhanceRankUp": {
+        "recognition": "TemplateMatch",
+        "template": "enhance/rank_up.png",
+        "threshold": 0.9,
+        "timeout": 60000,
+        "next": [
+            "PCREnhanceBack"
+        ]
+    },
+
+    "PCREnhanceBack": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1000,
+        "next": [
+            "PCREnhanceBack2"
+        ]
+    },
+
+    "PCREnhanceBack2": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111
+    },
+
+    "PCREnhanceRankNext": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "PCREnhanceStopIfNoTarget",
+            "PCREnhanceAutoSelect"
+        ]
+    },
+
+    "PCREnhanceStopIfNoTarget": {
+        "recognition": "TemplateMatch",
+        "template": "enhance/all_enhance.png",
+        "next": [
+            "PCREnhanceBack2"
+        ]
+    },
+
+    "PCREnhanceConfirmModal": {
+        "recognition": "TemplateMatch",
+        "template": "enhance/confirm.png",
+        "action": "Click",
+        "target": [
+            794,
+            637,
+            0,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCREnhanceComplete"
+        ]
+    },
+
+    "PCREnhanceComplete": {
+        "recognition": "TemplateMatch",
+        "template": "enhance/done.png",
+        "action": "Click",
+        "target": [
+            654,
+            644,
+            0,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCREnhanceDoneCheck"
+        ]
+    }
+}

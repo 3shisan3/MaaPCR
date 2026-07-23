@@ -1,0 +1,222 @@
+{
+    "task": [
+        {
+            "name": "LaunchAccelerator",
+            "label": "启动加速器加速 PCR",
+            "entry": "PCRLaunchAcceleratorMain",
+            "group": [
+                "daily"
+            ]
+        },
+        {
+            "name": "ExploreAccelerate",
+            "label": "探险加速（缩短时间）",
+            "entry": "PCRExploreAccelerateMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+
+    "_comment_accelerator": "===== 加速器 → 打开公主连结 =====",
+
+    "PCRLaunchAcceleratorMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PCRAcceleratorEnter"
+        ]
+    },
+
+    "PCRAcceleratorEnter": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 180000,
+        "next": [
+            "PCRAcceleratorClick"
+        ]
+    },
+
+    "PCRAcceleratorClick": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 180000,
+        "next": [
+            "PCRAcceleratorState"
+        ]
+    },
+
+    "PCRAcceleratorState": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PCRAcceleratorPickApp",
+            "PCRAcceleratorGameIcon",
+            "PCRAcceleratorState"
+        ]
+    },
+
+    "PCRAcceleratorPickApp": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "accelerator/surfboard.png",
+            "accelerator/clashmeta.png"
+        ],
+        "threshold": 0.9,
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 180000
+    },
+
+    "PCRAcceleratorGameIcon": {
+        "recognition": "TemplateMatch",
+        "template": "accelerator/game_icon.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRAcceleratorStartByOcr"
+        ]
+    },
+
+    "PCRAcceleratorStartByOcr": {
+        "recognition": "OCR",
+        "expected": [
+            "立即加速",
+            "开始加速",
+            "加速游戏",
+            "加速"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 180000
+    },
+
+    "_comment_explore_accelerate": "===== 探险加速：使用加速券缩短时间 =====",
+
+    "PCRExploreAccelerateMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreAccStartEvent",
+            "PCRExploreAccPickAdventure"
+        ]
+    },
+
+    "PCRExploreAccPickAdventure": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            729,
+            684,
+            0,
+            0
+        ],
+        "post_delay": 3900,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreAccStartEvent"
+        ]
+    },
+
+    "PCRExploreAccStartEvent": {
+        "recognition": "TemplateMatch",
+        "template": "explore/depart_again.png",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreAccEnterList"
+        ]
+    },
+
+    "PCRExploreAccEnterList": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1226,
+            133,
+            0,
+            0
+        ],
+        "post_delay": 1500,
+        "next": [
+            "PCRExploreAccPickTeam"
+        ]
+    },
+
+    "PCRExploreAccPickTeam": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            970,
+            219,
+            0,
+            0
+        ],
+        "post_delay": 1500,
+        "rate_limit": 10,
+        "next": [
+            "PCRExploreAccTicketMaxed",
+            "PCRExploreAccUseTicket"
+        ]
+    },
+
+    "PCRExploreAccTicketMaxed": {
+        "recognition": "TemplateMatch",
+        "template": "explore/team_returned.png",
+        "roi": [
+            352,
+            331,
+            700,
+            60
+        ],
+        "post_delay": 1000,
+        "rate_limit": 10,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreAccShortenClick"
+        ]
+    },
+
+    "PCRExploreAccShortenClick": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            776,
+            640,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "next": [
+            "PCRExploreAccShortenClick2"
+        ]
+    },
+
+    "PCRExploreAccShortenClick2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            769,
+            644,
+            0,
+            0
+        ],
+        "post_delay": 2500
+    },
+
+    "PCRExploreAccUseTicket": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            859,
+            262,
+            0,
+            0
+        ],
+        "rate_limit": 10
+    }
+}

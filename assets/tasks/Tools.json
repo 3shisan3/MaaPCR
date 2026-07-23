@@ -1,0 +1,227 @@
+{
+    "task": [
+        {
+            "name": "ToolCharSurvive",
+            "label": "小工具：角色倒下暂停",
+            "entry": "PCRToolCharSurviveMain",
+            "group": [
+                "tools"
+            ]
+        },
+        {
+            "name": "ToolTimeRemain",
+            "label": "小工具：剩余时间暂停",
+            "entry": "PCRToolTimeRemainMain",
+            "group": [
+                "tools"
+            ]
+        }
+    ],
+
+    "_comment_survive": "===== 角色倒下暂停：进入战斗页 → 5 名角色头像灰度识别 =====",
+
+    "PCRToolCharSurviveMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 6000000,
+        "next": [
+            "PCRToolCharSurviveInBattle"
+        ]
+    },
+
+    "PCRToolCharSurviveInBattle": {
+        "recognition": "OCR",
+        "expected": [
+            "AUTO",
+            "自动"
+        ],
+        "roi": [
+            1175,
+            511,
+            100,
+            100
+        ],
+        "post_delay": 1500,
+        "timeout": 6000000,
+        "next": [
+            "PCRToolCharSurviveGrayCheck"
+        ]
+    },
+
+    "PCRToolCharSurviveGrayCheck": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 6000000,
+        "rate_limit": 3000,
+        "next": [
+            "PCRToolCharSurviveHead1",
+            "PCRToolCharSurviveHead2",
+            "PCRToolCharSurviveHead3",
+            "PCRToolCharSurviveHead4",
+            "PCRToolCharSurviveHead5"
+        ]
+    },
+
+    "PCRToolCharSurviveHead1": {
+        "recognition": "ColorMatch",
+        "method": 6,
+        "lower": [
+            81
+        ],
+        "upper": [
+            102
+        ],
+        "count": 4000,
+        "roi": [
+            262,
+            529,
+            120,
+            120
+        ],
+        "timeout": 6000000,
+        "next": [
+            "PCRToolCharSurvivePause"
+        ]
+    },
+
+    "PCRToolCharSurviveHead2": {
+        "recognition": "ColorMatch",
+        "method": 6,
+        "lower": [
+            81
+        ],
+        "upper": [
+            102
+        ],
+        "count": 4000,
+        "roi": [
+            417,
+            529,
+            120,
+            120
+        ],
+        "timeout": 6000000,
+        "next": [
+            "PCRToolCharSurvivePause"
+        ]
+    },
+
+    "PCRToolCharSurviveHead3": {
+        "recognition": "ColorMatch",
+        "method": 6,
+        "lower": [
+            81
+        ],
+        "upper": [
+            102
+        ],
+        "count": 4000,
+        "roi": [
+            578,
+            529,
+            120,
+            120
+        ],
+        "timeout": 6000000,
+        "next": [
+            "PCRToolCharSurvivePause"
+        ]
+    },
+
+    "PCRToolCharSurviveHead4": {
+        "recognition": "ColorMatch",
+        "method": 6,
+        "lower": [
+            81
+        ],
+        "upper": [
+            102
+        ],
+        "count": 4000,
+        "roi": [
+            726,
+            525,
+            120,
+            120
+        ],
+        "timeout": 6000000,
+        "next": [
+            "PCRToolCharSurvivePause"
+        ]
+    },
+
+    "PCRToolCharSurviveHead5": {
+        "recognition": "ColorMatch",
+        "method": 6,
+        "lower": [
+            81
+        ],
+        "upper": [
+            102
+        ],
+        "count": 4000,
+        "roi": [
+            888,
+            525,
+            120,
+            120
+        ],
+        "timeout": 6000000,
+        "next": [
+            "PCRToolCharSurvivePause"
+        ]
+    },
+
+    "PCRToolCharSurvivePause": {
+        "recognition": "TemplateMatch",
+        "template": "tools/battle_menu.png",
+        "action": "Click",
+        "pre_delay": 10,
+        "post_delay": 1000,
+        "timeout": 6000000
+    },
+
+    "_comment_time": "===== 剩余时间 <= 5s 暂停 =====",
+
+    "PCRToolTimeRemainMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 6000000,
+        "next": [
+            "PCRToolTimeRemainInBattle"
+        ]
+    },
+
+    "PCRToolTimeRemainInBattle": {
+        "recognition": "OCR",
+        "expected": [
+            "AUTO",
+            "自动"
+        ],
+        "roi": [
+            1175,
+            511,
+            100,
+            100
+        ],
+        "post_delay": 1500,
+        "timeout": 6000000,
+        "next": [
+            "PCRToolTimeRemainOcr"
+        ]
+    },
+
+    "PCRToolTimeRemainOcr": {
+        "recognition": "OCR",
+        "expected": [
+            "05",
+            "04",
+            "03",
+            "02"
+        ],
+        "timeout": 6000000,
+        "next": [
+            "PCRToolCharSurvivePause"
+        ]
+    }
+}

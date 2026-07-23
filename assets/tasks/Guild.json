@@ -1,0 +1,314 @@
+{
+    "task": [
+        {
+            "name": "GuildHouseReward",
+            "label": "领取公会小屋奖励",
+            "entry": "PCRGuildHouseRewardMain",
+            "group": [
+                "daily"
+            ]
+        },
+        {
+            "name": "GuildHouseLike",
+            "label": "公会小屋 Like",
+            "entry": "PCRGuildHouseLikeMain",
+            "group": [
+                "daily"
+            ]
+        },
+        {
+            "name": "GuildBeg",
+            "label": "公会乞讨（装备请求）",
+            "entry": "PCRGuildBegMain",
+            "group": [
+                "daily"
+            ]
+        },
+        {
+            "name": "GuildBattleLike",
+            "label": "公会战点赞",
+            "entry": "PCRGuildBattleLikeMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+
+    "_comment_house_reward": "===== 公会小屋奖励 =====",
+
+    "PCRGuildHouseRewardMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildHouseReturnHome",
+            "PCRGuildHouseConfirm",
+            "PCRGuildHouseClaimAll",
+            "PCRGuildHouseEnter"
+        ]
+    },
+
+    "PCRGuildHouseEnter": {
+        "recognition": "TemplateMatch",
+        "template": "guild/house.png",
+        "action": "Click",
+        "post_delay": 3419
+    },
+
+    "PCRGuildHouseClaimAll": {
+        "recognition": "TemplateMatch",
+        "template": "guild/house_claim_all.png",
+        "action": "Click",
+        "post_delay": 2630
+    },
+
+    "PCRGuildHouseConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "guild/house_confirm.png",
+        "action": "Click",
+        "post_delay": 5030
+    },
+
+    "PCRGuildHouseReturnHome": {
+        "recognition": "TemplateMatch",
+        "template": "guild/house_claim_all.png",
+        "action": "Click",
+        "post_delay": 3110,
+        "next": [
+            "PCRGuildHouseReturnHome2"
+        ]
+    },
+
+    "PCRGuildHouseReturnHome2": {
+        "recognition": "TemplateMatch",
+        "template": "guild/house_done.png",
+        "action": "Key",
+        "key": 111
+    },
+
+    "_comment_house_like": "===== 公会小屋 Like =====",
+
+    "PCRGuildHouseLikeMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildHouseRandom"
+        ]
+    },
+
+    "PCRGuildHouseRandom": {
+        "recognition": "TemplateMatch",
+        "template": "guild/house_random.png",
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildHouseRandomConfirm"
+        ]
+    },
+
+    "PCRGuildHouseRandomConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "guild/random_confirm.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildHouseLike"
+        ]
+    },
+
+    "PCRGuildHouseLike": {
+        "recognition": "TemplateMatch",
+        "template": "guild/like.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildHouseAlreadyLike",
+            "PCRGuildHouseLikeReward"
+        ]
+    },
+
+    "PCRGuildHouseAlreadyLike": {
+        "recognition": "TemplateMatch",
+        "template": "guild/already_like.png",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildHouseRandom"
+        ]
+    },
+
+    "PCRGuildHouseLikeReward": {
+        "recognition": "TemplateMatch",
+        "template": "guild/like_reward.png",
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildHouseRandom"
+        ]
+    },
+
+    "_comment_beg": "===== 公会乞讨 =====",
+
+    "PCRGuildBegMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildBegEnter"
+        ]
+    },
+
+    "PCRGuildBegEnter": {
+        "recognition": "TemplateMatch",
+        "template": "guild/guild_icon.png",
+        "action": "Click",
+        "post_delay": 4000,
+        "next": [
+            "PCRGuildBattleLikeConfirm",
+            "PCRGuildBegStart"
+        ]
+    },
+
+    "PCRGuildBegStart": {
+        "recognition": "TemplateMatch",
+        "template": "guild/beg.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildBegStep2"
+        ]
+    },
+
+    "PCRGuildBegStep2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            992,
+            115,
+            0,
+            0
+        ],
+        "post_delay": 1810,
+        "next": [
+            "PCRGuildBegStep3"
+        ]
+    },
+
+    "PCRGuildBegStep3": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            391,
+            414,
+            0,
+            0
+        ],
+        "post_delay": 1410,
+        "next": [
+            "PCRGuildBegStep4"
+        ]
+    },
+
+    "PCRGuildBegStep4": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            798,
+            496,
+            0,
+            0
+        ],
+        "post_delay": 1810,
+        "next": [
+            "PCRGuildBegPick1"
+        ]
+    },
+
+    "PCRGuildBegPick1": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            801,
+            633,
+            0,
+            0
+        ],
+        "post_delay": 1710,
+        "next": [
+            "PCRGuildBegPick2"
+        ]
+    },
+
+    "PCRGuildBegPick2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            801,
+            586,
+            0,
+            0
+        ],
+        "post_delay": 1610,
+        "next": [
+            "PCRGuildBegPick3"
+        ]
+    },
+
+    "PCRGuildBegPick3": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            801,
+            633,
+            0,
+            0
+        ],
+        "post_delay": 2210,
+        "next": [
+            "PCRGuildBegLeave"
+        ]
+    },
+
+    "PCRGuildBegLeave": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            115,
+            673,
+            0,
+            0
+        ],
+        "pre_delay": 3100,
+        "post_delay": 1710
+    },
+
+    "_comment_battle_like": "===== 公会战点赞（简易入口） =====",
+
+    "PCRGuildBattleLikeMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildBegEnter"
+        ]
+    },
+
+    "PCRGuildBattleLikeConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "guild/like_confirm.png",
+        "action": "Click",
+        "target": [
+            632,
+            500,
+            0,
+            0
+        ],
+        "timeout": 60000
+    }
+}

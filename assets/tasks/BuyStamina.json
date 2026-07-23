@@ -1,0 +1,103 @@
+{
+    "task": [
+        {
+            "name": "BuyStamina",
+            "label": "宝石买体力",
+            "entry": "PCRBuyStaminaMain",
+            "group": [
+                "shop"
+            ]
+        }
+    ],
+
+    "PCRBuyStaminaMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRBuyStaminaStart"
+        ]
+    },
+
+    "PCRBuyStaminaStart": {
+        "recognition": "TemplateMatch",
+        "template": "stamina/buy_stamina.png",
+        "action": "Click",
+        "target": [
+            427,
+            46,
+            0,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCRBuyStaminaRestore"
+        ]
+    },
+
+    "PCRBuyStaminaRestore": {
+        "recognition": "TemplateMatch",
+        "template": "stamina/restore.png",
+        "action": "Click",
+        "target": [
+            636,
+            226,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRBuyStaminaAmount"
+        ]
+    },
+
+    "PCRBuyStaminaAmount": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 400,
+        "next": [
+            "PCRBuyStaminaConfirm"
+        ]
+    },
+
+    "PCRBuyStaminaConfirm": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            798,
+            640,
+            0,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCRBuyStaminaConfirm2"
+        ]
+    },
+
+    "PCRBuyStaminaConfirm2": {
+        "recognition": "TemplateMatch",
+        "template": "stamina/confirm.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRBuyStaminaGemRestore"
+        ]
+    },
+
+    "PCRBuyStaminaGemRestore": {
+        "recognition": "TemplateMatch",
+        "template": "stamina/gem_restore.png",
+        "action": "Click",
+        "target": [
+            657,
+            493,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 60000
+    }
+}

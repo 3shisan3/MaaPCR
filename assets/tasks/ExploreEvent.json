@@ -1,0 +1,279 @@
+{
+    "task": [
+        {
+            "name": "ExploreEvent",
+            "label": "探险事件（触发 EVENT/SPECIAL + 探险门）",
+            "entry": "PCRExploreEventMain",
+            "group": [
+                "combat"
+            ]
+        }
+    ],
+
+    "PCRExploreEventMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventEnterAdventure",
+            "PCRExploreEventStart"
+        ]
+    },
+
+    "PCRExploreEventEnterAdventure": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            729,
+            684,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventEnter"
+        ]
+    },
+
+    "PCRExploreEventEnter": {
+        "recognition": "TemplateMatch",
+        "template": "explore/explore_label.png",
+        "action": "Click",
+        "post_delay": 5000,
+        "timeout": 60000
+    },
+
+    "PCRExploreEventStart": {
+        "recognition": "TemplateMatch",
+        "template": "exploreEvent/destination.png",
+        "post_delay": 3500,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventEnterNew",
+            "PCRExploreEventDone"
+        ]
+    },
+
+    "PCRExploreEventEnterNew": {
+        "recognition": "OCR",
+        "expected": [
+            "SPECIAL!",
+            "EVENT!"
+        ],
+        "threshold": 0.6,
+        "roi": [
+            1160,
+            187,
+            160,
+            160
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventEnter2"
+        ]
+    },
+
+    "PCRExploreEventEnter2": {
+        "recognition": "OCR",
+        "expected": [
+            "SPECIAL!",
+            "EVENT!"
+        ],
+        "roi": [
+            53,
+            86,
+            1096,
+            540
+        ],
+        "target_offset": [
+            0,
+            -100,
+            0,
+            0
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventDispatch"
+        ]
+    },
+
+    "PCRExploreEventDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PCRExploreEventDoor",
+            "PCRExploreEventTalk",
+            "PCRExploreEventGetGear",
+            "PCRExploreEventProb",
+            "PCRExploreEventDispatch"
+        ]
+    },
+
+    "PCRExploreEventProb": {
+        "recognition": "TemplateMatch",
+        "template": "exploreEvent/event_70.png",
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventProbPick"
+        ]
+    },
+
+    "PCRExploreEventProbPick": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target_offset": [
+            0,
+            30,
+            0,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventGetGear"
+        ]
+    },
+
+    "PCRExploreEventDoor": {
+        "recognition": "TemplateMatch",
+        "template": "exploreEvent/door.png",
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventDoorGo"
+        ]
+    },
+
+    "PCRExploreEventDoorGo": {
+        "recognition": "TemplateMatch",
+        "template": "exploreEvent/door_go.png",
+        "action": "Click",
+        "post_delay": 6000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventDoorGo2"
+        ]
+    },
+
+    "PCRExploreEventDoorGo2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            654,
+            324,
+            0,
+            0
+        ],
+        "post_delay": 5000,
+        "next": [
+            "PCRExploreEventDoorLoop"
+        ]
+    },
+
+    "PCRExploreEventDoorLoop": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PCRExploreEventDoorFail",
+            "PCRExploreEventDoorGain",
+            "PCRExploreEventDoor",
+            "PCRExploreEventDoorEnd",
+            "PCRExploreEventDoorLoop"
+        ]
+    },
+
+    "PCRExploreEventDoorEnd": {
+        "recognition": "TemplateMatch",
+        "template": "exploreEvent/all_returned.png",
+        "timeout": 60000
+    },
+
+    "PCRExploreEventDoorGain": {
+        "recognition": "TemplateMatch",
+        "template": "exploreEvent/door_gain.png",
+        "action": "Click",
+        "timeout": 60000
+    },
+
+    "PCRExploreEventDoorFail": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "exploreEvent/door_fail.png",
+            "exploreEvent/end.png"
+        ],
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventDoorFail2"
+        ]
+    },
+
+    "PCRExploreEventDoorFail2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            624,
+            354,
+            0,
+            0
+        ],
+        "post_delay": 3000
+    },
+
+    "PCRExploreEventGetGear": {
+        "recognition": "OCR",
+        "expected": [
+            "得了",
+            "获得了"
+        ],
+        "action": "Click",
+        "pre_delay": 1000,
+        "post_delay": 1000,
+        "timeout": 60000
+    },
+
+    "PCRExploreEventTalk": {
+        "recognition": "TemplateMatch",
+        "template": "exploreEvent/talk_skip.png",
+        "action": "Click",
+        "pre_delay": 1602,
+        "post_delay": 2505,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventGetGear",
+            "PCRExploreEventTalkClick"
+        ]
+    },
+
+    "PCRExploreEventTalkClick": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            654,
+            324,
+            0,
+            0
+        ],
+        "pre_delay": 2000,
+        "post_delay": 3000
+    },
+
+    "PCRExploreEventDone": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            118,
+            684,
+            0,
+            0
+        ],
+        "pre_delay": 1500,
+        "post_delay": 1000
+    }
+}
