@@ -1,0 +1,402 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "MaaPCR 战斗轴文件（Battle Axis）v2",
+    "description": "描述一场 PCR 战斗中的手操时序。以游戏内倒计时为主时间基准，支持图像条件触发。回放由 C++ Custom Action PCRBattleReplay 执行。",
+    "type": "object",
+    "required": [
+        "version",
+        "steps"
+    ],
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string",
+            "description": "轴名称，例如「露娜塔 EX3 三保一」"
+        },
+        "author": {
+            "type": "string",
+            "description": "作者 / 来源，方便标注社区分享的轴"
+        },
+        "source": {
+            "type": "string",
+            "description": "来源 URL 或说明"
+        },
+        "version": {
+            "type": "integer",
+            "description": "轴文件格式版本，当前为 2",
+            "enum": [
+                2
+            ]
+        },
+        "server": {
+            "type": "string",
+            "enum": [
+                "CN",
+                "TW",
+                "JP"
+            ]
+        },
+        "resolution": {
+            "type": "array",
+            "description": "轴录制时的分辨率基准，回放时按当前分辨率等比缩放",
+            "items": {
+                "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "timer_roi": {
+            "type": "array",
+            "description": "战斗倒计时的 OCR 区域 [x, y, w, h]，按 resolution 基准。省略时用内置默认值",
+            "items": {
+                "type": "integer"
+            },
+            "minItems": 4,
+            "maxItems": 4
+        },
+        "units": {
+            "type": "object",
+            "description": "角色技能位坐标别名表，键为别名（如 \"1\"~\"5\" 或角色名），值为 [x, y]。步骤里可用 unit 字段引用",
+            "additionalProperties": {
+                "type": "array",
+                "items": {
+                    "type": "integer"
+                },
+                "minItems": 2,
+                "maxItems": 2
+            }
+        },
+        "party": {
+            "type": "object",
+            "description": "期望的编队角色。非空时回放前校验——轴按特定角色写的，角色不对会静默做错事。注意只校验「角色是否在场」，不校验站位：PCR 的站位由角色属性自动决定",
+            "properties": {
+                "roi": {
+                    "type": "array",
+                    "description": "上场角色头像所在区域 [x, y, w, h]，按 resolution 基准。角色在该区域内任意位置命中即算通过",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
+                },
+                "threshold": {
+                    "type": "number",
+                    "description": "头像匹配阈值",
+                    "default": 0.75
+                },
+                "members": {
+                    "type": "array",
+                    "description": "期望在场的角色，最多 5 个。不关心的角色不用写",
+                    "maxItems": 5,
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "template"
+                        ],
+                        "properties": {
+                            "template": {
+                                "description": "该角色可接受的头像模板，相对 resource/image/。多个视为「任一命中即可」（同角色不同皮肤）",
+                                "oneOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                ]
+                            },
+                            "name": {
+                                "type": "string",
+                                "description": "角色名，仅用于日志可读性"
+                            }
+                        }
+                    }
+                },
+                "try_presets": {
+                    "type": "array",
+                    "description": "角色不齐时依次尝试这些预设编组槽位（1~5）。留空表示只校验不切换",
+                    "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5
+                    }
+                },
+                "abort_on_mismatch": {
+                    "type": "boolean",
+                    "description": "所有尝试都找不到期望角色时是否中止。默认 true",
+                    "default": true
+                }
+            }
+        },
+        "state": {
+            "type": "object",
+            "description": "入场时需要锁定的战斗状态。战斗界面右侧有两个独立圆形按钮，都是蓝底=启用/白底=停用",
+            "properties": {
+                "auto": {
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/toggle"
+                        }
+                    ],
+                    "description": "自动 / 自動 / AUTO 开关。手写轴通常要 off，否则游戏会抢着放技能"
+                },
+                "instant_ub": {
+                    "type": "object",
+                    "description": "立即发动状态。这是【逐角色】设置：每个角色头顶的气泡表示该角色已启用，右侧全局按钮是五个角色的【与】——只要有一个没启用，全局按钮就显示 off；点全局按钮会一次性设置所有角色",
+                    "properties": {
+                        "global": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/toggle"
+                                }
+                            ],
+                            "description": "全局按钮。当轴要求所有角色状态一致时，只用这个即可（一次点击搞定五个）"
+                        },
+                        "per_unit": {
+                            "type": "object",
+                            "description": "逐角色期望状态，键必须是 units 表里的别名，值为 off / on。混合状态时必填——只看全局按钮无法发现「某一个角色被翻转」",
+                            "additionalProperties": {
+                                "type": "string",
+                                "enum": [
+                                    "off",
+                                    "on"
+                                ]
+                            }
+                        },
+                        "bubble_offset": {
+                            "type": "array",
+                            "description": "气泡区域相对该角色点击位置的偏移与尺寸 [dx, dy, w, h]。一组数值适用于全部五个角色",
+                            "items": {
+                                "type": "integer"
+                            },
+                            "minItems": 4,
+                            "maxItems": 4
+                        },
+                        "bubble_label": {
+                            "description": "气泡文字的各服写法，例如 [\"立即发动\",\"立即發動\"]",
+                            "oneOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            ]
+                        },
+                        "allow_unit_fix": {
+                            "type": "boolean",
+                            "description": "逐角色状态不符时是否允许点角色头像纠正。注意点角色会【顺带放掉已充能的 UB】，所以默认 false（只报告并中止）",
+                            "default": false
+                        }
+                    }
+                }
+            }
+        },
+        "poll_interval": {
+            "type": "integer",
+            "description": "读取倒计时 / 检测图像条件的轮询间隔（毫秒）。默认 200",
+            "default": 200,
+            "minimum": 50
+        },
+        "note": {
+            "oneOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            ]
+        },
+        "steps": {
+            "type": "array",
+            "description": "操作序列。数组顺序即执行顺序（同一秒内的先后顺序由排列决定）",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "at": {
+                        "type": "string",
+                        "description": "等待游戏倒计时到达该值再执行，格式 \"M:SS\" 或 \"SS\"。倒计时是递减的",
+                        "pattern": "^([0-9]+:)?[0-9]{1,2}$"
+                    },
+                    "after": {
+                        "type": "integer",
+                        "description": "相对上一步完成后的延时（毫秒）。与 at / when 互斥使用",
+                        "minimum": 0
+                    },
+                    "when": {
+                        "type": "object",
+                        "description": "图像条件触发：识别命中后才执行本步",
+                        "properties": {
+                            "template": {
+                                "description": "模板图路径，相对 resource/image/",
+                                "oneOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                ]
+                            },
+                            "text": {
+                                "description": "OCR 期望文本",
+                                "oneOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                ]
+                            },
+                            "roi": {
+                                "type": "array",
+                                "description": "识别区域 [x, y, w, h]，按 resolution 基准",
+                                "items": {
+                                    "type": "integer"
+                                },
+                                "minItems": 4,
+                                "maxItems": 4
+                            },
+                            "threshold": {
+                                "type": "number",
+                                "default": 0.7
+                            },
+                            "timeout": {
+                                "type": "integer",
+                                "description": "等待条件成立的最长毫秒数，超时按 on_timeout 处理",
+                                "default": 10000
+                            },
+                            "on_timeout": {
+                                "type": "string",
+                                "description": "超时行为：skip 跳过本步继续；abort 中止整条轴",
+                                "enum": [
+                                    "skip",
+                                    "abort"
+                                ],
+                                "default": "skip"
+                            }
+                        }
+                    },
+                    "unit": {
+                        "type": "string",
+                        "description": "引用 units 表里的别名，等价于填对应 target"
+                    },
+                    "target": {
+                        "type": "array",
+                        "description": "点击坐标 [x, y]。与 unit 二选一，同时存在时 target 优先",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                    },
+                    "hold": {
+                        "type": "integer",
+                        "description": "长按毫秒数。省略或 0 为普通点击",
+                        "minimum": 0
+                    },
+                    "swipe_to": {
+                        "type": "array",
+                        "description": "存在时为滑动操作，从 target 滑到 swipe_to",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                    },
+                    "gap": {
+                        "type": "integer",
+                        "description": "本步执行后强制等待的毫秒数。用于控制同一秒内连点的间隔",
+                        "default": 0,
+                        "minimum": 0
+                    },
+                    "note": {
+                        "type": "string",
+                        "description": "该步说明，会打进日志方便对照"
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "toggle": {
+            "type": "object",
+            "description": "一个战斗界面圆形开关。状态靠【背景色】识别：蓝底=启用，白底=停用（标签文字在两种状态下都显示）",
+            "properties": {
+                "want": {
+                    "type": "string",
+                    "description": "期望状态。off / on / any（不管）",
+                    "enum": [
+                        "off",
+                        "on",
+                        "any"
+                    ],
+                    "default": "any"
+                },
+                "roi": {
+                    "type": "array",
+                    "description": "开关所在区域 [x, y, w, h]，按 resolution 基准。中心点会被用作点击位置",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
+                },
+                "label": {
+                    "description": "各服的文字写法，用于确认开关确实在 roi 里。例如 [\"自动\",\"自動\",\"AUTO\"]。省略则跳过这项检查",
+                    "oneOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                "on_lower": {
+                    "type": "array",
+                    "description": "启用状态（蓝底）的 HSV 下界。必填——标签文字分不出开关状态",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "minItems": 1
+                },
+                "on_upper": {
+                    "type": "array",
+                    "description": "启用状态（蓝底）的 HSV 上界，通道数需与 on_lower 一致",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "minItems": 1
+                },
+                "on_count": {
+                    "type": "integer",
+                    "description": "落在 HSV 区间内的像素数阈值",
+                    "default": 500
+                }
+            }
+        }
+    }
+}

@@ -240,6 +240,14 @@
         {
             "name": "SideActivity",
             "entry": "PCRSideActivityMain"
+        },
+        {
+            "name": "BattleReplay",
+            "entry": "PCRBattleReplayMain"
+        },
+        {
+            "name": "BattleReplayDryRun",
+            "entry": "PCRBattleReplayDryRun"
         }
     ],
     "import": [
@@ -268,6 +276,7 @@
         "tasks/ExploreEvent.json",
         "tasks/Breeding.json",
         "tasks/ActivityAdvanced.json",
+        "tasks/BattleReplay.json",
         "tasks/preset/DailyFull.json"
     ],
     "option": {
@@ -2279,6 +2288,81 @@
                             "interrupt": [
                                 "PCRFragmentClickRefresh"
                             ]
+                        }
+                    }
+                }
+            ]
+        },
+        "战斗轴文件": {
+            "cases": [
+                {
+                    "name": "example",
+                    "pipeline_override": {
+                        "PCRBattleReplayExec": {
+                            "custom_action_param": {
+                                "axis": "config/battle/example.json",
+                                "dry_run": false
+                            }
+                        },
+                        "PCRBattleReplayDryRun": {
+                            "custom_action_param": {
+                                "axis": "config/battle/example.json",
+                                "dry_run": true
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "轮询间隔": {
+            "cases": [
+                {
+                    "name": "200 ms（默认）",
+                    "pipeline_override": {
+                        "PCRBattleReplayExec": {
+                            "custom_action_param": {
+                                "poll_interval": 200
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "100 ms",
+                    "pipeline_override": {
+                        "PCRBattleReplayExec": {
+                            "custom_action_param": {
+                                "poll_interval": 100
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "150 ms",
+                    "pipeline_override": {
+                        "PCRBattleReplayExec": {
+                            "custom_action_param": {
+                                "poll_interval": 150
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "300 ms",
+                    "pipeline_override": {
+                        "PCRBattleReplayExec": {
+                            "custom_action_param": {
+                                "poll_interval": 300
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "500 ms",
+                    "pipeline_override": {
+                        "PCRBattleReplayExec": {
+                            "custom_action_param": {
+                                "poll_interval": 500
+                            }
                         }
                     }
                 }

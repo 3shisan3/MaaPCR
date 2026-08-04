@@ -6,6 +6,10 @@ file(GLOB_RECURSE MAAPCR_CPP_AGENT_SRC CONFIGURE_DEPENDS
     source/*.h
 )
 
+# source/battle/tools/ holds standalone utilities with their own main().
+# They are built by hand (see the header comment in each file), not linked here.
+list(FILTER MAAPCR_CPP_AGENT_SRC EXCLUDE REGEX "/battle/tools/")
+
 add_executable(cpp-agent ${MAAPCR_CPP_AGENT_SRC})
 
 include("${CMAKE_SOURCE_DIR}/cmake/MaaPCRDetectMaaDeps.cmake")

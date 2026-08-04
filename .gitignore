@@ -46,3 +46,8 @@ __pycache__/
 node_modules/
 dist/
 target/
+
+# axis_check 本地构建产物
+agent/cpp-agent/source/battle/tools/*.obj
+agent/cpp-agent/source/battle/tools/axis_check
+agent/cpp-agent/source/battle/tools/axis_check.exe

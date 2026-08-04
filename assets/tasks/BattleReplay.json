@@ -1,0 +1,87 @@
+{
+    "task": [
+        {
+            "name": "BattleReplay",
+            "label": "战斗轴复现（手操回放）",
+            "entry": "PCRBattleReplayMain",
+            "group": [
+                "combat"
+            ],
+            "option": [
+                "战斗轴文件",
+                "轮询间隔"
+            ]
+        },
+        {
+            "name": "BattleReplayDryRun",
+            "label": "战斗轴校验（不操作设备，只打印计划）",
+            "entry": "PCRBattleReplayDryRun",
+            "group": [
+                "combat"
+            ],
+            "option": [
+                "战斗轴文件"
+            ]
+        }
+    ],
+
+    "_comment_flow": "===== 战斗轴复现：确认已在战斗界面 → 按轴执行（时间基准是游戏内倒计时） =====",
+
+    "PCRBattleReplayMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 300000,
+        "next": [
+            "PCRBattleConfirmInBattle"
+        ]
+    },
+
+    "PCRBattleConfirmInBattle": {
+        "recognition": "OCR",
+        "expected": [
+            "AUTO",
+            "自动"
+        ],
+        "roi": [
+            1175,
+            511,
+            100,
+            100
+        ],
+        "timeout": 300000,
+        "next": [
+            "PCRBattleReplayExec"
+        ]
+    },
+
+    "PCRBattleReplayExec": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "PCRBattleReplay",
+        "custom_action_param": {
+            "axis": "config/battle/example.json",
+            "dry_run": false
+        },
+        "next": [
+            "PCRBattleReplayDone"
+        ]
+    },
+
+    "PCRBattleReplayDone": {
+        "recognition": "DirectHit",
+        "action": "DoNothing"
+    },
+
+    "_comment_dryrun": "===== 校验模式：不等战斗、不碰设备，把执行计划打印出来 =====",
+
+    "PCRBattleReplayDryRun": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "PCRBattleReplay",
+        "custom_action_param": {
+            "axis": "config/battle/example.json",
+            "dry_run": true
+        }
+    }
+}
