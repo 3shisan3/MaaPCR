@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRRelicMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -20,7 +19,6 @@
             "PCRRelicAdventureEntry"
         ]
     },
-
     "PCRRelicAdventureEntry": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -36,10 +34,12 @@
             "PCRRelicEnterFromAdventure"
         ]
     },
-
     "PCRRelicEnterFromAdventure": {
         "recognition": "TemplateMatch",
-        "template": "relic/adventure_entry.png",
+        "template": [
+            "relic/adventure_entry.png",
+            "relic/adventure_entry.jz.png"
+        ],
         "action": "Click",
         "pre_delay": 3200,
         "post_delay": 1500,
@@ -48,7 +48,6 @@
             "PCRRelicSelect"
         ]
     },
-
     "PCRRelicSelect": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -63,7 +62,6 @@
             "PCRRelicPickSubStage"
         ]
     },
-
     "PCRRelicPickSubStage": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -78,7 +76,6 @@
             "PCRRelicSweepButton"
         ]
     },
-
     "PCRRelicSweepButton": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -94,10 +91,12 @@
             "PCRRelicTicketConfirm"
         ]
     },
-
     "PCRRelicTicketConfirm": {
         "recognition": "TemplateMatch",
-        "template": "relic/ticket_confirm.png",
+        "template": [
+            "relic/ticket_confirm.png",
+            "relic/ticket_confirm.jz.png"
+        ],
         "action": "Click",
         "target": [
             751,
@@ -112,10 +111,12 @@
             "PCRRelicSweepResult"
         ]
     },
-
     "PCRRelicNoAttempts": {
         "recognition": "TemplateMatch",
-        "template": "relic/restore_confirm.png",
+        "template": [
+            "relic/restore_confirm.png",
+            "relic/restore_confirm.jz.png"
+        ],
         "action": "Click",
         "target": [
             496,
@@ -129,7 +130,6 @@
             "PCRRelicNoAttemptsBack"
         ]
     },
-
     "PCRRelicNoAttemptsBack": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -144,10 +144,12 @@
             "PCRRelicLeave"
         ]
     },
-
     "PCRRelicSweepResult": {
         "recognition": "TemplateMatch",
-        "template": "relic/sweep_result.png",
+        "template": [
+            "relic/sweep_result.png",
+            "relic/sweep_result.jz.png"
+        ],
         "action": "Click",
         "target": [
             672,
@@ -162,10 +164,12 @@
             "PCRRelicSweepDone"
         ]
     },
-
     "PCRRelicSweepDone": {
         "recognition": "TemplateMatch",
-        "template": "relic/sweep_done.png",
+        "template": [
+            "relic/sweep_done.png",
+            "relic/sweep_done.jz.png"
+        ],
         "action": "Click",
         "target": [
             672,
@@ -180,7 +184,6 @@
             "PCRRelicPostSweepDispatch"
         ]
     },
-
     "PCRRelicPostSweepDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -191,10 +194,12 @@
             "PCRRelicPreLeave"
         ]
     },
-
     "PCRRelicLimitedShop": {
         "recognition": "TemplateMatch",
-        "template": "relic/limited_shop.png",
+        "template": [
+            "relic/limited_shop.png",
+            "relic/limited_shop.jz.png"
+        ],
         "action": "Click",
         "target": [
             819,
@@ -208,19 +213,23 @@
             "PCRRelicPreLeave"
         ]
     },
-
     "PCRRelicLevelUp": {
         "recognition": "TemplateMatch",
-        "template": "relic/level_up.png",
+        "template": [
+            "relic/level_up.png",
+            "relic/level_up.jz.png"
+        ],
         "timeout": 60000,
         "next": [
             "PCRRelicPreLeave"
         ]
     },
-
     "PCRRelicPreLeave": {
         "recognition": "TemplateMatch",
-        "template": "relic/leave_btn.png",
+        "template": [
+            "relic/leave_btn.png",
+            "relic/leave_btn.jz.png"
+        ],
         "threshold": 0.6,
         "action": "Key",
         "key": 111,
@@ -230,7 +239,6 @@
             "PCRRelicLeave"
         ]
     },
-
     "PCRRelicLeave": {
         "recognition": "DirectHit",
         "action": "Click",

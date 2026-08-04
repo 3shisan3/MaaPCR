@@ -16,7 +16,7 @@ MaaPCR **目前直接复用 Rino 的图片模板和 pipeline 结构**，只重�
 | Agent   | Python (`agent/main.py`, `AgentServer`)     | C++ (`agent/cpp-agent`, `MaaAgentServer` C API)            |
 | 依赖    | pip 安装 `maafw`                            | `third_party/MaaFramework` 源码 + `build_maafw` 自动构建   |
 | 发布    | 单目录 `install/`（GUI 由 MFAWPF 附带）     | 三目录 `install/` + `install-mxu/` + `install-cli/`        |
-| 服务器  | 繁中台服 + 简中官服（1.8+ 独立版本）        | 目前只声明 CN（可扩展）                                    |
+| 服务器  | 繁中台服 + 简中官服 + 日服（GUI 发行版含 JZ/JP 覆盖图）| 多模板并列，跨服通用（见 [`LOCALE_ASSETS.md`](./LOCALE_ASSETS.md)）|
 | 分辨率  | **1280×720 (DPI 240)**                      | **同左**，Pipeline 基准一致                                 |
 
 **结论**：两者的 pipeline JSON、图片模板、ROI 基准 **完全兼容**，Rino 的资源
@@ -220,6 +220,9 @@ Rino 的 `configure.py` 用 MaaCommonAssets 的 `ppocr_v5/zh_cn` 作为默认 OC
 ## 8. 参考
 
 - Rino 项目仓库：<https://github.com/miaoyu2233/Rino_PCRautomation>
+- **注意**：git 仓库只有繁中一套图；简中（JZ）/ 日服（JP）覆盖集只在
+  **GUI 发行版**（`Rino-GUI-Vx.x.x/Resource/base/image/`）里。
+  导入方式见 [`LOCALE_ASSETS.md`](./LOCALE_ASSETS.md)
 - Rino 任务清单（interface）：源仓库 `assets/interface.json`
 - Rino pipeline 文件：源仓库 `assets/resource/pipeline/*.json`
 - 参考目录说明：[`../assets/resource-rino-ref/README.md`](../assets/resource-rino-ref/README.md)

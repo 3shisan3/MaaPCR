@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRDungeonSweepMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -19,7 +18,6 @@
             "PCRDungeonEnterAdventure"
         ]
     },
-
     "PCRDungeonEnterAdventure": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -36,16 +34,17 @@
             "PCRDungeonEnterAdventure"
         ]
     },
-
     "PCRDungeonPickMainAdventure": {
         "recognition": "TemplateMatch",
-        "template": "dungeon/main_adventure.png",
+        "template": [
+            "dungeon/main_adventure.png",
+            "dungeon/main_adventure.jz.png"
+        ],
         "timeout": 60000,
         "next": [
             "PCRDungeonEnterTower"
         ]
     },
-
     "PCRDungeonEnterTower": {
         "recognition": "TemplateMatch",
         "template": "dungeon/tower.png",
@@ -55,7 +54,6 @@
             "PCRDungeonSweep"
         ]
     },
-
     "PCRDungeonSweep": {
         "recognition": "TemplateMatch",
         "template": "dungeon/tower_sweep.png",
@@ -66,7 +64,6 @@
             "PCRDungeonSweepOk1"
         ]
     },
-
     "PCRDungeonSweepOk1": {
         "recognition": "OCR",
         "expected": [
@@ -80,7 +77,6 @@
             "PCRDungeonSweepConfirm"
         ]
     },
-
     "PCRDungeonSweepConfirm": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -94,7 +90,6 @@
             "PCRDungeonSweepOk2"
         ]
     },
-
     "PCRDungeonSweepOk2": {
         "recognition": "OCR",
         "expected": [
@@ -108,7 +103,6 @@
             "PCRDungeonReturnHome"
         ]
     },
-
     "PCRDungeonReturnHome": {
         "recognition": "DirectHit",
         "action": "Click",

@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRExploreDailyMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -18,7 +17,6 @@
             "PCRExploreEnterAdventure"
         ]
     },
-
     "PCRExploreEnterAdventure": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -35,10 +33,12 @@
             "PCRExploreEnterAdventure"
         ]
     },
-
     "PCRExploreEnter": {
         "recognition": "TemplateMatch",
-        "template": "explore/explore_label.png",
+        "template": [
+            "explore/explore_label.png",
+            "explore/explore_label.jz.png"
+        ],
         "action": "Click",
         "post_delay": 3000,
         "timeout": 60000,
@@ -46,7 +46,6 @@
             "PCRExploreDispatch"
         ]
     },
-
     "PCRExploreDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -56,10 +55,12 @@
             "PCRExploreDispatch"
         ]
     },
-
     "PCRExploreTeamReturned": {
         "recognition": "TemplateMatch",
-        "template": "explore/team_returned.png",
+        "template": [
+            "explore/team_returned.png",
+            "explore/team_returned.jz.png"
+        ],
         "action": "Click",
         "target": [
             859,
@@ -73,7 +74,6 @@
             "PCRExploreDepartAgain1"
         ]
     },
-
     "PCRExploreDepartAgain1": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -87,7 +87,6 @@
             "PCRExploreDepartDispatch"
         ]
     },
-
     "PCRExploreDepartDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -97,10 +96,12 @@
             "PCRExploreDepartDispatch"
         ]
     },
-
     "PCRExploreDepartAgain2": {
         "recognition": "TemplateMatch",
-        "template": "explore/depart_again.png",
+        "template": [
+            "explore/depart_again.png",
+            "explore/depart_again.jz.png"
+        ],
         "action": "Click",
         "target": [
             1046,
@@ -114,7 +115,6 @@
             "PCRExploreDepartAgain3"
         ]
     },
-
     "PCRExploreDepartAgain3": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -129,10 +129,12 @@
             "PCRExploreConfirmDepart1"
         ]
     },
-
     "PCRExploreMemoryEvent": {
         "recognition": "TemplateMatch",
-        "template": "explore/memory_event.png",
+        "template": [
+            "explore/memory_event.png",
+            "explore/memory_event.jz.png"
+        ],
         "action": "Click",
         "post_delay": 6000,
         "timeout": 60000,
@@ -140,7 +142,6 @@
             "PCRExploreMemoryClaim"
         ]
     },
-
     "PCRExploreMemoryClaim": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -154,7 +155,6 @@
             "PCRExploreDepartAgain2"
         ]
     },
-
     "PCRExploreConfirmDepart1": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -169,7 +169,6 @@
             "PCRExploreConfirmDepart2"
         ]
     },
-
     "PCRExploreConfirmDepart2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -184,7 +183,6 @@
             "PCRExploreLeavePage"
         ]
     },
-
     "PCRExploreLeavePage": {
         "recognition": "DirectHit",
         "action": "Key",
@@ -194,10 +192,12 @@
             "PCRExploreReturnHome"
         ]
     },
-
     "PCRExploreClickAllReturn": {
         "recognition": "TemplateMatch",
-        "template": "explore/all_returned.png",
+        "template": [
+            "explore/all_returned.png",
+            "explore/all_returned.jz.png"
+        ],
         "action": "Click",
         "target": [
             1222,
@@ -212,16 +212,17 @@
             "PCRExploreClickReturn2"
         ]
     },
-
     "PCRExploreNoReturnedTeam": {
         "recognition": "TemplateMatch",
-        "template": "explore/no_returned_team.png",
+        "template": [
+            "explore/no_returned_team.png",
+            "explore/no_returned_team.jz.png"
+        ],
         "timeout": 60000,
         "next": [
             "PCRExploreReturnHome"
         ]
     },
-
     "PCRExploreClickReturn2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -236,7 +237,6 @@
             "PCRExploreClickReturn2b"
         ]
     },
-
     "PCRExploreClickReturn2b": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -251,7 +251,6 @@
             "PCRExploreClickReturn3"
         ]
     },
-
     "PCRExploreClickReturn3": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -266,7 +265,6 @@
             "PCRExploreClickReturn4"
         ]
     },
-
     "PCRExploreClickReturn4": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -281,7 +279,6 @@
             "PCRExploreReturnHome"
         ]
     },
-
     "PCRExploreReturnHome": {
         "recognition": "DirectHit",
         "action": "Click",

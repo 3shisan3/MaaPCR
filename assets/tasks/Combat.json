@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRSweepStageMain": {
         "recognition": "DirectHit",
         "action": "Custom",
@@ -22,9 +21,7 @@
             "PCRSweepEnterAdventure"
         ]
     },
-
     "_comment_flow": "===== 主线扫荡预设：主页 → 冒险入口 → 主线冒险 → 扫荡 → 选队 → 开始 → 处理弹窗 → 返回主页 =====",
-
     "PCRSweepEnterAdventure": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -41,20 +38,24 @@
             "PCRSweepEnterAdventure"
         ]
     },
-
     "PCRSweepSelectMainAdventure": {
         "recognition": "TemplateMatch",
-        "template": "sweep/main_adventure.png",
+        "template": [
+            "sweep/main_adventure.png",
+            "sweep/main_adventure.jz.png"
+        ],
         "action": "Click",
         "timeout": 60000,
         "next": [
             "PCRSweepClickSweep"
         ]
     },
-
     "PCRSweepClickSweep": {
         "recognition": "TemplateMatch",
-        "template": "sweep/main_sweep_btn.png",
+        "template": [
+            "sweep/main_sweep_btn.png",
+            "sweep/main_sweep_btn.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1500,
         "timeout": 60000,
@@ -62,7 +63,6 @@
             "PCRSweepPresetTeam"
         ]
     },
-
     "PCRSweepPresetTeam": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -71,7 +71,6 @@
             "PCRSweepPresetNext"
         ]
     },
-
     "PCRSweepPresetNext": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -86,7 +85,6 @@
             "PCRSweepAttemptsDispatch"
         ]
     },
-
     "PCRSweepAttemptsDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -98,10 +96,12 @@
             "PCRSweepBegin"
         ]
     },
-
     "PCRSweepNoStaminaMain": {
         "recognition": "TemplateMatch",
-        "template": "sweep/main_no_stamina.png",
+        "template": [
+            "sweep/main_no_stamina.png",
+            "sweep/main_no_stamina.jz.png"
+        ],
         "action": "Click",
         "target": [
             488,
@@ -115,17 +115,18 @@
             "PCRSweepBackToHome"
         ]
     },
-
     "PCRSweepNoStaminaAdventure": {
         "recognition": "TemplateMatch",
-        "template": "sweep/adventure_no_stamina.png",
+        "template": [
+            "sweep/adventure_no_stamina.png",
+            "sweep/adventure_no_stamina.jz.png"
+        ],
         "post_delay": 1000,
         "timeout": 60000,
         "next": [
             "PCRSweepNoStaminaAdventureOk"
         ]
     },
-
     "PCRSweepNoStaminaAdventureOk": {
         "recognition": "OCR",
         "expected": [
@@ -138,10 +139,12 @@
             "PCRSweepBegin"
         ]
     },
-
     "PCRSweepRestoreAttempts": {
         "recognition": "TemplateMatch",
-        "template": "sweep/restore_attempts.png",
+        "template": [
+            "sweep/restore_attempts.png",
+            "sweep/restore_attempts.jz.png"
+        ],
         "action": "Click",
         "target": [
             521,
@@ -155,11 +158,11 @@
             "PCRSweepBackToHome"
         ]
     },
-
     "PCRSweepBegin": {
         "recognition": "TemplateMatch",
         "template": [
             "sweep/sweep_challenge_1.png",
+            "sweep/sweep_challenge_1.jz.png",
             "sweep/sweep_challenge_2.png"
         ],
         "action": "Click",
@@ -168,10 +171,12 @@
             "PCRSweepConfirmResult"
         ]
     },
-
     "PCRSweepConfirmResult": {
         "recognition": "TemplateMatch",
-        "template": "sweep/sweep_result.png",
+        "template": [
+            "sweep/sweep_result.png",
+            "sweep/sweep_result.jz.png"
+        ],
         "threshold": 0.6,
         "action": "Click",
         "target": [
@@ -186,7 +191,6 @@
             "PCRSweepOk"
         ]
     },
-
     "PCRSweepOk": {
         "recognition": "OCR",
         "expected": [
@@ -204,7 +208,6 @@
             "PCRSweepBackToHome"
         ]
     },
-
     "PCRSweepActivityContent": {
         "recognition": "TemplateMatch",
         "template": "sweep/activity_content.png",
@@ -213,7 +216,6 @@
             "PCRSweepActivityContentOk"
         ]
     },
-
     "PCRSweepActivityContentOk": {
         "recognition": "OCR",
         "expected": [
@@ -227,7 +229,6 @@
             "PCRSweepBackToHome"
         ]
     },
-
     "PCRSweepGuildBattleBonus": {
         "recognition": "TemplateMatch",
         "template": "sweep/guild_battle_bonus.png",
@@ -244,19 +245,23 @@
             "PCRSweepBackToHome"
         ]
     },
-
     "PCRSweepLevelUp": {
         "recognition": "TemplateMatch",
-        "template": "sweep/level_up.png",
+        "template": [
+            "sweep/level_up.png",
+            "sweep/level_up.jz.png"
+        ],
         "timeout": 60000,
         "next": [
             "PCRSweepLevelUpOk"
         ]
     },
-
     "PCRSweepLevelUpOk": {
         "recognition": "TemplateMatch",
-        "template": "sweep/level_up_ok.png",
+        "template": [
+            "sweep/level_up_ok.png",
+            "sweep/level_up_ok.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1000,
         "timeout": 60000,
@@ -266,17 +271,18 @@
             "PCRSweepBackToHome"
         ]
     },
-
     "PCRSweepLimitedShop": {
         "recognition": "TemplateMatch",
-        "template": "sweep/limited_shop.png",
+        "template": [
+            "sweep/limited_shop.png",
+            "sweep/limited_shop.jz.png"
+        ],
         "post_delay": 2000,
         "timeout": 60000,
         "next": [
             "PCRSweepLimitedShopBack"
         ]
     },
-
     "PCRSweepLimitedShopBack": {
         "recognition": "DirectHit",
         "action": "Key",
@@ -286,7 +292,6 @@
             "PCRSweepBackToHome"
         ]
     },
-
     "PCRSweepBackToHome": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -301,7 +306,6 @@
             "PCRSweepReturnHomeFinal"
         ]
     },
-
     "PCRSweepReturnHomeFinal": {
         "recognition": "DirectHit",
         "action": "Click",

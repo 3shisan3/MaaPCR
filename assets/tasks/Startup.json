@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRStartGameMain": {
         "recognition": "DirectHit",
         "action": "Custom",
@@ -21,7 +20,6 @@
             "PCRStartApp"
         ]
     },
-
     "PCRStartApp": {
         "recognition": "DirectHit",
         "action": "StartApp",
@@ -32,7 +30,6 @@
             "PCRTouchToStart"
         ]
     },
-
     "PCRTouchToStart": {
         "recognition": "OCR",
         "expected": [
@@ -46,7 +43,6 @@
             "PCRLoginDispatch"
         ]
     },
-
     "PCRLoginDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -62,17 +58,18 @@
             "PCRFallbackDismissDialog"
         ]
     },
-
     "PCRSkipSignIn": {
         "recognition": "TemplateMatch",
-        "template": "startup/skip.png",
+        "template": [
+            "startup/skip.png",
+            "startup/skip.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1000,
         "next": [
             "PCRCloseAnnouncePopup"
         ]
     },
-
     "PCRCloseAnnouncePopup": {
         "recognition": "TemplateMatch",
         "template": "startup/announce_close.png",
@@ -88,7 +85,6 @@
             "PCRPostAnnounceState"
         ]
     },
-
     "PCRPostAnnounceState": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -97,10 +93,12 @@
             "PCRHomeGuard"
         ]
     },
-
     "PCRHomeGuard": {
         "recognition": "TemplateMatch",
-        "template": "startup/home_shop.png",
+        "template": [
+            "startup/home_shop.png",
+            "startup/home_shop.jz.png"
+        ],
         "action": "DoNothing",
         "post_delay": 3000,
         "next": [
@@ -109,32 +107,37 @@
             "PCRAnnouncePageBack"
         ]
     },
-
     "PCRHomeConfirm": {
         "recognition": "TemplateMatch",
-        "template": "startup/home_shop.png",
+        "template": [
+            "startup/home_shop.png",
+            "startup/home_shop.jz.png"
+        ],
         "action": "DoNothing"
     },
-
     "PCRClanBattleLastDay": {
         "recognition": "TemplateMatch",
-        "template": "startup/clan_last_day.png",
+        "template": [
+            "startup/clan_last_day.png",
+            "startup/clan_last_day.jz.png"
+        ],
         "action": "DoNothing",
         "timeout": 60000,
         "next": [
             "PCRClanBattleLastDayLeave"
         ]
     },
-
     "PCRClanBattleLastDayLeave": {
         "recognition": "TemplateMatch",
-        "template": "startup/clan_last_day_leave.png",
+        "template": [
+            "startup/clan_last_day_leave.png",
+            "startup/clan_last_day_leave.jz.png"
+        ],
         "action": "Click",
         "next": [
             "PCRHomeGuard"
         ]
     },
-
     "PCRNewbieSprint": {
         "recognition": "OCR",
         "expected": "新手",
@@ -144,11 +147,11 @@
             "PCRCloseAnnouncePopup"
         ]
     },
-
     "PCRDownloadResources": {
         "recognition": "TemplateMatch",
         "template": [
             "startup/download_data.png",
+            "startup/download_data.jz.png",
             "startup/download_res.png"
         ],
         "threshold": 0.9,
@@ -164,7 +167,6 @@
             "PCRLoginDispatch"
         ]
     },
-
     "PCRHandleDisconnect": {
         "recognition": "OCR",
         "expected": [
@@ -178,7 +180,6 @@
             "PCRTouchToStart"
         ]
     },
-
     "PCRFallbackDismissDialog": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -193,7 +194,6 @@
             "PCRUseBackKey"
         ]
     },
-
     "PCRUseBackKey": {
         "recognition": "DirectHit",
         "action": "Key",
@@ -203,10 +203,12 @@
             "PCRLoginDispatch"
         ]
     },
-
     "PCRAnnouncePageBack": {
         "recognition": "TemplateMatch",
-        "template": "startup/announce_page.png",
+        "template": [
+            "startup/announce_page.png",
+            "startup/announce_page.jz.png"
+        ],
         "action": "Key",
         "key": 111,
         "post_delay": 1000,
@@ -214,10 +216,12 @@
             "PCRLoginDispatch"
         ]
     },
-
     "PCRExitGameConfirm": {
         "recognition": "TemplateMatch",
-        "template": "startup/exit_confirm.png",
+        "template": [
+            "startup/exit_confirm.png",
+            "startup/exit_confirm.jz.png"
+        ],
         "action": "Click",
         "target": [
             787,

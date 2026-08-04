@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRFreeGachaMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -23,20 +22,17 @@
             "PCRGachaMenu"
         ]
     },
-
     "PCRGachaMenu": {
         "recognition": "TemplateMatch",
         "template": "gacha/menu.png",
         "action": "Click"
     },
-
     "PCRGachaNormalTab": {
         "recognition": "OCR",
         "expected": "普通",
         "action": "Click",
         "post_delay": 1330
     },
-
     "PCRGachaStartFree10": {
         "recognition": "TemplateMatch",
         "template": "gacha/free10.png",
@@ -45,23 +41,23 @@
             "PCRGachaConfirm"
         ]
     },
-
     "PCRGachaConfirm": {
         "recognition": "TemplateMatch",
-        "template": "gacha/ok.png",
+        "template": [
+            "gacha/ok.png",
+            "gacha/ok.jz.png"
+        ],
         "action": "Click",
         "next": [
             "PCRGachaConfirmOk3"
         ]
     },
-
     "PCRGachaConfirmOk3": {
         "recognition": "TemplateMatch",
         "template": "gacha/ok3.png",
         "action": "Click",
         "post_delay": 1510
     },
-
     "PCRGachaAllDone": {
         "recognition": "FeatureMatch",
         "template": "gacha/done.png",
@@ -69,7 +65,6 @@
         "action": "Key",
         "key": 111
     },
-
     "PCRGachaUpdated": {
         "recognition": "TemplateMatch",
         "template": "gacha/updated.png",
@@ -78,7 +73,6 @@
             "PCRGachaUpdatedNext"
         ]
     },
-
     "PCRGachaUpdatedNext": {
         "recognition": "DirectHit",
         "action": "Key",
@@ -88,7 +82,6 @@
             "PCRGachaUpdatedClose"
         ]
     },
-
     "PCRGachaUpdatedClose": {
         "recognition": "DirectHit",
         "action": "Key",

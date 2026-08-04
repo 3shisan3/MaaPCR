@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRTempleMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -20,7 +19,6 @@
             "PCRTempleAdventureEntry"
         ]
     },
-
     "PCRTempleAdventureEntry": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -35,10 +33,12 @@
             "PCRTempleEnterFromAdventure"
         ]
     },
-
     "PCRTempleEnterFromAdventure": {
         "recognition": "TemplateMatch",
-        "template": "temple/adventure_entry.png",
+        "template": [
+            "temple/adventure_entry.png",
+            "temple/adventure_entry.jz.png"
+        ],
         "action": "Click",
         "pre_delay": 3200,
         "post_delay": 1600,
@@ -47,7 +47,6 @@
             "PCRTemplePick"
         ]
     },
-
     "PCRTemplePick": {
         "recognition": "DirectHit",
         "action": "Click",

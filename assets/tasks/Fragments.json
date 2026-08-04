@@ -43,9 +43,7 @@
             ]
         }
     ],
-
     "_comment_shared": "===== 共享节点：识别碎片滑动 / 3 卡槽 slot / 3 刷新次数 slot =====",
-
     "PCRFragmentSwipeList": {
         "recognition": "DirectHit",
         "action": "Swipe",
@@ -64,7 +62,6 @@
         "duration": 300,
         "post_delay": 800
     },
-
     "PCRFragmentSlot1": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -74,7 +71,6 @@
             "PCRFragmentSlot2"
         ]
     },
-
     "PCRFragmentSlot2": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -84,7 +80,6 @@
             "PCRFragmentSlot3"
         ]
     },
-
     "PCRFragmentSlot3": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -94,10 +89,12 @@
             "PCRFragmentBuyConfirm1"
         ]
     },
-
     "PCRFragmentBuyConfirm1": {
         "recognition": "TemplateMatch",
-        "template": "fragments/buy_once.png",
+        "template": [
+            "fragments/buy_once.png",
+            "fragments/buy_once.jz.png"
+        ],
         "action": "Click",
         "target": [
             995,
@@ -110,17 +107,18 @@
             "PCRFragmentBuyConfirm2"
         ]
     },
-
     "PCRFragmentBuyConfirm2": {
         "recognition": "TemplateMatch",
-        "template": "fragments/confirm.png",
+        "template": [
+            "fragments/confirm.png",
+            "fragments/confirm.jz.png"
+        ],
         "action": "Click",
         "timeout": 60000,
         "next": [
             "PCRFragmentBuyConfirm3"
         ]
     },
-
     "PCRFragmentBuyConfirm3": {
         "recognition": "TemplateMatch",
         "template": "fragments/bought.png",
@@ -137,7 +135,6 @@
             "PCRFragmentRefreshDispatch"
         ]
     },
-
     "PCRFragmentRefreshDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -146,7 +143,6 @@
             "PCRFragmentNoRefresh"
         ]
     },
-
     "PCRFragmentNoRefresh": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -155,7 +151,6 @@
             "PCRFragmentBackToHome"
         ]
     },
-
     "PCRFragmentClickRefresh": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -169,10 +164,12 @@
             "PCRFragmentRefreshConfirm"
         ]
     },
-
     "PCRFragmentRefreshConfirm": {
         "recognition": "TemplateMatch",
-        "template": "fragments/refresh_confirm.png",
+        "template": [
+            "fragments/refresh_confirm.png",
+            "fragments/refresh_confirm.jz.png"
+        ],
         "threshold": 0.9,
         "action": "Click",
         "target": [
@@ -187,7 +184,6 @@
             "PCRFragmentSlot1"
         ]
     },
-
     "PCRFragmentBackToHome": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -200,9 +196,7 @@
         "pre_delay": 2000,
         "post_delay": 1000
     },
-
     "_comment_dungeon": "===== 地下城碎片商店 =====",
-
     "PCRFragmentDungeonMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -212,10 +206,12 @@
             "PCRFragmentDungeonEnterShop"
         ]
     },
-
     "PCRFragmentDungeonEnterShop": {
         "recognition": "TemplateMatch",
-        "template": "fragments/shop_icon.png",
+        "template": [
+            "fragments/shop_icon.png",
+            "fragments/shop_icon.jz.png"
+        ],
         "threshold": 0.9,
         "action": "Click",
         "timeout": 60000,
@@ -223,10 +219,12 @@
             "PCRFragmentDungeonSelectTab"
         ]
     },
-
     "PCRFragmentDungeonSelectTab": {
         "recognition": "TemplateMatch",
-        "template": "fragments/tab_dungeon.png",
+        "template": [
+            "fragments/tab_dungeon.png",
+            "fragments/tab_dungeon.jz.png"
+        ],
         "threshold": 0.6,
         "roi": [
             194,
@@ -241,9 +239,7 @@
             "PCRFragmentSlot1"
         ]
     },
-
     "_comment_arena": "===== 竞技场碎片商店 =====",
-
     "PCRFragmentArenaMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -253,10 +249,12 @@
             "PCRFragmentArenaEnterShop"
         ]
     },
-
     "PCRFragmentArenaEnterShop": {
         "recognition": "TemplateMatch",
-        "template": "fragments/shop_icon.png",
+        "template": [
+            "fragments/shop_icon.png",
+            "fragments/shop_icon.jz.png"
+        ],
         "threshold": 0.9,
         "action": "Click",
         "timeout": 60000,
@@ -264,7 +262,6 @@
             "PCRFragmentArenaSelectTab"
         ]
     },
-
     "PCRFragmentArenaSelectTab": {
         "recognition": "TemplateMatch",
         "template": "fragments/tab_arena.png",
@@ -282,9 +279,7 @@
             "PCRFragmentSlot1"
         ]
     },
-
     "_comment_princess": "===== 公主竞技场碎片商店 =====",
-
     "PCRFragmentPrincessMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -294,10 +289,12 @@
             "PCRFragmentPrincessEnterShop"
         ]
     },
-
     "PCRFragmentPrincessEnterShop": {
         "recognition": "TemplateMatch",
-        "template": "fragments/shop_icon.png",
+        "template": [
+            "fragments/shop_icon.png",
+            "fragments/shop_icon.jz.png"
+        ],
         "threshold": 0.9,
         "action": "Click",
         "timeout": 60000,
@@ -305,7 +302,6 @@
             "PCRFragmentPrincessSelectTab"
         ]
     },
-
     "PCRFragmentPrincessSelectTab": {
         "recognition": "TemplateMatch",
         "template": "fragments/tab_princess.png",

@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRExploreEventMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -20,7 +19,6 @@
             "PCRExploreEventStart"
         ]
     },
-
     "PCRExploreEventEnterAdventure": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -36,18 +34,22 @@
             "PCRExploreEventEnter"
         ]
     },
-
     "PCRExploreEventEnter": {
         "recognition": "TemplateMatch",
-        "template": "explore/explore_label.png",
+        "template": [
+            "explore/explore_label.png",
+            "explore/explore_label.jz.png"
+        ],
         "action": "Click",
         "post_delay": 5000,
         "timeout": 60000
     },
-
     "PCRExploreEventStart": {
         "recognition": "TemplateMatch",
-        "template": "exploreEvent/destination.png",
+        "template": [
+            "exploreEvent/destination.png",
+            "exploreEvent/destination.jz.png"
+        ],
         "post_delay": 3500,
         "timeout": 60000,
         "next": [
@@ -55,7 +57,6 @@
             "PCRExploreEventDone"
         ]
     },
-
     "PCRExploreEventEnterNew": {
         "recognition": "OCR",
         "expected": [
@@ -76,7 +77,6 @@
             "PCRExploreEventEnter2"
         ]
     },
-
     "PCRExploreEventEnter2": {
         "recognition": "OCR",
         "expected": [
@@ -102,7 +102,6 @@
             "PCRExploreEventDispatch"
         ]
     },
-
     "PCRExploreEventDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -114,7 +113,6 @@
             "PCRExploreEventDispatch"
         ]
     },
-
     "PCRExploreEventProb": {
         "recognition": "TemplateMatch",
         "template": "exploreEvent/event_70.png",
@@ -123,7 +121,6 @@
             "PCRExploreEventProbPick"
         ]
     },
-
     "PCRExploreEventProbPick": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -138,7 +135,6 @@
             "PCRExploreEventGetGear"
         ]
     },
-
     "PCRExploreEventDoor": {
         "recognition": "TemplateMatch",
         "template": "exploreEvent/door.png",
@@ -149,7 +145,6 @@
             "PCRExploreEventDoorGo"
         ]
     },
-
     "PCRExploreEventDoorGo": {
         "recognition": "TemplateMatch",
         "template": "exploreEvent/door_go.png",
@@ -160,7 +155,6 @@
             "PCRExploreEventDoorGo2"
         ]
     },
-
     "PCRExploreEventDoorGo2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -175,7 +169,6 @@
             "PCRExploreEventDoorLoop"
         ]
     },
-
     "PCRExploreEventDoorLoop": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -187,20 +180,20 @@
             "PCRExploreEventDoorLoop"
         ]
     },
-
     "PCRExploreEventDoorEnd": {
         "recognition": "TemplateMatch",
-        "template": "exploreEvent/all_returned.png",
+        "template": [
+            "exploreEvent/all_returned.png",
+            "exploreEvent/all_returned.jz.png"
+        ],
         "timeout": 60000
     },
-
     "PCRExploreEventDoorGain": {
         "recognition": "TemplateMatch",
         "template": "exploreEvent/door_gain.png",
         "action": "Click",
         "timeout": 60000
     },
-
     "PCRExploreEventDoorFail": {
         "recognition": "TemplateMatch",
         "template": [
@@ -213,7 +206,6 @@
             "PCRExploreEventDoorFail2"
         ]
     },
-
     "PCRExploreEventDoorFail2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -225,7 +217,6 @@
         ],
         "post_delay": 3000
     },
-
     "PCRExploreEventGetGear": {
         "recognition": "OCR",
         "expected": [
@@ -237,10 +228,12 @@
         "post_delay": 1000,
         "timeout": 60000
     },
-
     "PCRExploreEventTalk": {
         "recognition": "TemplateMatch",
-        "template": "exploreEvent/talk_skip.png",
+        "template": [
+            "exploreEvent/talk_skip.png",
+            "exploreEvent/talk_skip.jz.png"
+        ],
         "action": "Click",
         "pre_delay": 1602,
         "post_delay": 2505,
@@ -250,7 +243,6 @@
             "PCRExploreEventTalkClick"
         ]
     },
-
     "PCRExploreEventTalkClick": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -263,7 +255,6 @@
         "pre_delay": 2000,
         "post_delay": 3000
     },
-
     "PCRExploreEventDone": {
         "recognition": "DirectHit",
         "action": "Click",

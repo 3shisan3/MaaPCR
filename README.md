@@ -63,6 +63,10 @@ MaaPCR/
 │   ├── init_submodules.ps1       # 初始化 submodule
 │   ├── build_and_install.py      # 构建 + 打包 install / install-mxu / install-cli
 │   ├── import_from_rino.py       # 从参考项目 Rino_PCRautomation 导入 pipeline / 图片素材
+│   ├── import_locale_assets.py   # 导入简中 / 日服图片变体，实现跨服通用
+│   ├── dump_locale_mapping.py    # 同步 LOCALE_ASSETS.md 的模板对照表附录
+│   ├── record_battle.py          # 录制战斗手操，输出战斗轴
+│   ├── crop_party.py             # 裁编队头像模板
 │   └── verify.py                 # 校验 install 结构
 ├── install/                      # 基础 ProjectInterface 包（生成物，不包含 GUI exe）
 ├── install-mxu/                  # MXU GUI 目录（有 MXU 时才生成 MaaPCR.exe）
@@ -416,4 +420,6 @@ MAAFW_INSTALL          ← 兼容旧变量名
 - [`docs/DEVELOPER_MANUAL.md`](docs/DEVELOPER_MANUAL.md) — 开发手册；
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — 分阶段开发路线图；
 - [`docs/RINO_INTEGRATION.md`](docs/RINO_INTEGRATION.md) — 参考资源导入与迁移原则；
+- [`docs/BATTLE_REPLAY.md`](docs/BATTLE_REPLAY.md) — 战斗轴复现（手操回放 + 录制）；
+- [`docs/LOCALE_ASSETS.md`](docs/LOCALE_ASSETS.md) — 多语言资源（简中 / 繁中 / 日服）；
 - [`docs/GO_CONSIDERATION.md`](docs/GO_CONSIDERATION.md) — 为什么当前不使用 Go。

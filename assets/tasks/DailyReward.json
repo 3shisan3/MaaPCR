@@ -25,7 +25,6 @@
             ]
         }
     ],
-
     "PCRDailyRewardMain": {
         "recognition": "DirectHit",
         "action": "Custom",
@@ -41,7 +40,6 @@
             "PCRDailyRewardCompose"
         ]
     },
-
     "PCRDailyRewardCompose": {
         "recognition": "DirectHit",
         "action": "Custom",
@@ -55,9 +53,7 @@
             "strict": false
         }
     },
-
     "_comment_schedule": "===== 行程表：从主页进入 → 一键执行 → 领奖 → 返回 =====",
-
     "PCRDailyScheduleEntry": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -68,7 +64,6 @@
             "PCRScheduleOpenIcon"
         ]
     },
-
     "PCRScheduleOpenIcon": {
         "recognition": "TemplateMatch",
         "template": "daily/schedule_icon.png",
@@ -78,10 +73,12 @@
             "PCRScheduleRunAll"
         ]
     },
-
     "PCRScheduleRunAll": {
         "recognition": "TemplateMatch",
-        "template": "daily/schedule_run_all.png",
+        "template": [
+            "daily/schedule_run_all.png",
+            "daily/schedule_run_all.jz.png"
+        ],
         "action": "Click",
         "timeout": 60000,
         "next": [
@@ -89,17 +86,18 @@
             "PCRScheduleEventLoop"
         ]
     },
-
     "PCRScheduleDoneCheck": {
         "recognition": "TemplateMatch",
-        "template": "daily/schedule_nothing.png",
+        "template": [
+            "daily/schedule_nothing.png",
+            "daily/schedule_nothing.jz.png"
+        ],
         "post_delay": 1000,
         "timeout": 60000,
         "next": [
             "PCRScheduleLeave"
         ]
     },
-
     "PCRScheduleEventLoop": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -113,17 +111,18 @@
             "PCRScheduleEventLoop"
         ]
     },
-
     "PCRScheduleBuyMana": {
         "recognition": "TemplateMatch",
-        "template": "daily/mana_buy.png",
+        "template": [
+            "daily/mana_buy.png",
+            "daily/mana_buy.jz.png"
+        ],
         "post_delay": 1000,
         "timeout": 60000,
         "next": [
             "PCRScheduleBuyManaConfirmGem"
         ]
     },
-
     "PCRScheduleBuyManaConfirmGem": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -138,10 +137,12 @@
             "PCRScheduleEventLoop"
         ]
     },
-
     "PCRScheduleDungeonFail": {
         "recognition": "TemplateMatch",
-        "template": "daily/dungeon_fail.png",
+        "template": [
+            "daily/dungeon_fail.png",
+            "daily/dungeon_fail.jz.png"
+        ],
         "action": "Click",
         "target": [
             668,
@@ -154,10 +155,12 @@
             "PCRScheduleManaAdventure"
         ]
     },
-
     "PCRScheduleDungeonSweep": {
         "recognition": "TemplateMatch",
-        "template": "daily/dungeon_sweep.png",
+        "template": [
+            "daily/dungeon_sweep.png",
+            "daily/dungeon_sweep.jz.png"
+        ],
         "action": "Click",
         "target": [
             808,
@@ -171,7 +174,6 @@
             "PCRScheduleDungeonSweepNext"
         ]
     },
-
     "PCRScheduleDungeonSweepNext": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -185,7 +187,6 @@
             "PCRScheduleDungeonSweepOk"
         ]
     },
-
     "PCRScheduleDungeonSweepOk": {
         "recognition": "OCR",
         "expected": [
@@ -204,10 +205,12 @@
             "PCRScheduleManaAdventure"
         ]
     },
-
     "PCRScheduleManaAdventure": {
         "recognition": "TemplateMatch",
-        "template": "daily/mana_adventure.png",
+        "template": [
+            "daily/mana_adventure.png",
+            "daily/mana_adventure.jz.png"
+        ],
         "action": "Click",
         "target": [
             826,
@@ -221,7 +224,6 @@
             "PCRScheduleManaAdventureNext"
         ]
     },
-
     "PCRScheduleManaAdventureNext": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -235,7 +237,6 @@
             "PCRScheduleManaAdventureOk"
         ]
     },
-
     "PCRScheduleManaAdventureOk": {
         "recognition": "OCR",
         "expected": [
@@ -254,10 +255,12 @@
             "PCRScheduleExpAdventure"
         ]
     },
-
     "PCRScheduleExpAdventure": {
         "recognition": "TemplateMatch",
-        "template": "daily/exp_adventure.png",
+        "template": [
+            "daily/exp_adventure.png",
+            "daily/exp_adventure.jz.png"
+        ],
         "action": "Click",
         "target": [
             834,
@@ -271,7 +274,6 @@
             "PCRScheduleExpAdventureNext"
         ]
     },
-
     "PCRScheduleExpAdventureNext": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -285,7 +287,6 @@
             "PCRScheduleExpAdventureOk"
         ]
     },
-
     "PCRScheduleExpAdventureOk": {
         "recognition": "OCR",
         "expected": [
@@ -304,7 +305,6 @@
             "PCRScheduleTailLoop"
         ]
     },
-
     "PCRScheduleTailLoop": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -316,10 +316,12 @@
             "PCRScheduleTailLoop"
         ]
     },
-
     "PCRScheduleGuildLike": {
         "recognition": "TemplateMatch",
-        "template": "daily/guild_like.png",
+        "template": [
+            "daily/guild_like.png",
+            "daily/guild_like.jz.png"
+        ],
         "action": "Click",
         "target": [
             647,
@@ -333,10 +335,12 @@
             "PCRScheduleClaim"
         ]
     },
-
     "PCRScheduleClaim": {
         "recognition": "TemplateMatch",
-        "template": "daily/schedule_claim.png",
+        "template": [
+            "daily/schedule_claim.png",
+            "daily/schedule_claim.jz.png"
+        ],
         "action": "Click",
         "target": [
             647,
@@ -350,7 +354,6 @@
             "PCRScheduleLeave"
         ]
     },
-
     "PCRScheduleLeave": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -361,9 +364,7 @@
             0
         ]
     },
-
     "_comment_gift": "===== 礼物 / 邮件：从主页进入 → 全部领取 → 处理上限 → 返回 =====",
-
     "PCRDailyGiftEntry": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -373,7 +374,6 @@
             "PCRGiftClickIcon"
         ]
     },
-
     "PCRGiftClickIcon": {
         "recognition": "TemplateMatch",
         "template": "daily/gift_icon.png",
@@ -385,10 +385,12 @@
             "PCRGiftClaimAll"
         ]
     },
-
     "PCRGiftClaimAll": {
         "recognition": "TemplateMatch",
-        "template": "daily/gift_claim_all.png",
+        "template": [
+            "daily/gift_claim_all.png",
+            "daily/gift_claim_all.jz.png"
+        ],
         "action": "Click",
         "pre_delay": 1000,
         "post_delay": 2000,
@@ -397,7 +399,6 @@
             "PCRGiftReconfirm"
         ]
     },
-
     "PCRGiftReconfirm": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -414,7 +415,6 @@
             "PCRGiftReconfirm2"
         ]
     },
-
     "PCRGiftLimit": {
         "recognition": "TemplateMatch",
         "template": "daily/gift_limit.png",
@@ -431,7 +431,6 @@
             "PCRGiftReturnHome"
         ]
     },
-
     "PCRGiftReconfirm2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -446,7 +445,6 @@
             "PCRGiftReturnHome"
         ]
     },
-
     "PCRGiftReturnHome": {
         "recognition": "DirectHit",
         "action": "Key",

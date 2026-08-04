@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRBuyStaminaMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -19,10 +18,12 @@
             "PCRBuyStaminaStart"
         ]
     },
-
     "PCRBuyStaminaStart": {
         "recognition": "TemplateMatch",
-        "template": "stamina/buy_stamina.png",
+        "template": [
+            "stamina/buy_stamina.png",
+            "stamina/buy_stamina.jz.png"
+        ],
         "action": "Click",
         "target": [
             427,
@@ -35,10 +36,12 @@
             "PCRBuyStaminaRestore"
         ]
     },
-
     "PCRBuyStaminaRestore": {
         "recognition": "TemplateMatch",
-        "template": "stamina/restore.png",
+        "template": [
+            "stamina/restore.png",
+            "stamina/restore.jz.png"
+        ],
         "action": "Click",
         "target": [
             636,
@@ -52,7 +55,6 @@
             "PCRBuyStaminaAmount"
         ]
     },
-
     "PCRBuyStaminaAmount": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -61,7 +63,6 @@
             "PCRBuyStaminaConfirm"
         ]
     },
-
     "PCRBuyStaminaConfirm": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -76,20 +77,24 @@
             "PCRBuyStaminaConfirm2"
         ]
     },
-
     "PCRBuyStaminaConfirm2": {
         "recognition": "TemplateMatch",
-        "template": "stamina/confirm.png",
+        "template": [
+            "stamina/confirm.png",
+            "stamina/confirm.jz.png"
+        ],
         "action": "Click",
         "timeout": 60000,
         "next": [
             "PCRBuyStaminaGemRestore"
         ]
     },
-
     "PCRBuyStaminaGemRestore": {
         "recognition": "TemplateMatch",
-        "template": "stamina/gem_restore.png",
+        "template": [
+            "stamina/gem_restore.png",
+            "stamina/gem_restore.jz.png"
+        ],
         "action": "Click",
         "target": [
             657,

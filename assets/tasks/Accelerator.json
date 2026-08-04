@@ -17,9 +17,7 @@
             ]
         }
     ],
-
     "_comment_accelerator": "===== 加速器 → 打开公主连结 =====",
-
     "PCRLaunchAcceleratorMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -27,7 +25,6 @@
             "PCRAcceleratorEnter"
         ]
     },
-
     "PCRAcceleratorEnter": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -36,7 +33,6 @@
             "PCRAcceleratorClick"
         ]
     },
-
     "PCRAcceleratorClick": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -46,7 +42,6 @@
             "PCRAcceleratorState"
         ]
     },
-
     "PCRAcceleratorState": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -56,7 +51,6 @@
             "PCRAcceleratorState"
         ]
     },
-
     "PCRAcceleratorPickApp": {
         "recognition": "TemplateMatch",
         "template": [
@@ -68,7 +62,6 @@
         "post_delay": 1500,
         "timeout": 180000
     },
-
     "PCRAcceleratorGameIcon": {
         "recognition": "TemplateMatch",
         "template": "accelerator/game_icon.png",
@@ -79,7 +72,6 @@
             "PCRAcceleratorStartByOcr"
         ]
     },
-
     "PCRAcceleratorStartByOcr": {
         "recognition": "OCR",
         "expected": [
@@ -92,9 +84,7 @@
         "post_delay": 1500,
         "timeout": 180000
     },
-
     "_comment_explore_accelerate": "===== 探险加速：使用加速券缩短时间 =====",
-
     "PCRExploreAccelerateMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -105,7 +95,6 @@
             "PCRExploreAccPickAdventure"
         ]
     },
-
     "PCRExploreAccPickAdventure": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -121,17 +110,18 @@
             "PCRExploreAccStartEvent"
         ]
     },
-
     "PCRExploreAccStartEvent": {
         "recognition": "TemplateMatch",
-        "template": "explore/depart_again.png",
+        "template": [
+            "explore/depart_again.png",
+            "explore/depart_again.jz.png"
+        ],
         "post_delay": 2000,
         "timeout": 60000,
         "next": [
             "PCRExploreAccEnterList"
         ]
     },
-
     "PCRExploreAccEnterList": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -146,7 +136,6 @@
             "PCRExploreAccPickTeam"
         ]
     },
-
     "PCRExploreAccPickTeam": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -163,10 +152,12 @@
             "PCRExploreAccUseTicket"
         ]
     },
-
     "PCRExploreAccTicketMaxed": {
         "recognition": "TemplateMatch",
-        "template": "explore/team_returned.png",
+        "template": [
+            "explore/team_returned.png",
+            "explore/team_returned.jz.png"
+        ],
         "roi": [
             352,
             331,
@@ -180,7 +171,6 @@
             "PCRExploreAccShortenClick"
         ]
     },
-
     "PCRExploreAccShortenClick": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -195,7 +185,6 @@
             "PCRExploreAccShortenClick2"
         ]
     },
-
     "PCRExploreAccShortenClick2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -207,7 +196,6 @@
         ],
         "post_delay": 2500
     },
-
     "PCRExploreAccUseTicket": {
         "recognition": "DirectHit",
         "action": "Click",

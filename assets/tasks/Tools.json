@@ -17,9 +17,7 @@
             ]
         }
     ],
-
     "_comment_survive": "===== 角色倒下暂停：进入战斗页 → 5 名角色头像灰度识别 =====",
-
     "PCRToolCharSurviveMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -28,7 +26,6 @@
             "PCRToolCharSurviveInBattle"
         ]
     },
-
     "PCRToolCharSurviveInBattle": {
         "recognition": "OCR",
         "expected": [
@@ -47,7 +44,6 @@
             "PCRToolCharSurviveGrayCheck"
         ]
     },
-
     "PCRToolCharSurviveGrayCheck": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -61,7 +57,6 @@
             "PCRToolCharSurviveHead5"
         ]
     },
-
     "PCRToolCharSurviveHead1": {
         "recognition": "ColorMatch",
         "method": 6,
@@ -83,7 +78,6 @@
             "PCRToolCharSurvivePause"
         ]
     },
-
     "PCRToolCharSurviveHead2": {
         "recognition": "ColorMatch",
         "method": 6,
@@ -105,7 +99,6 @@
             "PCRToolCharSurvivePause"
         ]
     },
-
     "PCRToolCharSurviveHead3": {
         "recognition": "ColorMatch",
         "method": 6,
@@ -127,7 +120,6 @@
             "PCRToolCharSurvivePause"
         ]
     },
-
     "PCRToolCharSurviveHead4": {
         "recognition": "ColorMatch",
         "method": 6,
@@ -149,7 +141,6 @@
             "PCRToolCharSurvivePause"
         ]
     },
-
     "PCRToolCharSurviveHead5": {
         "recognition": "ColorMatch",
         "method": 6,
@@ -171,18 +162,18 @@
             "PCRToolCharSurvivePause"
         ]
     },
-
     "PCRToolCharSurvivePause": {
         "recognition": "TemplateMatch",
-        "template": "tools/battle_menu.png",
+        "template": [
+            "tools/battle_menu.png",
+            "tools/battle_menu.jz.png"
+        ],
         "action": "Click",
         "pre_delay": 10,
         "post_delay": 1000,
         "timeout": 6000000
     },
-
     "_comment_time": "===== 剩余时间 <= 5s 暂停 =====",
-
     "PCRToolTimeRemainMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -191,7 +182,6 @@
             "PCRToolTimeRemainInBattle"
         ]
     },
-
     "PCRToolTimeRemainInBattle": {
         "recognition": "OCR",
         "expected": [
@@ -210,7 +200,6 @@
             "PCRToolTimeRemainOcr"
         ]
     },
-
     "PCRToolTimeRemainOcr": {
         "recognition": "OCR",
         "expected": [

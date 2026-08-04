@@ -44,9 +44,7 @@
             ]
         }
     ],
-
     "_comment_shared": "===== 剧情通用子任务 =====",
-
     "PCRStoryPickStoryPage": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -59,7 +57,6 @@
         "post_delay": 2000,
         "timeout": 300000
     },
-
     "PCRStoryChooseDialog": {
         "recognition": "TemplateMatch",
         "template": "story/choose_dialog.png",
@@ -69,7 +66,6 @@
         "post_delay": 1103,
         "timeout": 380000
     },
-
     "PCRStoryDownloadError": {
         "recognition": "TemplateMatch",
         "template": "story/download_error.png",
@@ -82,11 +78,12 @@
             0
         ]
     },
-
     "PCRStorySkipVideo": {
         "recognition": "TemplateMatch",
         "template": [
             "story/skip_anim.png",
+            "story/skip_anim.jp.png",
+            "story/skip_anim.jz.png",
             "story/skip_anim2.png"
         ],
         "action": "Click",
@@ -98,17 +95,23 @@
         ],
         "timeout": 300000
     },
-
     "PCRStoryContinue": {
         "recognition": "TemplateMatch",
-        "template": "story/no_voice.png",
+        "template": [
+            "story/no_voice.png",
+            "story/no_voice.jp.png",
+            "story/no_voice.jz.png"
+        ],
         "action": "Click",
         "timeout": 300000
     },
-
     "PCRStoryMenu": {
         "recognition": "TemplateMatch",
-        "template": "story/menu.png",
+        "template": [
+            "story/menu.png",
+            "story/menu.jp.png",
+            "story/menu.jz.png"
+        ],
         "pre_delay": 2000,
         "action": "Click",
         "post_delay": 800,
@@ -118,7 +121,6 @@
             "PCRStoryMenuSkipZh"
         ]
     },
-
     "PCRStoryMenuShowSpeed": {
         "recognition": "TemplateMatch",
         "template": "story/show_speed.png",
@@ -127,7 +129,6 @@
             "PCRStoryMenuSkipTw"
         ]
     },
-
     "PCRStoryMenuSkipTw": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -142,7 +143,6 @@
             "PCRStoryConfirmSkip"
         ]
     },
-
     "PCRStoryMenuSkipZh": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -158,7 +158,6 @@
             "PCRStoryConfirmSkip"
         ]
     },
-
     "PCRStoryConfirmSkip": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -171,18 +170,19 @@
         "post_delay": 2110,
         "timeout": 380000
     },
-
     "PCRStoryAppendDownload": {
         "recognition": "TemplateMatch",
-        "template": "story/append_download.png",
+        "template": [
+            "story/append_download.png",
+            "story/append_download.jp.png",
+            "story/append_download.jz.png"
+        ],
         "timeout": 60000,
         "next": [
             "PCRStoryContinue"
         ]
     },
-
     "_comment_role": "===== 角色剧情 =====",
-
     "PCRStoryRoleMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -193,7 +193,6 @@
             "PCRStoryRoleDispatch"
         ]
     },
-
     "PCRStoryRoleDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -209,7 +208,6 @@
             "PCRStoryPickStoryPage"
         ]
     },
-
     "PCRStoryRolePage": {
         "recognition": "TemplateMatch",
         "template": "story/role_story.png",
@@ -220,7 +218,6 @@
             "PCRStoryRolePickNewPage"
         ]
     },
-
     "PCRStoryRolePickNewPage": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -235,7 +232,6 @@
             "PCRStoryRoleNewDispatch"
         ]
     },
-
     "PCRStoryRoleNewDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -245,16 +241,18 @@
             "PCRStoryRoleNoNew"
         ]
     },
-
     "PCRStoryRoleNoNew": {
         "recognition": "DirectHit",
         "action": "Key",
         "key": 111
     },
-
     "PCRStoryRolePickNew": {
         "recognition": "TemplateMatch",
-        "template": "story/role_new.png",
+        "template": [
+            "story/role_new.png",
+            "story/role_new.jp.png",
+            "story/role_new.jz.png"
+        ],
         "threshold": 0.6,
         "roi": [
             417,
@@ -274,7 +272,6 @@
             "PCRStoryAppendDownload"
         ]
     },
-
     "PCRStoryRoleDone": {
         "recognition": "TemplateMatch",
         "template": "story/role_done.png",
@@ -287,16 +284,13 @@
             "PCRStoryRoleBackHome"
         ]
     },
-
     "PCRStoryRoleBackHome": {
         "recognition": "DirectHit",
         "action": "Key",
         "key": 111,
         "post_delay": 1203
     },
-
     "_comment_tower": "===== 露娜塔剧情 =====",
-
     "PCRStoryTowerMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -305,7 +299,6 @@
             "PCRStoryTowerDispatch"
         ]
     },
-
     "PCRStoryTowerDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -318,7 +311,6 @@
             "PCRStoryPickStoryPage"
         ]
     },
-
     "PCRStoryTowerPick": {
         "recognition": "TemplateMatch",
         "template": "story/extra_activity.png",
@@ -330,7 +322,6 @@
             "PCRStoryTowerPick2"
         ]
     },
-
     "PCRStoryTowerPick2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -345,7 +336,6 @@
             "PCRStoryTowerPick3"
         ]
     },
-
     "PCRStoryTowerPick3": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -361,7 +351,6 @@
             "PCRStoryTowerNewDispatch"
         ]
     },
-
     "PCRStoryTowerNewDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -372,10 +361,12 @@
             "PCRStoryRoleNoNew"
         ]
     },
-
     "PCRStoryTowerPickNew": {
         "recognition": "TemplateMatch",
-        "template": "story/tower_new.png",
+        "template": [
+            "story/tower_new.png",
+            "story/tower_new.jz.png"
+        ],
         "roi": [
             417,
             72,
@@ -395,9 +386,7 @@
             "PCRStoryAppendDownload"
         ]
     },
-
     "_comment_activity": "===== 活动剧情（单个活动） =====",
-
     "PCRStoryActivityMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -406,7 +395,6 @@
             "PCRStoryActivityDispatch"
         ]
     },
-
     "PCRStoryActivityDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -420,7 +408,6 @@
             "PCRStoryPickStoryPage"
         ]
     },
-
     "PCRStoryActivityPage": {
         "recognition": "TemplateMatch",
         "template": "story/extra_activity.png",
@@ -431,7 +418,6 @@
             "PCRStoryActivityPickNew"
         ]
     },
-
     "PCRStoryActivityPickNew": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -446,7 +432,6 @@
             "PCRStoryActivityPickLocation"
         ]
     },
-
     "PCRStoryActivityPickLocation": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -455,10 +440,13 @@
             "PCRStoryActivityPickNewLocation"
         ]
     },
-
     "PCRStoryActivityPickNewLocation": {
         "recognition": "TemplateMatch",
-        "template": "story/activity_new.png",
+        "template": [
+            "story/activity_new.png",
+            "story/activity_new.jp.png",
+            "story/activity_new.jz.png"
+        ],
         "roi": [
             57,
             79,
@@ -479,10 +467,13 @@
             "PCRStoryActivityFinalPick"
         ]
     },
-
     "PCRStoryActivityBranchCheck": {
         "recognition": "TemplateMatch",
-        "template": "story/activity_new.png",
+        "template": [
+            "story/activity_new.png",
+            "story/activity_new.jp.png",
+            "story/activity_new.jz.png"
+        ],
         "roi": [
             618,
             79,
@@ -503,7 +494,6 @@
             "PCRStoryActivityBackToPage"
         ]
     },
-
     "PCRStoryActivityBackToPage": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -515,10 +505,13 @@
         ],
         "post_delay": 1000
     },
-
     "PCRStoryActivityFinalPick": {
         "recognition": "TemplateMatch",
-        "template": "story/activity_new.png",
+        "template": [
+            "story/activity_new.png",
+            "story/activity_new.jp.png",
+            "story/activity_new.jz.png"
+        ],
         "roi": [
             57,
             79,
@@ -539,7 +532,6 @@
             "PCRStoryAppendDownload"
         ]
     },
-
     "PCRStoryActivityFastForward": {
         "recognition": "TemplateMatch",
         "template": [
@@ -549,9 +541,7 @@
         "action": "Click",
         "timeout": 60000
     },
-
     "_comment_main": "===== 主线剧情 =====",
-
     "PCRStoryMainMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -561,7 +551,6 @@
             "PCRStoryMainDispatch"
         ]
     },
-
     "PCRStoryMainDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -575,10 +564,13 @@
             "PCRStoryPickStoryPage"
         ]
     },
-
     "PCRStoryMainPick": {
         "recognition": "TemplateMatch",
-        "template": "story/main.png",
+        "template": [
+            "story/main.png",
+            "story/main.jp.png",
+            "story/main.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1500,
         "timeout": 300000,
@@ -586,10 +578,13 @@
             "PCRStoryMainPickNew"
         ]
     },
-
     "PCRStoryMainPickNew": {
         "recognition": "TemplateMatch",
-        "template": "story/role_new.png",
+        "template": [
+            "story/role_new.png",
+            "story/role_new.jp.png",
+            "story/role_new.jz.png"
+        ],
         "threshold": 0.5,
         "roi": [
             417,
@@ -610,9 +605,7 @@
             "PCRStoryTowerPickNew"
         ]
     },
-
     "_comment_birthday": "===== 生日剧情 =====",
-
     "PCRStoryBirthdayMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -621,7 +614,6 @@
             "PCRStoryPickStoryPage"
         ]
     },
-
     "PCRStoryBirthdayStart": {
         "recognition": "TemplateMatch",
         "template": "story/extra_activity.png",
@@ -632,7 +624,6 @@
             "PCRStoryBirthdaySwipe"
         ]
     },
-
     "PCRStoryBirthdaySwipe": {
         "recognition": "DirectHit",
         "action": "Swipe",
@@ -654,7 +645,6 @@
             "PCRStoryBirthdayEnter"
         ]
     },
-
     "PCRStoryBirthdayEnter": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -669,7 +659,6 @@
             "PCRStoryBirthdayEnter2"
         ]
     },
-
     "PCRStoryBirthdayEnter2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -683,7 +672,6 @@
             "PCRStoryBirthdayDownload"
         ]
     },
-
     "PCRStoryBirthdayDownload": {
         "recognition": "OCR",
         "expected": [
@@ -696,7 +684,6 @@
             "PCRStoryBirthdayQA"
         ]
     },
-
     "PCRStoryBirthdayQA": {
         "recognition": "OCR",
         "expected": [
@@ -709,7 +696,6 @@
             "PCRStoryBirthdaySkip"
         ]
     },
-
     "PCRStoryBirthdaySkip": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -723,7 +709,6 @@
             "PCRStoryBirthdayGained"
         ]
     },
-
     "PCRStoryBirthdayGained": {
         "recognition": "TemplateMatch",
         "template": "story/gained_item.png",
@@ -732,7 +717,6 @@
             "PCRStoryBirthdayGained2"
         ]
     },
-
     "PCRStoryBirthdayGained2": {
         "recognition": "DirectHit",
         "action": "Key",

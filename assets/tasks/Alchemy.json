@@ -17,9 +17,7 @@
             ]
         }
     ],
-
     "_comment_daily": "===== 究极炼成日常 =====",
-
     "PCRAlchemyDailyMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -29,7 +27,6 @@
             "PCRAlchemyDailyEnter"
         ]
     },
-
     "PCRAlchemyDailyEnter": {
         "recognition": "TemplateMatch",
         "template": "alchemy/alchemy_icon.png",
@@ -41,7 +38,6 @@
             "PCRAlchemyDailyLeave"
         ]
     },
-
     "PCRAlchemyDailyBadge": {
         "recognition": "TemplateMatch",
         "template": [
@@ -54,10 +50,12 @@
             "PCRAlchemyDailySkip"
         ]
     },
-
     "PCRAlchemyDailySkip": {
         "recognition": "TemplateMatch",
-        "template": "alchemy/skip.png",
+        "template": [
+            "alchemy/skip.png",
+            "alchemy/skip.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1500,
         "timeout": 60000,
@@ -65,7 +63,6 @@
             "PCRAlchemyDailySkipStory"
         ]
     },
-
     "PCRAlchemyDailySkipStory": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -79,7 +76,6 @@
             "PCRAlchemyDailyGained"
         ]
     },
-
     "PCRAlchemyDailyGained": {
         "recognition": "TemplateMatch",
         "template": "alchemy/gained.png",
@@ -90,16 +86,13 @@
             "PCRAlchemyDailyLeave"
         ]
     },
-
     "PCRAlchemyDailyLeave": {
         "recognition": "DirectHit",
         "action": "Key",
         "key": 111,
         "post_delay": 1500
     },
-
     "_comment_perforate": "===== 刷贯通3 =====",
-
     "PCRAlchemyPerforateMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -107,7 +100,6 @@
             "PCRAlchemyAtPerforatePage"
         ]
     },
-
     "PCRAlchemyAtPerforatePage": {
         "recognition": "TemplateMatch",
         "template": "alchemy/perforate.png",
@@ -117,7 +109,6 @@
             "PCRAlchemyStartPerforate"
         ]
     },
-
     "PCRAlchemyStartPerforate": {
         "recognition": "TemplateMatch",
         "template": "alchemy/perforate.png",
@@ -128,10 +119,12 @@
             "PCRAlchemyConfirmPerforate"
         ]
     },
-
     "PCRAlchemyConfirmPerforate": {
         "recognition": "TemplateMatch",
-        "template": "alchemy/ok.png",
+        "template": [
+            "alchemy/ok.png",
+            "alchemy/ok.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1500,
         "timeout": 60000,
@@ -139,7 +132,6 @@
             "PCRAlchemyResultSpeedUp"
         ]
     },
-
     "PCRAlchemyResultSpeedUp": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -154,7 +146,6 @@
             "PCRAlchemyResultOk"
         ]
     },
-
     "PCRAlchemyResultOk": {
         "recognition": "TemplateMatch",
         "template": "alchemy/result_ok.png",
@@ -165,7 +156,6 @@
             "PCRAlchemyReturnedToPerforate"
         ]
     },
-
     "PCRAlchemyReturnedToPerforate": {
         "recognition": "TemplateMatch",
         "template": "alchemy/perforate.png",
@@ -175,7 +165,6 @@
             "PCRAlchemyEvalRolls"
         ]
     },
-
     "PCRAlchemyEvalRolls": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -187,7 +176,6 @@
             "PCRAlchemyAtPerforatePage"
         ]
     },
-
     "PCRAlchemyCheckLv1": {
         "recognition": "TemplateMatch",
         "template": "alchemy/perforate_lv3.png",
@@ -204,7 +192,6 @@
             "PCRAlchemyLockLv3_1"
         ]
     },
-
     "PCRAlchemyCheckLocked1": {
         "recognition": "TemplateMatch",
         "template": "alchemy/locked.png",
@@ -223,7 +210,6 @@
             "PCRAlchemyAtPerforatePage"
         ]
     },
-
     "PCRAlchemyLockLv3_1": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -234,7 +220,6 @@
             0
         ]
     },
-
     "PCRAlchemyCheckLv2": {
         "recognition": "TemplateMatch",
         "template": "alchemy/perforate_lv3.png",
@@ -251,7 +236,6 @@
             "PCRAlchemyLockLv3_2"
         ]
     },
-
     "PCRAlchemyCheckLocked2": {
         "recognition": "TemplateMatch",
         "template": "alchemy/locked.png",
@@ -269,7 +253,6 @@
             "PCRAlchemyAtPerforatePage"
         ]
     },
-
     "PCRAlchemyLockLv3_2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -280,7 +263,6 @@
             0
         ]
     },
-
     "PCRAlchemyCheckLv3": {
         "recognition": "TemplateMatch",
         "template": "alchemy/perforate_lv3.png",
@@ -297,7 +279,6 @@
             "PCRAlchemyLockLv3_3"
         ]
     },
-
     "PCRAlchemyCheckLocked3": {
         "recognition": "TemplateMatch",
         "template": "alchemy/locked.png",
@@ -314,7 +295,6 @@
             "PCRAlchemyAtPerforatePage"
         ]
     },
-
     "PCRAlchemyLockLv3_3": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -325,7 +305,6 @@
             0
         ]
     },
-
     "PCRAlchemyCheckLv4": {
         "recognition": "TemplateMatch",
         "template": "alchemy/perforate_lv3.png",
@@ -342,7 +321,6 @@
             "PCRAlchemyLockLv3_4"
         ]
     },
-
     "PCRAlchemyCheckLocked4": {
         "recognition": "TemplateMatch",
         "template": "alchemy/locked.png",
@@ -358,7 +336,6 @@
             "PCRAlchemyAtPerforatePage"
         ]
     },
-
     "PCRAlchemyLockLv3_4": {
         "recognition": "DirectHit",
         "action": "Click",

@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRShopBuyMain": {
         "recognition": "DirectHit",
         "action": "Custom",
@@ -22,7 +21,6 @@
             "PCRShopDispatch"
         ]
     },
-
     "PCRShopDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -35,10 +33,12 @@
             "PCRShopEnter"
         ]
     },
-
     "PCRShopEnter": {
         "recognition": "TemplateMatch",
-        "template": "shop/shop_icon.png",
+        "template": [
+            "shop/shop_icon.png",
+            "shop/shop_icon.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1000,
         "timeout": 60000,
@@ -46,10 +46,12 @@
             "PCRShopStartBuy"
         ]
     },
-
     "PCRShopStartBuy": {
         "recognition": "TemplateMatch",
-        "template": "shop/shop_entered.png",
+        "template": [
+            "shop/shop_entered.png",
+            "shop/shop_entered.jz.png"
+        ],
         "threshold": 0.6,
         "post_delay": 1000,
         "timeout": 60000,
@@ -57,10 +59,12 @@
             "PCRShopSelectNormal"
         ]
     },
-
     "PCRShopSelectNormal": {
         "recognition": "TemplateMatch",
-        "template": "shop/shop_normal.png",
+        "template": [
+            "shop/shop_normal.png",
+            "shop/shop_normal.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1000,
         "timeout": 60000,
@@ -68,7 +72,6 @@
             "PCRShopFilterAll"
         ]
     },
-
     "PCRShopFilterAll": {
         "recognition": "OCR",
         "expected": "全部",
@@ -79,10 +82,12 @@
             "PCRShopSelectAll"
         ]
     },
-
     "PCRShopSelectAll": {
         "recognition": "TemplateMatch",
-        "template": "shop/select_all.png",
+        "template": [
+            "shop/select_all.png",
+            "shop/select_all.jz.png"
+        ],
         "action": "Click",
         "post_delay": 2000,
         "timeout": 60000,
@@ -90,7 +95,6 @@
             "PCRShopBuyOnce"
         ]
     },
-
     "PCRShopBuyOnce": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -105,10 +109,12 @@
             "PCRShopConfirm"
         ]
     },
-
     "PCRShopConfirm": {
         "recognition": "TemplateMatch",
-        "template": "shop/ok.png",
+        "template": [
+            "shop/ok.png",
+            "shop/ok.jz.png"
+        ],
         "action": "Click",
         "post_delay": 2000,
         "timeout": 60000,
@@ -116,18 +122,22 @@
             "PCRShopConfirmAgain"
         ]
     },
-
     "PCRShopConfirmAgain": {
         "recognition": "TemplateMatch",
-        "template": "shop/ok.png",
+        "template": [
+            "shop/ok.png",
+            "shop/ok.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1000,
         "timeout": 60000
     },
-
     "PCRShopReturnHomeIfDone": {
         "recognition": "TemplateMatch",
-        "template": "shop/shop_done.png",
+        "template": [
+            "shop/shop_done.png",
+            "shop/shop_done.jz.png"
+        ],
         "action": "Key",
         "key": 111,
         "post_delay": 1000

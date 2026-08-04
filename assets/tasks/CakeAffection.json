@@ -9,7 +9,6 @@
             ]
         }
     ],
-
     "PCRCakeAffectionMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -20,7 +19,6 @@
             "PCRCakePickRolePage"
         ]
     },
-
     "PCRCakePickRolePage": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -36,7 +34,6 @@
             "PCRCakePickCategory"
         ]
     },
-
     "PCRCakePickCategory": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -52,7 +49,6 @@
             "PCRCakePickCategory2"
         ]
     },
-
     "PCRCakePickCategory2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -67,7 +63,6 @@
             "PCRCakePickCategory3"
         ]
     },
-
     "PCRCakePickCategory3": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -84,7 +79,6 @@
             "PCRCakePickCategory4"
         ]
     },
-
     "PCRCakePickCategory4": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -99,7 +93,6 @@
             "PCRCakePickCategory5"
         ]
     },
-
     "PCRCakeCheckAscending": {
         "recognition": "OCR",
         "expected": "升序",
@@ -109,7 +102,6 @@
             "PCRCakePickCategory5"
         ]
     },
-
     "PCRCakePickCategory5": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -121,10 +113,12 @@
         ],
         "post_delay": 3250
     },
-
     "PCRCakeStory": {
         "recognition": "TemplateMatch",
-        "template": "cake/story.png",
+        "template": [
+            "cake/story.png",
+            "cake/story.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1835,
         "timeout": 60000,
@@ -132,7 +126,6 @@
             "PCRCakeStory1"
         ]
     },
-
     "PCRCakeStory1": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -147,7 +140,6 @@
             "PCRCakeStory2"
         ]
     },
-
     "PCRCakeStory2": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -164,11 +156,11 @@
             "PCRCakeStory3"
         ]
     },
-
     "PCRCakeMax": {
         "recognition": "TemplateMatch",
         "template": [
             "cake/max.png",
+            "cake/max.jz.png",
             "cake/no_cake.png"
         ],
         "action": "Key",
@@ -179,7 +171,6 @@
             "PCRCakeMax2"
         ]
     },
-
     "PCRCakeMax2": {
         "recognition": "DirectHit",
         "action": "Key",
@@ -189,7 +180,6 @@
             "PCRCakeMax3"
         ]
     },
-
     "PCRCakeMax3": {
         "recognition": "DirectHit",
         "action": "Key",
@@ -199,14 +189,12 @@
             "PCRCakeMax4"
         ]
     },
-
     "PCRCakeMax4": {
         "recognition": "DirectHit",
         "action": "Key",
         "key": 111,
         "post_delay": 1301
     },
-
     "PCRCakeStory3": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -223,17 +211,21 @@
             "PCRCakeStorySkip"
         ]
     },
-
     "PCRCakeStorySkip": {
         "recognition": "TemplateMatch",
-        "template": "cake/story_skip.png",
+        "template": [
+            "cake/story_skip.png",
+            "cake/story_skip.jz.png"
+        ],
         "action": "Click",
         "timeout": 120000
     },
-
     "PCRCakeStory4": {
         "recognition": "TemplateMatch",
-        "template": "cake/story_leave.png",
+        "template": [
+            "cake/story_leave.png",
+            "cake/story_leave.jz.png"
+        ],
         "action": "Click",
         "post_delay": 1220,
         "timeout": 60000,
@@ -241,7 +233,6 @@
             "PCRCakeStory5"
         ]
     },
-
     "PCRCakeStory5": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -256,7 +247,6 @@
             "PCRCakeStory6"
         ]
     },
-
     "PCRCakeStory6": {
         "recognition": "DirectHit",
         "action": "Click",
