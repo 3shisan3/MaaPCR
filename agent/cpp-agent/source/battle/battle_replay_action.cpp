@@ -243,12 +243,27 @@ std::optional<int> read_countdown(
         if (const auto seconds = battle::parse_clock(cleaned)) {
             return seconds;
         }
-        // Bare "90" style readings without a separator.
+
+        // No separator: OCR dropped the colon. Interpret the digits positionally
+        // — "130" is 1:30, not 130 seconds. Treating it as raw seconds would read
+        // 1:30 as 2:10, and since the trigger is "countdown <= target", every
+        // later step would wait forever instead of firing.
         if (cleaned.find(':') == std::string::npos) {
             try {
-                const int value = std::stoi(cleaned);
-                if (value >= 0 && value <= 599) {
-                    return value;
+                if (cleaned.size() == 3 || cleaned.size() == 4) {
+                    // MSS / MMSS
+                    const int minutes = std::stoi(cleaned.substr(0, cleaned.size() - 2));
+                    const int secs = std::stoi(cleaned.substr(cleaned.size() - 2));
+                    if (minutes >= 0 && minutes <= 9 && secs >= 0 && secs <= 59) {
+                        return minutes * 60 + secs;
+                    }
+                }
+                else if (cleaned.size() <= 2) {
+                    // Under a minute the game shows only seconds.
+                    const int secs = std::stoi(cleaned);
+                    if (secs >= 0 && secs <= 59) {
+                        return secs;
+                    }
                 }
             }
             catch (...) {

@@ -364,5 +364,387 @@
         "template": "cruise/shortcut_leave.png",
         "action": "Click",
         "timeout": 180000
+    },
+
+    "_comment_eat_dish": "===== 吃料理分支（对应 Rino cruise_task.json 是否吃料理，由 interface option 启用） =====",
+
+    "PCRCruiseEatDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseEat",
+            "PCRCruiseEvent"
+        ]
+    },
+
+    "PCRCruiseEat": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "cruise/eat_dish.png",
+            "cruise/eat_dish2.png"
+        ],
+        "post_delay": 1000,
+        "rate_limit": 100,
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseNoDish",
+            "PCRCruiseOneDishPerTurn",
+            "PCRCruiseDishMenu",
+            "PCRCruiseRoll",
+            "PCRCruiseEvent"
+        ]
+    },
+
+    "PCRCruiseOneDishPerTurn": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/one_dish_per_turn.png",
+        "threshold": 0.9,
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseRoll"
+        ]
+    },
+
+    "PCRCruiseNoDish": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/no_dish.png",
+        "threshold": 0.9,
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseRoll",
+            "PCRCruiseEvent"
+        ]
+    },
+
+    "PCRCruiseDishMenu": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/dish_menu.png",
+        "threshold": 0.9,
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishJudge"
+        ]
+    },
+
+    "PCRCruiseDishJudge": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "rate_limit": 10,
+        "timeout": 60000,
+        "next": [
+            "PCRCruiseDishFreeItem",
+            "PCRCruiseDishNoWindow",
+            "PCRCruiseDishShop",
+            "PCRCruiseDishShopNoWindow",
+            "PCRCruiseDishActivity",
+            "PCRCruiseDishSwipe"
+        ]
+    },
+
+    "PCRCruiseDishSwipe": {
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [550, 511, 0, 0],
+        "end": [557, 300, 0, 0],
+        "duration": 300,
+        "post_delay": 800,
+        "next": [
+            "PCRCruiseDishJudge2"
+        ]
+    },
+
+    "PCRCruiseDishJudge2": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "rate_limit": 10,
+        "timeout": 60000,
+        "next": [
+            "PCRCruiseDishFreeItem",
+            "PCRCruiseDishNoWindow",
+            "PCRCruiseDishShop",
+            "PCRCruiseDishShopNoWindow",
+            "PCRCruiseDishActivity",
+            "PCRCruiseDishSwipe2"
+        ]
+    },
+
+    "PCRCruiseDishSwipe2": {
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [550, 511, 0, 0],
+        "end": [557, 160, 0, 0],
+        "duration": 300,
+        "post_delay": 800,
+        "next": [
+            "PCRCruiseDishJudge3"
+        ]
+    },
+
+    "PCRCruiseDishJudge3": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "rate_limit": 10,
+        "timeout": 60000,
+        "next": [
+            "PCRCruiseDishFreeItem",
+            "PCRCruiseDishNoWindow",
+            "PCRCruiseDishShop",
+            "PCRCruiseDishShopNoWindow",
+            "PCRCruiseDishActivity",
+            "PCRCruiseDishLeave"
+        ]
+    },
+
+    "PCRCruiseDishNoWindow": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "cruise/dish/炽热烤鸡拼盘.png",
+            "cruise/dish/即食八分饱咖喱.png",
+            "cruise/dish/烂漫牛排沙拉.png",
+            "cruise/dish/冲刺三明治.png",
+            "cruise/dish/爱情满满汉堡排.png"
+        ],
+        "threshold": 0.9,
+        "action": "Click",
+        "target_offset": [407, 58, 0, 0],
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishEatNoWindow"
+        ]
+    },
+
+    "PCRCruiseDishFreeItem": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "cruise/dish/户外野餐组.png",
+            "cruise/dish/加倍沙威玛.png",
+            "cruise/dish/绝妙5星汉堡.png",
+            "cruise/dish/马铃薯炖肉.png",
+            "cruise/dish/吃饱饱双倍饭团.png",
+            "cruise/dish/贪吃鬼噗噗肉包.png",
+            "cruise/dish/看透真相的糖果巧克力.png",
+            "cruise/dish/彩虹招财鲷鱼烧.png",
+            "cruise/dish/好好休息沙拉.png",
+            "cruise/dish/不可思议甜苹果.png"
+        ],
+        "threshold": 0.9,
+        "action": "Click",
+        "target_offset": [407, 58, 0, 0],
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishEatConfirm"
+        ]
+    },
+
+    "PCRCruiseDishShop": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/dish/开运点心拼盘.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "target_offset": [407, 58, 0, 0],
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishEatConfirm2"
+        ]
+    },
+
+    "PCRCruiseDishShopNoWindow": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/dish/秘密隐形蛋糕.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "target_offset": [407, 58, 0, 0],
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishShopNoWindowConfirm"
+        ]
+    },
+
+    "PCRCruiseDishShopNoWindowConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/eat_confirm.png",
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishMileShop"
+        ]
+    },
+
+    "PCRCruiseDishActivity": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/dish/番茄炖煮混沌蛋.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "target_offset": [407, 58, 0, 0],
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishActivityConfirm"
+        ]
+    },
+
+    "PCRCruiseDishActivityConfirm": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "story/gained_item.png",
+            "cruise/got_treasure.png"
+        ],
+        "action": "Click",
+        "target": [686, 637, 0, 0],
+        "post_delay": 1000,
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishActivityEat"
+        ]
+    },
+
+    "PCRCruiseDishActivityEat": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/eat_confirm.png",
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishActivityEvent"
+        ]
+    },
+
+    "PCRCruiseDishActivityEvent": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/dish_activity_reward.png",
+        "action": "Click",
+        "post_delay": 2000,
+        "rate_limit": 10,
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseCatchFruit",
+            "PCRCruiseBondEffect",
+            "PCRCruiseMileShop",
+            "PCRCruiseCrossroads",
+            "PCRCruiseDishFull",
+            "PCRCruiseGacha",
+            "PCRCruiseGotReward",
+            "PCRCruiseGotDish",
+            "PCRCruiseGotTreasureTouch",
+            "PCRCruiseGotGachaTreasure",
+            "PCRCruiseGotTicket",
+            "PCRCruiseShortcut",
+            "PCRCruiseRoundReached"
+        ]
+    },
+
+    "PCRCruiseDishEatNoWindow": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/eat_confirm.png",
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseRoll"
+        ]
+    },
+
+    "PCRCruiseDishEatConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/eat_confirm.png",
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishGotItem"
+        ]
+    },
+
+    "PCRCruiseDishGotItem": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "story/gained_item.png",
+            "cruise/got_treasure.png"
+        ],
+        "action": "Click",
+        "target": [686, 637, 0, 0],
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseRoll"
+        ]
+    },
+
+    "PCRCruiseDishEatConfirm2": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/eat_confirm.png",
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishGotItem2"
+        ]
+    },
+
+    "PCRCruiseDishGotItem2": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "story/gained_item.png",
+            "cruise/got_treasure.png"
+        ],
+        "action": "Click",
+        "target": [686, 637, 0, 0],
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseDishMileShop"
+        ]
+    },
+
+    "PCRCruiseDishMileShop": {
+        "recognition": "TemplateMatch",
+        "template": "cruise/mile_shop.png",
+        "action": "Click",
+        "target": [1031, 162, 0, 0],
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRCruiseMileInsufficient",
+            "PCRCruiseDishMileShop2"
+        ]
+    },
+
+    "PCRCruiseDishMileShop2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [1089, 612, 0, 0],
+        "post_delay": 1000,
+        "next": [
+            "PCRCruiseMileInsufficient",
+            "PCRCruiseDishMileShop3"
+        ]
+    },
+
+    "PCRCruiseDishMileShop3": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [812, 644, 0, 0],
+        "post_delay": 1000,
+        "next": [
+            "PCRCruiseDishMileShop4"
+        ]
+    },
+
+    "PCRCruiseDishMileShop4": {
+        "recognition": "OCR",
+        "expected": [
+            "OK",
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRCruiseMileLeave"
+        ]
+    },
+
+    "PCRCruiseDishLeave": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [632, 637, 0, 0],
+        "timeout": 180000,
+        "next": [
+            "PCRCruiseRoll"
+        ]
     }
 }

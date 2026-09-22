@@ -108,6 +108,12 @@ struct Axis
 };
 
 // Parse "M:SS" / "SS" into seconds. Returns std::nullopt on malformed input.
+//
+// Bare digits are taken literally: "90" is 90 seconds, because this parses the
+// `at` field an author typed by hand. Do NOT add positional reinterpretation
+// here — the OCR path needs the opposite reading (a colon-less "130" off the
+// screen means 1:30, not 130s) and handles that separately in
+// battle_replay_action.cpp.
 std::optional<int> parse_clock(const std::string& text);
 
 // Parse an axis file from disk. Returns std::nullopt with `error` filled on failure.

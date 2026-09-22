@@ -178,12 +178,20 @@
             "entry": "PCRGuildBattleLikeMain"
         },
         {
+            "name": "GuildClanBattle",
+            "entry": "PCRGuildClanBattleMain"
+        },
+        {
             "name": "ToolCharSurvive",
             "entry": "PCRToolCharSurviveMain"
         },
         {
             "name": "ToolTimeRemain",
             "entry": "PCRToolTimeRemainMain"
+        },
+        {
+            "name": "ToolGearEnhance",
+            "entry": "PCRToolGearEnhanceMain"
         },
         {
             "name": "DailyFull",
@@ -223,7 +231,10 @@
         },
         {
             "name": "Cruise",
-            "entry": "PCRCruiseMain"
+            "entry": "PCRCruiseMain",
+            "option": [
+                "巡游吃料理"
+            ]
         },
         {
             "name": "ExploreEvent",
@@ -243,11 +254,17 @@
         },
         {
             "name": "BattleReplay",
-            "entry": "PCRBattleReplayMain"
+            "entry": "PCRBattleReplayMain",
+            "option": [
+                "轮询间隔"
+            ]
         },
         {
             "name": "BattleReplayDryRun",
-            "entry": "PCRBattleReplayDryRun"
+            "entry": "PCRBattleReplayDryRun",
+            "option": [
+                "轮询间隔"
+            ]
         }
     ],
     "import": [
@@ -276,6 +293,7 @@
         "tasks/ExploreEvent.json",
         "tasks/Breeding.json",
         "tasks/ActivityAdvanced.json",
+        "tasks/ToolGearEnhance.json",
         "tasks/BattleReplay.json",
         "tasks/preset/DailyFull.json"
     ],
@@ -2363,6 +2381,32 @@
                             "custom_action_param": {
                                 "poll_interval": 500
                             }
+                        }
+                    }
+                }
+            ]
+        },
+        "巡游吃料理": {
+            "cases": [
+                {
+                    "name": "不吃料理（默认）",
+                    "pipeline_override": {
+                        "PCRCruiseRoll": {
+                            "next": [
+                                "PCRCruiseNoDice",
+                                "PCRCruiseEvent"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "吃料理",
+                    "pipeline_override": {
+                        "PCRCruiseRoll": {
+                            "next": [
+                                "PCRCruiseNoDice",
+                                "PCRCruiseEatDispatch"
+                            ]
                         }
                     }
                 }

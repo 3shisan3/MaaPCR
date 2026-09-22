@@ -31,6 +31,14 @@
             "group": [
                 "daily"
             ]
+        },
+        {
+            "name": "GuildClanBattle",
+            "label": "公会战（战队竞赛挑战 + 领奖）",
+            "entry": "PCRGuildClanBattleMain",
+            "group": [
+                "combat"
+            ]
         }
     ],
 
@@ -306,6 +314,226 @@
         "target": [
             632,
             500,
+            0,
+            0
+        ],
+        "timeout": 60000
+    },
+
+    "_comment_clan_battle": "===== 公会战 / 战队竞赛（对应 Rino guild_task.json 会战分支） =====",
+
+    "PCRGuildClanBattleMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanEnter",
+            "PCRGuildClanOnBossPage"
+        ]
+    },
+
+    "PCRGuildClanEnter": {
+        "recognition": "TemplateMatch",
+        "template": "guild/guild_icon.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanOnGuildPage"
+        ]
+    },
+
+    "PCRGuildClanOnGuildPage": {
+        "recognition": "TemplateMatch",
+        "template": "guild/guild_icon.png",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanLikeConfirm",
+            "PCRGuildClanGoBattle"
+        ]
+    },
+
+    "PCRGuildClanLikeConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "guild/like_confirm.png",
+        "action": "Click",
+        "target": [
+            632,
+            500,
+            0,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanGoBattle"
+        ]
+    },
+
+    "PCRGuildClanGoBattle": {
+        "recognition": "TemplateMatch",
+        "template": "guild/clan_battle_entry.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanStart",
+            "PCRGuildClanRewardConfirm",
+            "PCRGuildClanOnBossPage"
+        ]
+    },
+
+    "PCRGuildClanStart": {
+        "recognition": "TemplateMatch",
+        "template": "guild/clan_battle_start.png",
+        "action": "Click",
+        "target": [
+            650,
+            644,
+            0,
+            0
+        ],
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanRewardConfirm",
+            "PCRGuildClanOnBossPage"
+        ]
+    },
+
+    "PCRGuildClanRewardConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "guild/clan_battle_reward_confirm.png",
+        "action": "Click",
+        "target": [
+            632,
+            640,
+            0,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanOnBossPage"
+        ]
+    },
+
+    "PCRGuildClanOnBossPage": {
+        "recognition": "TemplateMatch",
+        "template": "guild/clan_battle_page.png",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanChallengeReward",
+            "PCRGuildClanFirstBoss"
+        ]
+    },
+
+    "PCRGuildClanFirstBoss": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanStartChallenge"
+        ]
+    },
+
+    "PCRGuildClanStartChallenge": {
+        "recognition": "TemplateMatch",
+        "template": "activity/challenge.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanOrganize"
+        ]
+    },
+
+    "PCRGuildClanOrganize": {
+        "recognition": "TemplateMatch",
+        "template": "activity/party_organize.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanOrganizePick"
+        ]
+    },
+
+    "PCRGuildClanOrganizePick": {
+        "recognition": "TemplateMatch",
+        "template": "activity/my_party.png",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanOrganizePick2"
+        ]
+    },
+
+    "PCRGuildClanOrganizePick2": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 2000,
+        "next": [
+            "PCRGuildClanCall"
+        ]
+    },
+
+    "PCRGuildClanCall": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 1000,
+        "next": [
+            "PCRGuildClanFightStart"
+        ]
+    },
+
+    "PCRGuildClanFightStart": {
+        "recognition": "TemplateMatch",
+        "template": "guild/clan_battle_fight_start.png",
+        "action": "Click",
+        "timeout": 60000
+    },
+
+    "PCRGuildClanChallengeReward": {
+        "recognition": "TemplateMatch",
+        "template": "guild/clan_battle_challenge_reward.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanNext"
+        ]
+    },
+
+    "PCRGuildClanNext": {
+        "recognition": "TemplateMatch",
+        "template": "guild/clan_battle_next.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanNextRewardConfirm"
+        ]
+    },
+
+    "PCRGuildClanNextRewardConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "guild/clan_battle_reward_confirm.png",
+        "action": "Click",
+        "target": [
+            632,
+            640,
+            0,
+            0
+        ],
+        "post_delay": 4000,
+        "timeout": 60000,
+        "next": [
+            "PCRGuildClanKeepTime"
+        ]
+    },
+
+    "PCRGuildClanKeepTime": {
+        "recognition": "TemplateMatch",
+        "template": "guild/clan_battle_keep_time.png",
+        "action": "Click",
+        "target": [
+            661,
+            493,
             0,
             0
         ],

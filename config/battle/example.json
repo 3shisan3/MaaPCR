@@ -1,6 +1,6 @@
 {
     "$schema": "./axis.schema.json",
-    "name": "示例轴：倒计时 + 秒内顺序 + 图像条件 + 站位校验",
+    "name": "示例轴：倒计时 + 秒内顺序 + 图像条件 + 入场状态校验",
     "author": "MaaPCR",
     "version": 2,
     "server": "CN",

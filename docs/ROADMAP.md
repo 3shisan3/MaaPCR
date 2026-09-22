@@ -1,8 +1,10 @@
 # MaaPCR 开发路线图
 
-## 当前状态（迁移已完成）
+## 当前状态（迁移已完成，已同步 Rino 2026-09 版本）
 
-**所有 46 份 Rino 参考 pipeline 已 100% 迁移到 MaaPCR 架构**：43 个任务入口、25 份 task JSON、26 个功能域、270 张 PNG 模板。
+**Rino 上游 47 份 pipeline 全部迁移到 MaaPCR 架构**：45 个任务入口、27 份 task JSON、
+27 个功能域、418 张 PNG 模板、683 个 pipeline 节点。
+同步工具：`tools/diff_against_rino.py`（节点 / 模板 / 覆盖率三向比对）。
 
 ### Daily / 日常入口
 
@@ -32,7 +34,7 @@
 | AlchemyDaily / AlchemyPerforate | `Alchemy.json` | (纯 pipeline) |
 | Cruise（巡游） | `Cruise.json` | (纯 pipeline) |
 | ExploreEvent（探险事件 + 探险门） | `ExploreEvent.json` | (纯 pipeline) |
-| AutoActivity / SideActivity | `ActivityAdvanced.json` | **占位**：目前只调用 DailyActivity |
+| AutoActivity / SideActivity | `ActivityAdvanced.json` | (纯 pipeline)：当期活动 `gameActivities_task.json` 与 支线活动 `gameActivities_arc_task.json` 已完整迁移 |
 
 ### Shop / 商店
 
@@ -47,6 +49,7 @@
 | 任务 | pipeline 文件 | C++ 入口 |
 |---|---|---|
 | ToolCharSurvive / ToolTimeRemain | `Tools.json` | (纯 pipeline) |
+| ToolGearEnhance（装备一键强化） | `ToolGearEnhance.json` | (纯 pipeline) |
 
 ### Preset
 
@@ -56,27 +59,28 @@
 
 ### 关键机制
 
-- **12 个 interface option** × **123 case**：碎片商店的三卡槽 × 32 角色 + 三档刷新次数策略，全部通过 `pipeline_override` 注入到通用 `PCRFragmentSlot1/2/3` + `PCRFragmentRefreshDispatch` 节点。
+- **13 个 interface option**：碎片商店的三卡槽 × 32 角色 + 三档刷新次数策略（`pipeline_override` 注入 `PCRFragmentSlot1/2/3` + `PCRFragmentRefreshDispatch`）；战斗轴轮询间隔；巡游"吃料理"分支（`PCRCruiseRoll` → `PCRCruiseEatDispatch`）。
 - **C++ 侧**：`common/param_utils.{h,cpp}` + 4 个 PCR 业务 Action（`PCRLogin` / `PCRDailyReward` / `PCRSweep` / `PCRShopBuy`）解析参数并结构化日志。
 
 ### 下一步优先级
 
-1. **真机冒烟**：跑 `DailyFull` 端到端验证 22 个子任务的循环阈值、pipeline 节点分派、超时。
-2. **深化剩余占位**：
-   - `AutoActivity` / `SideActivity`（当期活动 / 支线活动）— 目前只调用 DailyActivity，Rino 的 `gameActivities_task.json` (257 行) / `gameActivities_arc_task.json` (433 行) 是最复杂的两份，需要单独 pipeline 化，涉及队伍编组、支线 BOSS 位置、活动剧情解放等状态机；
-   - `Cruise` 目前跑通了骰子 + 事件循环，但没启用"吃料理"分支（node 已就位但没接入 option）；
-   - `Story*` 5 个入口共享 dispatch，实测可能需要按剧情类型微调 skip 时序。
-3. **C++ 侧真业务**：
+1. **真机冒烟**：跑 `DailyFull` 端到端验证子任务循环阈值、pipeline 节点分派、超时；
+   重点回归本轮新迁移的 `AutoActivity` / `SideActivity` / `GuildClanBattle` / `ToolGearEnhance`。
+2. **本地化变体补齐**：本轮从 Rino 导入的 47 张模板只有繁中（默认）一套，
+   需要按 `LOCALE_ASSETS.md` 补 `.jz.png`（简中）/ `.jp.png`（日服）变体。
+3. **Story\* 时序微调**：5 个剧情入口共享 dispatch，实测可能需要按剧情类型微调 skip 时序。
+4. **C++ 侧真业务**：
    - `PCRSweep` 接入体力 OCR + `Expression` 表达式 `{StaminaOCR} >= 12`；
    - `PCRShopBuy` 加商品名 OCR + 价格判断，替代当前"全选一次购买"；
    - `Expression` 从 `100 >= 50` 扩展到 `{NodeName}` 表达式解析。
-4. **迁移工具优化**：`tools/import_from_rino.py` 加 `--diff` 模式对比 Rino 上游 pipeline 的变更。
 
 参考素材导入命令（Rino 上游有更新时）：
 
 ```powershell
-python tools\import_from_rino.py           # 增量同步
+python tools\import_from_rino.py           # 增量同步（已适配 Resource/base 新布局）
 python tools\import_from_rino.py --clean   # 重置
+python tools\diff_against_rino.py          # 节点 / 模板 / 覆盖率差集
+python tools\verify_pipeline.py            # pipeline 自检（JSON / 模板 / 引用 / interface）
 ```
 
 ---

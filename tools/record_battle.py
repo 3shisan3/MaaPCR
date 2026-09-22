@@ -290,7 +290,18 @@ def parse_clock_text(text: str) -> int | None:
         value = int(cleaned)
     except ValueError:
         return None
-    return value if 0 <= value <= 599 else None
+
+    # 没有分隔符说明 OCR 漏了冒号。按位置解读：'130' 是 1:30，不是 130 秒。
+    # 当成裸秒数会把 1:30 读成 2:10，录出来的 at 全部偏移。
+    if len(cleaned) in (3, 4):
+        minutes, seconds = int(cleaned[:-2]), int(cleaned[-2:])
+        if 0 <= minutes <= 9 and 0 <= seconds <= 59:
+            return minutes * 60 + seconds
+        return None
+    if len(cleaned) <= 2:
+        # 不足一分钟时游戏只显示秒数
+        return value if 0 <= value <= 59 else None
+    return None
 
 
 def sample_entry_state(

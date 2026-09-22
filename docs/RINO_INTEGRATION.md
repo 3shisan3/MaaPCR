@@ -24,7 +24,20 @@ MaaPCR **目前直接复用 Rino 的图片模板和 pipeline 结构**，只重�
 
 ---
 
-## 2. 导入 Rino 资源到参考目录
+## 2. Rino 仓库布局变更（2026-08 WFP 改版）
+
+Rino 上游改版为 WPF 工程（`Rino_WFP`）后，资源布局有变，**新旧布局脚本均已兼容**：
+
+| 内容         | 旧布局                       | 新布局（当前）            |
+| ------------ | ---------------------------- | ------------------------- |
+| pipeline     | `assets/resource/pipeline/`  | `Resource/base/pipeline/` |
+| image        | `assets/resource/image/`     | `Resource/base/image/`    |
+| interface    | `assets/interface.json`      | `interface.json`（根目录）|
+| 任务清单     | 30+ 任务                     | 17 个基础任务（其余由 WPF 任务编排） |
+
+---
+
+## 2.1 导入 Rino 资源到参考目录
 
 MaaPCR 提供只读导入脚本，把 Rino 的 `image/`、`pipeline/`、`model/` 拷贝到
 `assets/resource-rino-ref/`，并生成 `MANIFEST.json`：
@@ -35,6 +48,19 @@ python tools\import_from_rino.py --clean   # 清空后重新导入
 python tools\import_from_rino.py --list    # 只列出 Rino 的任务清单
 python tools\import_from_rino.py --source D:\path\to\Rino_PCRautomation
 ```
+
+同步 / 比对工具：
+
+```powershell
+python tools\diff_against_rino.py               # 节点差集 + 模板差集 + 任务清单
+python tools\diff_against_rino.py --only coverage   # 每个 Rino pipeline 的模板图覆盖率
+python tools\diff_against_rino.py --only images     # 按内容 hash 找 MaaPCR 缺失的模板
+python tools\verify_pipeline.py                 # MaaPCR 侧自检（JSON / 模板 / 引用 / interface）
+```
+
+`diff_against_rino.py --only coverage` 是同步 Rino 更新的首选入口：
+它按内容 hash 判断 Rino 每个 pipeline 引用的模板是否已存在于 MaaPCR，
+覆盖率低于 100% 的文件就是待迁移 / 待补图的功能域。
 
 导入后：
 
@@ -139,9 +165,12 @@ task.json / task_task.json    汇总入口
 sample.json                   模板示例
 ```
 
-MaaPCR 目前 `assets/tasks/` 只有 `Startup / DailyReward / Combat / Shop /
-preset/DailyFull`，按 [`ROADMAP.md`](./ROADMAP.md) 逐阶段迁移时，一个功能域
-对应一个 JSON，同名 entry 走 `SubTask` 组合。
+MaaPCR 目前 `assets/tasks/` 已覆盖 Rino 全部 47 份 pipeline（27 份 task JSON、
+27 个功能域），一个功能域对应一个 JSON，同名 entry 走 `SubTask` 组合。
+Rino 的 `guild_task.json` 会战分支对应 `Guild.json` 的 `GuildClanBattle`，
+`tool_outfit.json` 对应 `ToolGearEnhance.json`，
+`gameActivities_task.json` / `gameActivities_arc_task.json` 对应
+`ActivityAdvanced.json` 的 `AutoActivity` / `SideActivity`。
 
 ---
 

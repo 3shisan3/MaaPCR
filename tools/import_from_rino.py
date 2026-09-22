@@ -46,6 +46,24 @@ DEFAULT_SOURCE = ROOT.parent / "Rino_PCRautomation"
 REF_DIR = ROOT / "assets" / "resource-rino-ref"
 
 
+def resolve_rino_dirs(source: Path) -> tuple[Path, Path, Path]:
+    """返回 (pipeline_dir, image_dir, interface_path)。
+
+    Rino 上游改版为 WFP 工程后，资源从 ``assets/resource`` 迁到 ``Resource/base``，
+    interface.json 从 ``assets/`` 移到仓库根目录，这里同时兼容新旧布局。
+    """
+    new_base = source / "Resource" / "base"
+    if new_base.exists():
+        pipeline = new_base / "pipeline"
+        image = new_base / "image"
+        interface = source / "interface.json"
+    else:
+        pipeline = source / "assets" / "resource" / "pipeline"
+        image = source / "assets" / "resource" / "image"
+        interface = source / "assets" / "interface.json"
+    return pipeline, image, interface
+
+
 def copy_tree(src: Path, dst: Path, *, clean: bool) -> int:
     """复制目录树，返回复制的文件数。"""
     if not src.exists():
@@ -93,10 +111,13 @@ def summarize_pipelines(pipeline_dir: Path) -> list[dict]:
 
 def read_rino_interface(source: Path) -> list[dict]:
     """读取 Rino interface.json 的 task 列表。"""
-    interface_path = source / "assets" / "interface.json"
+    _pipeline, _image, interface_path = resolve_rino_dirs(source)
     if not interface_path.exists():
         return []
-    data = json.loads(interface_path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(interface_path.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError):
+        return []
     tasks = data.get("task") or []
     return [
         {"name": t.get("name", ""), "entry": t.get("entry", ""), "options": t.get("option", [])}
@@ -106,11 +127,12 @@ def read_rino_interface(source: Path) -> list[dict]:
 
 
 def write_manifest(source: Path, dst: Path, imported: dict[str, int]) -> None:
+    pipeline_dir, _image_dir, _iface = resolve_rino_dirs(source)
     manifest = {
         "source": str(source),
         "imported": imported,
         "rino_tasks": read_rino_interface(source),
-        "pipelines": summarize_pipelines(source / "assets" / "resource" / "pipeline"),
+        "pipelines": summarize_pipelines(pipeline_dir),
         "note": (
             "This directory is a READ-ONLY reference imported from Rino_PCRautomation. "
             "MaaPCR does not load it at runtime. Migrate assets you need into "
@@ -149,9 +171,11 @@ def main() -> None:
     print(f"Rino source: {source}")
     print(f"Reference dir: {dest}")
 
+    pipeline_dir, image_dir, _iface = resolve_rino_dirs(source)
+    sub_dirs = {"image": image_dir, "pipeline": pipeline_dir, "model": pipeline_dir.parent / "model"}
+
     imported = {}
-    for name in ("image", "pipeline", "model"):
-        src_sub = source / "assets" / "resource" / name
+    for name, src_sub in sub_dirs.items():
         dst_sub = dest / name
         n = copy_tree(src_sub, dst_sub, clean=args.clean)
         imported[name] = n

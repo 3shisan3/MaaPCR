@@ -155,8 +155,9 @@
     "PCRExploreAccTicketMaxed": {
         "recognition": "TemplateMatch",
         "template": [
-            "explore/team_returned.png",
-            "explore/team_returned.jz.png"
+            "explore/ticket_max.png",
+            "explore/cannot_shorten.png",
+            "explore/no_ticket.png"
         ],
         "roi": [
             352,

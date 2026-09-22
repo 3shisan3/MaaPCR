@@ -2,7 +2,7 @@
     "task": [
         {
             "name": "AutoActivity",
-            "label": "当期活动（自动，占位：目前复用日常活动）",
+            "label": "当期活动（自动推图 + 领奖）",
             "entry": "PCRAutoActivityMain",
             "group": [
                 "combat"
@@ -10,7 +10,7 @@
         },
         {
             "name": "SideActivity",
-            "label": "支线活动（占位：目前复用日常活动）",
+            "label": "支线活动（自动推图 + BOSS + 剧情）",
             "entry": "PCRSideActivityMain",
             "group": [
                 "combat"
@@ -18,29 +18,999 @@
         }
     ],
 
+    "_comment_current": "===== 当期活动（对应 Rino gameActivities_task.json）=====",
+
     "PCRAutoActivityMain": {
         "recognition": "DirectHit",
-        "action": "Custom",
-        "custom_action": "SubTask",
-        "custom_action_param": {
-            "sub": [
-                "PCRDailyActivityMain"
-            ],
-            "continue": true,
-            "strict": false
-        }
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "timeout": 180000,
+        "rate_limit": 100,
+        "next": [
+            "PCRActivityEnterAdventurePage"
+        ]
     },
+
+    "PCRActivityEnterAdventurePage": {
+        "recognition": "TemplateMatch",
+        "template": "startup/home_shop.png",
+        "action": "Click",
+        "target": [
+            726,
+            680,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRActivityEnter",
+            "PCRActivityStartTouch",
+            "PCRActivityStoryMenu",
+            "PCRActivityAdventure",
+            "PCRActivityStartAdventure",
+            "PCRActivityNpc",
+            "PCRActivityLoginReward",
+            "PCRActivityConfirmReward"
+        ]
+    },
+
+    "PCRActivityEnter": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "activity/activity.png",
+            "activity/rerun.png"
+        ],
+        "threshold": 0.6,
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRActivityAppendDownload",
+            "PCRActivityStartAdventure",
+            "PCRActivityStoryList"
+        ]
+    },
+
+    "PCRActivityAppendDownload": {
+        "recognition": "TemplateMatch",
+        "template": "story/append_download.png",
+        "action": "Click",
+        "post_delay": 2631,
+        "timeout": 180000,
+        "next": [
+            "PCRActivityNoVoice"
+        ]
+    },
+
+    "PCRActivityNoVoice": {
+        "recognition": "TemplateMatch",
+        "template": "story/no_voice.png",
+        "action": "Click",
+        "timeout": 180000
+    },
+
+    "PCRActivityLoginReward": {
+        "recognition": "TemplateMatch",
+        "template": "activity/login_reward.png",
+        "action": "Click",
+        "target": [
+            643,
+            493,
+            0,
+            0
+        ],
+        "timeout": 60000
+    },
+
+    "PCRActivityConfirmReward": {
+        "recognition": "TemplateMatch",
+        "template": "activity/login_reward.png",
+        "action": "Click",
+        "target": [
+            668,
+            644,
+            0,
+            0
+        ],
+        "timeout": 60000
+    },
+
+    "PCRActivityStartTouch": {
+        "recognition": "OCR",
+        "expected": "TOUCH",
+        "action": "Click",
+        "timeout": 60000
+    },
+
+    "PCRActivityNpc": {
+        "recognition": "TemplateMatch",
+        "template": "activity/npc_avatar.png",
+        "action": "Click",
+        "post_delay": 1200,
+        "timeout": 180000,
+        "next": [
+            "PCRActivityNpcNext"
+        ]
+    },
+
+    "PCRActivityNpcNext": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "post_delay": 1120,
+        "next": [
+            "PCRActivityNpcNext2"
+        ]
+    },
+
+    "PCRActivityNpcNext2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "post_delay": 1310
+    },
+
+    "PCRActivityStoryMenu": {
+        "recognition": "TemplateMatch",
+        "template": "activity/story_menu.png",
+        "action": "Click",
+        "post_delay": 630,
+        "timeout": 360000,
+        "next": [
+            "PCRActivitySkipStory"
+        ]
+    },
+
+    "PCRActivitySkipStory": {
+        "recognition": "TemplateMatch",
+        "template": "story/skip_story.png",
+        "action": "Click",
+        "timeout": 360000,
+        "next": [
+            "PCRActivitySkipStoryConfirm"
+        ]
+    },
+
+    "PCRActivitySkipStoryConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "story/skip_story_confirm.png",
+        "action": "Click",
+        "timeout": 60000
+    },
+
+    "PCRActivityStoryList": {
+        "recognition": "TemplateMatch",
+        "template": "activity/story_list.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "target": [
+            647,
+            640,
+            0,
+            0
+        ],
+        "timeout": 180000,
+        "next": [
+            "PCRActivityReenter"
+        ]
+    },
+
+    "PCRActivityReenter": {
+        "recognition": "TemplateMatch",
+        "template": "activity/adventure.png",
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRActivityBossPosition"
+        ]
+    },
+
+    "PCRActivityStoryUnlock2": {
+        "recognition": "TemplateMatch",
+        "template": "activity/story_unlock2.png",
+        "action": "Click",
+        "target": [
+            654,
+            500,
+            0,
+            0
+        ],
+        "post_delay": 4000,
+        "timeout": 180000,
+        "next": [
+            "PCRActivityReenter2"
+        ]
+    },
+
+    "PCRActivityReenter2": {
+        "recognition": "TemplateMatch",
+        "template": "activity/adventure.png",
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRActivityStartAdventure"
+        ]
+    },
+
+    "PCRActivityAdventure": {
+        "recognition": "TemplateMatch",
+        "template": "activity/adventure.png",
+        "action": "Click",
+        "timeout": 180000
+    },
+
+    "PCRActivityStartAdventure": {
+        "recognition": "TemplateMatch",
+        "template": "activity/next.png",
+        "target_offset": [
+            0,
+            120,
+            0,
+            0
+        ],
+        "action": "Click",
+        "post_delay": 3321,
+        "timeout": 60000,
+        "next": [
+            "PCRActivityAutoDispatch"
+        ]
+    },
+
+    "PCRActivityAutoDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 180000,
+        "next": [
+            "PCRActivityAutoOn",
+            "PCRActivityChallengeStart",
+            "PCRActivityFinish"
+        ]
+    },
+
+    "PCRActivityAutoOn": {
+        "recognition": "TemplateMatch",
+        "template": "activity/auto.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRActivityChallengeStart"
+        ]
+    },
+
+    "PCRActivityChallengeStart": {
+        "recognition": "TemplateMatch",
+        "template": "activity/challenge.png",
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 180000,
+        "next": [
+            "PCRActivityOrganize"
+        ]
+    },
+
+    "PCRActivityOrganize": {
+        "recognition": "TemplateMatch",
+        "template": "activity/party_organize.png",
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRActivityOrganizePick"
+        ]
+    },
+
+    "PCRActivityOrganizePick": {
+        "recognition": "TemplateMatch",
+        "template": "activity/my_party.png",
+        "post_delay": 2000,
+        "timeout": 180000,
+        "next": [
+            "PCRActivityOrganizePick2"
+        ]
+    },
+
+    "PCRActivityOrganizePick2": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 2000,
+        "next": [
+            "PCRActivityOrganizeCall"
+        ]
+    },
+
+    "PCRActivityOrganizeCall": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 1000,
+        "next": [
+            "PCRSideActivityNext"
+        ]
+    },
+
+    "PCRActivityFinish": {
+        "recognition": "TemplateMatch",
+        "template": "activity/adventure.png",
+        "post_delay": 1000,
+        "timeout": 180000,
+        "next": [
+            "PCRActivityFinishLeave"
+        ]
+    },
+
+    "PCRActivityFinishLeave": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111
+    },
+
+    "PCRActivityBossBeatenNext": {
+        "recognition": "TemplateMatch",
+        "template": "activity/boss_beaten_next.png",
+        "action": "Click",
+        "timeout": 180000,
+        "next": [
+            "PCRActivityAfterBossDispatch"
+        ]
+    },
+
+    "PCRActivityAfterBossDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 600000,
+        "next": [
+            "PCRSideBackCheck",
+            "PCRActivityBossBeatenNext",
+            "PCRSidePageClick"
+        ]
+    },
+
+    "_comment_side": "===== 支线活动（对应 Rino gameActivities_arc_task.json）=====",
 
     "PCRSideActivityMain": {
         "recognition": "DirectHit",
-        "action": "Custom",
-        "custom_action": "SubTask",
-        "custom_action_param": {
-            "sub": [
-                "PCRDailyActivityMain"
-            ],
-            "continue": true,
-            "strict": false
-        }
+        "action": "DoNothing",
+        "post_delay": 3000,
+        "rate_limit": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSideStart",
+            "PCRSideEntered",
+            "PCRSideEnterAdventure"
+        ]
+    },
+
+    "PCRSideEnterAdventure": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            729,
+            684,
+            0,
+            0
+        ],
+        "post_delay": 3900,
+        "timeout": 60000,
+        "next": [
+            "PCRSideStart",
+            "PCRSideEntered",
+            "PCRSideEnterAdventure"
+        ]
+    },
+
+    "PCRSideStart": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_banner.png",
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSideStartDispatch"
+        ]
+    },
+
+    "PCRSideStartDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 60000,
+        "next": [
+            "PCRSideFindNew",
+            "PCRSideSwipe"
+        ]
+    },
+
+    "PCRSideSwipe": {
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [
+            550,
+            511,
+            0,
+            0
+        ],
+        "end": [
+            557,
+            294,
+            0,
+            0
+        ],
+        "duration": 200,
+        "post_delay": 800,
+        "timeout": 10000,
+        "on_error": [
+            "PCRSideSwipeUp"
+        ]
+    },
+
+    "PCRSideSwipeUp": {
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [
+            557,
+            294,
+            0,
+            0
+        ],
+        "end": [
+            550,
+            511,
+            0,
+            0
+        ],
+        "duration": 200,
+        "post_delay": 800,
+        "timeout": 10000,
+        "on_error": [
+            "PCRSideSwipe"
+        ]
+    },
+
+    "PCRSideFindNew": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_new.png",
+        "threshold": 0.6,
+        "roi": [
+            359,
+            100,
+            900,
+            500
+        ],
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRSideGo"
+        ]
+    },
+
+    "PCRSideGo": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_go.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRSideDownload"
+        ]
+    },
+
+    "PCRSideDownload": {
+        "recognition": "TemplateMatch",
+        "template": "startup/download_data.png",
+        "action": "Click",
+        "target": [
+            798,
+            500,
+            0,
+            0
+        ],
+        "timeout": 180000,
+        "next": [
+            "PCRSideEntered"
+        ]
+    },
+
+    "PCRSideEntered": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_entered.png",
+        "post_delay": 2000,
+        "timeout": 180000,
+        "next": [
+            "PCRSideAdventureClick"
+        ]
+    },
+
+    "PCRSideAdventureClick": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            751,
+            252,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "timeout": 3000,
+        "next": [
+            "PCRSideAdventureDispatch"
+        ]
+    },
+
+    "PCRSideAdventureDispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 60000,
+        "next": [
+            "PCRSideStartAdventure",
+            "PCRSideNoNext"
+        ]
+    },
+
+    "PCRSideNoNext": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1197,
+            111,
+            0,
+            0
+        ]
+    },
+
+    "PCRSideStartAdventure": {
+        "recognition": "OCR",
+        "expected": "NEXT",
+        "target_offset": [
+            0,
+            120,
+            0,
+            0
+        ],
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRSideAutoOn",
+            "PCRSideChallengeStart"
+        ]
+    },
+
+    "PCRSideAutoOn": {
+        "recognition": "TemplateMatch",
+        "template": "activity/auto.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRSideChallengeStart"
+        ]
+    },
+
+    "PCRSideChallengeStart": {
+        "recognition": "TemplateMatch",
+        "template": "activity/challenge.png",
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSideOrganize"
+        ]
+    },
+
+    "PCRSideOrganize": {
+        "recognition": "TemplateMatch",
+        "template": "activity/party_organize.png",
+        "action": "Click",
+        "timeout": 60000,
+        "next": [
+            "PCRSideOrganizePick"
+        ]
+    },
+
+    "PCRSideOrganizePick": {
+        "recognition": "TemplateMatch",
+        "template": "activity/my_party.png",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSideOrganizePick2"
+        ]
+    },
+
+    "PCRSideOrganizePick2": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 2000,
+        "next": [
+            "PCRSideOrganizeCall"
+        ]
+    },
+
+    "PCRSideOrganizeCall": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 1000,
+        "next": [
+            "PCRSideActivityNext"
+        ]
+    },
+
+    "PCRSideActivityNext": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_next.png",
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSideAutoSet"
+        ]
+    },
+
+    "PCRSideAutoSet": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            683,
+            399,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "next": [
+            "PCRSideBattleStart"
+        ]
+    },
+
+    "PCRSideBattleStart": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            801,
+            637,
+            0,
+            0
+        ],
+        "timeout": 1800000,
+        "next": [
+            "PCRSideAutoEnd",
+            "PCRSideContentUnlock"
+        ]
+    },
+
+    "PCRSideContentUnlock": {
+        "recognition": "TemplateMatch",
+        "template": "sweep/activity_content.png",
+        "timeout": 1800000,
+        "next": [
+            "PCRSideContentUnlockConfirm"
+        ]
+    },
+
+    "PCRSideContentUnlockConfirm": {
+        "recognition": "OCR",
+        "expected": [
+            "OK",
+            "确认"
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRSideContentUnlockClick"
+        ]
+    },
+
+    "PCRSideContentUnlockClick": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            650,
+            644,
+            0,
+            0
+        ],
+        "post_delay": 3000,
+        "next": [
+            "PCRSideContentUnlockKey"
+        ]
+    },
+
+    "PCRSideContentUnlockKey": {
+        "recognition": "DirectHit",
+        "action": "Key",
+        "key": 111,
+        "post_delay": 1000,
+        "next": [
+            "PCRSideReenterAdventure"
+        ]
+    },
+
+    "PCRSideReenterAdventure": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "activity/adventure.png",
+            "activity/rerun.png"
+        ],
+        "action": "Click",
+        "timeout": 1800000,
+        "next": [
+            "PCRSideReenterNext"
+        ]
+    },
+
+    "PCRSideReenterNext": {
+        "recognition": "OCR",
+        "expected": "NEXT",
+        "target_offset": [
+            0,
+            120,
+            0,
+            0
+        ],
+        "action": "Click",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "PCRSideReenterChallenge"
+        ]
+    },
+
+    "PCRSideReenterChallenge": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1121,
+            615,
+            0,
+            0
+        ],
+        "post_delay": 3000,
+        "next": [
+            "PCRSideReenterChallengeNext"
+        ]
+    },
+
+    "PCRSideReenterChallengeNext": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1146,
+            604,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "next": [
+            "PCRSideReenterBattle"
+        ]
+    },
+
+    "PCRSideReenterBattle": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            794,
+            648,
+            0,
+            0
+        ],
+        "post_delay": 60000,
+        "next": [
+            "PCRSideAutoState"
+        ]
+    },
+
+    "PCRSideAutoState": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 18000000,
+        "next": [
+            "PCRSideAutoEnd",
+            "PCRSideAutoStopNext",
+            "PCRSideAutoState"
+        ]
+    },
+
+    "PCRSideAutoEnd": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_auto_finish.png",
+        "action": "Click",
+        "target": [
+            640,
+            518,
+            0,
+            0
+        ],
+        "post_delay": 2000,
+        "timeout": 18000000,
+        "next": [
+            "PCRSideAutoStopNext"
+        ]
+    },
+
+    "PCRSideAutoStopNext": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_auto_stop_next.png",
+        "action": "Click",
+        "post_delay": 4000,
+        "timeout": 600000,
+        "next": [
+            "PCRSideAutoStopNext2"
+        ]
+    },
+
+    "PCRSideAutoStopNext2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            647,
+            648,
+            0,
+            0
+        ],
+        "post_delay": 4000,
+        "rate_limit": 2000,
+        "timeout": 600000,
+        "next": [
+            "PCRSideReleaseShop",
+            "PCRActivityBossPosition",
+            "PCRSideFinish"
+        ]
+    },
+
+    "PCRSideReleaseShop": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_release.png",
+        "action": "Click",
+        "target": [
+            668,
+            500,
+            0,
+            0
+        ],
+        "timeout": 600000
+    },
+
+    "PCRActivityBossPosition": {
+        "recognition": "TemplateMatch",
+        "template": "activity/boss_position.png",
+        "action": "Click",
+        "target_offset": [
+            0,
+            70,
+            0,
+            0
+        ],
+        "post_delay": 1000,
+        "timeout": 10000,
+        "next": [
+            "PCRSideBossChallenge"
+        ]
+    },
+
+    "PCRSideBossChallenge": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_boss_challenge.png",
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 600000,
+        "next": [
+            "PCRSideBossChallenge2"
+        ]
+    },
+
+    "PCRSideBossChallenge2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1132,
+            597,
+            0,
+            0
+        ],
+        "timeout": 600000,
+        "next": [
+            "PCRSideStoryMenu"
+        ]
+    },
+
+    "PCRSideStoryMenu": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_story_skip.png",
+        "action": "Click",
+        "pre_delay": 2600,
+        "post_delay": 1000,
+        "timeout": 3600000,
+        "next": [
+            "PCRSideStorySkipConfirm"
+        ]
+    },
+
+    "PCRSideStorySkipConfirm": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            819,
+            493,
+            0,
+            0
+        ],
+        "post_delay": 2110,
+        "timeout": 380000,
+        "next": [
+            "PCRSideBossBeaten"
+        ]
+    },
+
+    "PCRSideBossBeaten": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_boss_beaten.png",
+        "action": "Click",
+        "target": [
+            1089,
+            655,
+            0,
+            0
+        ],
+        "post_delay": 6000,
+        "timeout": 380000,
+        "next": [
+            "PCRSideBossBeaten2"
+        ]
+    },
+
+    "PCRSideBossBeaten2": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            1118,
+            662,
+            0,
+            0
+        ],
+        "timeout": 600000,
+        "next": [
+            "PCRActivityAfterBossDispatch"
+        ]
+    },
+
+    "PCRSideBackCheck": {
+        "recognition": "TemplateMatch",
+        "template": "activity/side_page.png",
+        "post_delay": 10000,
+        "timeout": 600000,
+        "next": [
+            "PCRActivityStoryUnlock2",
+            "PCRSideBackCheck2"
+        ]
+    },
+
+    "PCRSideBackCheck2": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 600000,
+        "next": [
+            "PCRActivityStoryUnlock2",
+            "PCRSideBackCheck",
+            "PCRSidePageClick"
+        ]
+    },
+
+    "PCRSidePageClick": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            711,
+            345,
+            0,
+            0
+        ],
+        "timeout": 600000
+    },
+
+    "PCRSideFinish": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            733,
+            694,
+            0,
+            0
+        ],
+        "post_delay": 3000
     }
 }
