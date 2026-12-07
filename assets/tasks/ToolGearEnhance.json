@@ -9,9 +9,7 @@
             ]
         }
     ],
-
     "_comment_outfit": "===== 装备一键强化（对应 Rino tool_outfit.json 小工具_装备强化） =====",
-
     "PCRToolGearEnhanceMain": {
         "recognition": "TemplateMatch",
         "template": "enhance/all_enhance.png",
@@ -21,45 +19,42 @@
             "PCRGearPickExTab"
         ]
     },
-
     "PCRGearPickExTab": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             927,
             39,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
             "PCRGearPickExTab2"
         ]
     },
-
     "PCRGearPickExTab2": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             690,
             410,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
             "PCRGearPickExTab3"
         ]
     },
-
     "PCRGearPickExTab3": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             791,
             630,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1500,
         "timeout": 60000,
@@ -68,7 +63,6 @@
             "PCRGearOrderDesc"
         ]
     },
-
     "PCRGearOrderAsc": {
         "recognition": "OCR",
         "expected": "升序",
@@ -78,15 +72,14 @@
             "PCRGearOrder"
         ]
     },
-
     "PCRGearOrderDesc": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             1060,
             43,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1500,
         "timeout": 60000,
@@ -94,30 +87,28 @@
             "PCRGearOrder"
         ]
     },
-
     "PCRGearOrder": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             262,
             219,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1500,
         "next": [
             "PCRGearSelect"
         ]
     },
-
     "PCRGearSelect": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             1186,
             104,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1000,
         "timeout": 60000,
@@ -125,7 +116,6 @@
             "PCRGearAutoEquip"
         ]
     },
-
     "PCRGearAutoEquip": {
         "recognition": "TemplateMatch",
         "template": "gear/auto_equip.png",
@@ -137,7 +127,6 @@
             "PCRGearAutoEquipConfirm"
         ]
     },
-
     "PCRGearOtherRoleCheck": {
         "recognition": "TemplateMatch",
         "template": "gear/confirm_select.png",
@@ -148,22 +137,20 @@
             "PCRGearAutoEquipConfirm"
         ]
     },
-
     "PCRGearAutoEquipConfirm": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             787,
             637,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
             "PCRGearAutoEquipConfirm2"
         ]
     },
-
     "PCRGearAutoEquipConfirm2": {
         "recognition": "TemplateMatch",
         "template": "shop/ok.png",
@@ -173,9 +160,7 @@
             "PCRGearCheck1"
         ]
     },
-
     "_comment_char1": "----- 第 1 个角色 -----",
-
     "PCRGearCheck1": {
         "recognition": "TemplateMatch",
         "template": [
@@ -199,7 +184,6 @@
             "PCRGearLimit1"
         ]
     },
-
     "PCRGearNoGear1": {
         "recognition": "TemplateMatch",
         "template": "gear/empty.png",
@@ -208,15 +192,14 @@
             "PCRGearCheck2"
         ]
     },
-
     "PCRGearLimit1": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             931,
             576,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -225,7 +208,6 @@
             "PCRGearPickFirst1"
         ]
     },
-
     "PCRGearNoMaterial1": {
         "recognition": "TemplateMatch",
         "template": "gear/no_material.png",
@@ -233,15 +215,14 @@
         "target": [
             503,
             637,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
             "PCRGearEnhance1"
         ]
     },
-
     "PCRGearCannotLB1": {
         "recognition": "TemplateMatch",
         "template": "gear/cannot.png",
@@ -251,15 +232,14 @@
             "PCRGearEnhance1"
         ]
     },
-
     "PCRGearPickFirst1": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             122,
             241,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -267,15 +247,14 @@
             "PCRGearPickSecond1"
         ]
     },
-
     "PCRGearPickSecond1": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             276,
             244,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -283,7 +262,6 @@
             "PCRGearStartLB1"
         ]
     },
-
     "PCRGearStartLB1": {
         "recognition": "TemplateMatch",
         "template": "gear/limit_break.png",
@@ -293,7 +271,6 @@
             "PCRGearEnhance1"
         ]
     },
-
     "PCRGearCannotSelect1": {
         "recognition": "TemplateMatch",
         "template": "gear/cannot_select.png",
@@ -301,8 +278,8 @@
         "target": [
             503,
             630,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1500,
         "timeout": 60000,
@@ -310,7 +287,6 @@
             "PCRGearEnhance1"
         ]
     },
-
     "PCRGearEnhance1": {
         "recognition": "TemplateMatch",
         "template": "gear/enhance.png",
@@ -319,8 +295,8 @@
         "target": [
             758,
             583,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -328,7 +304,6 @@
             "PCRGearEnhanceAll1"
         ]
     },
-
     "PCRGearEnhanceAll1": {
         "recognition": "TemplateMatch",
         "template": "gear/enhance_all.png",
@@ -339,21 +314,19 @@
             "PCRGearEnhanceAllConfirm1"
         ]
     },
-
     "PCRGearEnhanceAllConfirm1": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             783,
             633,
-            0,
-            0
+            1,
+            1
         ],
         "next": [
             "PCRGearCheck2"
         ]
     },
-
     "PCRGearCannotEnhance1": {
         "recognition": "TemplateMatch",
         "template": "gear/cannot.png",
@@ -362,9 +335,7 @@
             "PCRGearCheck2"
         ]
     },
-
     "_comment_char2": "----- 第 2 个角色 -----",
-
     "PCRGearCheck2": {
         "recognition": "TemplateMatch",
         "template": [
@@ -388,7 +359,6 @@
             "PCRGearLimit2"
         ]
     },
-
     "PCRGearNoGear2": {
         "recognition": "TemplateMatch",
         "template": "gear/empty.png",
@@ -397,15 +367,14 @@
             "PCRGearCheck3"
         ]
     },
-
     "PCRGearLimit2": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             931,
             576,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -414,7 +383,6 @@
             "PCRGearPickFirst2"
         ]
     },
-
     "PCRGearNoMaterial2": {
         "recognition": "TemplateMatch",
         "template": "gear/no_material.png",
@@ -422,15 +390,14 @@
         "target": [
             503,
             637,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
             "PCRGearEnhance2"
         ]
     },
-
     "PCRGearCannotLB2": {
         "recognition": "TemplateMatch",
         "template": "gear/cannot.png",
@@ -440,15 +407,14 @@
             "PCRGearEnhance2"
         ]
     },
-
     "PCRGearPickFirst2": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             122,
             241,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -456,15 +422,14 @@
             "PCRGearPickSecond2"
         ]
     },
-
     "PCRGearPickSecond2": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             276,
             244,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -472,7 +437,6 @@
             "PCRGearStartLB2"
         ]
     },
-
     "PCRGearStartLB2": {
         "recognition": "TemplateMatch",
         "template": "gear/limit_break.png",
@@ -482,7 +446,6 @@
             "PCRGearEnhance2"
         ]
     },
-
     "PCRGearCannotSelect2": {
         "recognition": "TemplateMatch",
         "template": "gear/cannot_select.png",
@@ -490,8 +453,8 @@
         "target": [
             503,
             630,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1500,
         "timeout": 60000,
@@ -499,7 +462,6 @@
             "PCRGearEnhance2"
         ]
     },
-
     "PCRGearEnhance2": {
         "recognition": "TemplateMatch",
         "template": "gear/enhance.png",
@@ -508,8 +470,8 @@
         "target": [
             758,
             583,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -517,7 +479,6 @@
             "PCRGearEnhanceAll2"
         ]
     },
-
     "PCRGearEnhanceAll2": {
         "recognition": "TemplateMatch",
         "template": "gear/enhance_all.png",
@@ -528,21 +489,19 @@
             "PCRGearEnhanceAllConfirm2"
         ]
     },
-
     "PCRGearEnhanceAllConfirm2": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             783,
             633,
-            0,
-            0
+            1,
+            1
         ],
         "next": [
             "PCRGearCheck3"
         ]
     },
-
     "PCRGearCannotEnhance2": {
         "recognition": "TemplateMatch",
         "template": "gear/cannot.png",
@@ -551,9 +510,7 @@
             "PCRGearCheck3"
         ]
     },
-
     "_comment_char3": "----- 第 3 个角色 -----",
-
     "PCRGearCheck3": {
         "recognition": "TemplateMatch",
         "template": [
@@ -577,7 +534,6 @@
             "PCRGearLimit3"
         ]
     },
-
     "PCRGearNoGear3": {
         "recognition": "TemplateMatch",
         "template": "gear/empty.png",
@@ -586,15 +542,14 @@
             "PCRGearNextRole"
         ]
     },
-
     "PCRGearLimit3": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             931,
             576,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -603,7 +558,6 @@
             "PCRGearPickFirst3"
         ]
     },
-
     "PCRGearNoMaterial3": {
         "recognition": "TemplateMatch",
         "template": "gear/no_material.png",
@@ -611,15 +565,14 @@
         "target": [
             503,
             637,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
             "PCRGearEnhance3"
         ]
     },
-
     "PCRGearCannotLB3": {
         "recognition": "TemplateMatch",
         "template": "gear/cannot.png",
@@ -629,15 +582,14 @@
             "PCRGearEnhance3"
         ]
     },
-
     "PCRGearPickFirst3": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             122,
             241,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -645,15 +597,14 @@
             "PCRGearPickSecond3"
         ]
     },
-
     "PCRGearPickSecond3": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             276,
             244,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -661,7 +612,6 @@
             "PCRGearStartLB3"
         ]
     },
-
     "PCRGearStartLB3": {
         "recognition": "TemplateMatch",
         "template": "gear/limit_break.png",
@@ -671,7 +621,6 @@
             "PCRGearEnhance3"
         ]
     },
-
     "PCRGearCannotSelect3": {
         "recognition": "TemplateMatch",
         "template": "gear/cannot_select.png",
@@ -679,8 +628,8 @@
         "target": [
             503,
             630,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1500,
         "timeout": 60000,
@@ -688,7 +637,6 @@
             "PCRGearEnhance3"
         ]
     },
-
     "PCRGearEnhance3": {
         "recognition": "TemplateMatch",
         "template": "gear/enhance.png",
@@ -697,8 +645,8 @@
         "target": [
             758,
             583,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 600,
         "next": [
@@ -706,7 +654,6 @@
             "PCRGearEnhanceAll3"
         ]
     },
-
     "PCRGearEnhanceAll3": {
         "recognition": "TemplateMatch",
         "template": "gear/enhance_all.png",
@@ -717,21 +664,19 @@
             "PCRGearEnhanceAllConfirm3"
         ]
     },
-
     "PCRGearEnhanceAllConfirm3": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             783,
             633,
-            0,
-            0
+            1,
+            1
         ],
         "next": [
             "PCRGearNextRole"
         ]
     },
-
     "PCRGearCannotEnhance3": {
         "recognition": "TemplateMatch",
         "template": "gear/cannot.png",
@@ -740,7 +685,6 @@
             "PCRGearNextRole"
         ]
     },
-
     "PCRGearNextRole": {
         "recognition": "TemplateMatch",
         "template": "gear/auto_equip.png",
@@ -748,8 +692,8 @@
         "target": [
             1247,
             370,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [

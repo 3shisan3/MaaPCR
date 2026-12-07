@@ -1,10 +1,18 @@
 # MaaPCR 开发路线图
 
-## 当前状态（迁移已完成，已同步 Rino 2026-09 版本）
+## 当前状态（2026-12 MuMu 简中服真机联调通过）
 
-**Rino 上游 47 份 pipeline 全部迁移到 MaaPCR 架构**：45 个任务入口、27 份 task JSON、
-27 个功能域、418 张 PNG 模板、683 个 pipeline 节点。
-同步工具：`tools/diff_against_rino.py`（节点 / 模板 / 覆盖率三向比对）。
+**Rino 上游 47 份 pipeline 全部迁移到 MaaPCR 架构，并已在 MuMu 15.0（简中 B 服 `com.bilibili.priconne`）完成真机实测与多轮修复**：47 个任务入口、28 份 task JSON、27 个功能域、424 张 PNG 模板、699 个 pipeline 节点、完整 `ppocr_v5/zh_cn` OCR 模型。
+同步与自检工具：`tools/diff_against_rino.py`、`tools/verify_pipeline.py`、`tools/run_task.py`（零依赖 CLI 真机运行与节点探针）。
+
+### 本轮真机联调已解决的关键问题
+
+- **打包与资源加载**：`tools/build_and_install.py` 自动将 `assets/tasks/**/*.json` 拆分为纯净 PI import 片段（`tasks/`）与运行时 pipeline（`resource/pipeline/tasks_*.json`），去除 `interface.json` 与 `tasks/*.json` 的 47 处重复任务定义，补齐 `活动剧情位置` option、`ppocr_v5/zh_cn` OCR 模型与 `logo.png`，并更新 `install-mxu/` 到 `MaaFramework v5.12.2`。
+- **MaaFramework v5 零宽高坐标全量修复**：将全仓库 24 份 JSON 中 259 处 `[x, y, 0, 0]` 坐标修正为 `[x, y, 1, 1]`（避免 v5 `normalize_rect` 扩展到右下角随机点击），并在 `verify_pipeline.py` 加入回归门禁。
+- **简中 B 服启动、更新与日常实测通过**：
+  - `StartGame`：修正包名为 `com.bilibili.priconne/com.bilibili.permission.PermissionActivity`，新增数据更新弹窗 OCR+模板双重确认下载，补充 `startup/announce_close.jz.png`（通知标题），支持主页快速通过；
+  - `DailySchedule` / `DailyGift` / `TaskReward` / `ExploreDaily` / `AlchemyDaily` / `GuildHouseReward` / `ShopBuy` / `Arena` 全部完成真机跑通，实机裁切补充 `announce_close.jz.png`、`gained.jz.png`、`depart_confirm.jz.png`、`gift_limit.jz.png`、`house_claim_all.jz.png`、`house_random.jz.png`，更新 `shop_normal.jz.png`，修复多处 `Key: 111` 无法返回主页、竞技场跳过后直达「下一步」与缺失 `next` 的断点。
+- **C++ Agent 升级**：`Expression` 支持 `{NodeName}` / `{NodeName.max}` OCR 数值解析与 `&&`/`||`/`+`/`-` 表达式求值（真机实测 `{PCRStaminaOCR} >= 12` 识别 `960/419` 命中）；`PCRSweep` 接入体力 OCR 阈值门禁；`PCRLogin` 支持读取 `config/accounts/<id>.json` 覆写包名；CMake 补齐 MSVC `/utf-8` 消除编译警告。
 
 ### Daily / 日常入口
 
@@ -64,23 +72,22 @@
 
 ### 下一步优先级
 
-1. **真机冒烟**：跑 `DailyFull` 端到端验证子任务循环阈值、pipeline 节点分派、超时；
-   重点回归本轮新迁移的 `AutoActivity` / `SideActivity` / `GuildClanBattle` / `ToolGearEnhance`。
-2. **本地化变体补齐**：本轮从 Rino 导入的 47 张模板只有繁中（默认）一套，
-   需要按 `LOCALE_ASSETS.md` 补 `.jz.png`（简中）/ `.jp.png`（日服）变体。
-3. **Story\* 时序微调**：5 个剧情入口共享 dispatch，实测可能需要按剧情类型微调 skip 时序。
-4. **C++ 侧真业务**：
-   - `PCRSweep` 接入体力 OCR + `Expression` 表达式 `{StaminaOCR} >= 12`；
-   - `PCRShopBuy` 加商品名 OCR + 价格判断，替代当前"全选一次购买"；
-   - `Expression` 从 `100 >= 50` 扩展到 `{NodeName}` 表达式解析。
+1. **深度功能回归**：真机逐项验证当期活动 `AutoActivity` / 支线活动 `SideActivity` / `GuildClanBattle` / `ToolGearEnhance` / `Cruise` / `ExploreEvent` / `SweepStage`（含预设队切换）并按需补充简中模板。
+2. **本地化变体继续补齐**：按 `LOCALE_ASSETS.md` 继续补齐剩余未覆盖的 `.jz.png`（简中）/ `.jp.png`（日服）变体（同步更新 `MAAPCR_TO_RINO`）。
+3. **Story\* 与战斗轴实测**：真机实测 5 个剧情入口的跳过时序，以及使用 `tools/record_battle.py` 录制真实战斗轴并用 `BattleReplay` 回放校验。
+4. **C++ 侧商店与账号增强**：
+   - `PCRShopBuy` 接入商品名 OCR + 价格过滤策略（当前已支持参数解析与日志）；
+   - 多账号切换与配置脱敏。
 
-参考素材导入命令（Rino 上游有更新时）：
+常用命令：
 
 ```powershell
-python tools\import_from_rino.py           # 增量同步（已适配 Resource/base 新布局）
-python tools\import_from_rino.py --clean   # 重置
-python tools\diff_against_rino.py          # 节点 / 模板 / 覆盖率差集
-python tools\verify_pipeline.py            # pipeline 自检（JSON / 模板 / 引用 / interface）
+python tools\run_task.py --list                    # 列出所有任务
+python tools\run_task.py --task StartGame          # CLI 真机执行（自动发现 MuMu）
+python tools\run_task.py --ocr --probe PCRHomeGuard # 实时画面 OCR 与节点探针
+python tools\build_and_install.py --maafw-install build\maafw-install --config Release
+python tools\verify_pipeline.py                    # pipeline + OCR + 坐标规范自检
+python tools\diff_against_rino.py --only coverage  # 与 Rino 上游覆盖率比对
 ```
 
 ---

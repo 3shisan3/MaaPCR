@@ -79,8 +79,14 @@
     },
     "PCRTaskAllClaimedBack": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2500
     },
     "PCRTaskLevelUp": {
         "recognition": "TemplateMatch",

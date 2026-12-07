@@ -17,9 +17,7 @@
             ]
         }
     ],
-
     "_comment_knight": "===== 公主骑士 =====",
-
     "PCRKnightMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -29,15 +27,14 @@
             "PCRKnightSelectPage"
         ]
     },
-
     "PCRKnightSelectPage": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             424,
             687,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
@@ -45,7 +42,6 @@
             "PCRKnightSelectPage"
         ]
     },
-
     "PCRKnightEnhanceAll": {
         "recognition": "TemplateMatch",
         "template": "knight/enhance_all.png",
@@ -57,7 +53,6 @@
             "PCRKnightEnhanceAll2"
         ]
     },
-
     "PCRKnightNoMaterial": {
         "recognition": "TemplateMatch",
         "template": "knight/no_material.png",
@@ -66,30 +61,26 @@
             "PCRKnightReturnHome"
         ]
     },
-
     "PCRKnightEnhanceAll2": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             801,
             640,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 4000,
         "next": [
             "PCRKnightReturnHome"
         ]
     },
-
     "PCRKnightReturnHome": {
         "recognition": "DirectHit",
         "action": "Key",
         "key": 111
     },
-
     "_comment_enhance": "===== 角色全部强化 =====",
-
     "PCREnhanceMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -99,15 +90,14 @@
             "PCREnhanceSelectPage"
         ]
     },
-
     "PCREnhanceSelectPage": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             269,
             680,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 3000,
         "timeout": 180000,
@@ -116,7 +106,6 @@
             "PCREnhanceSelectPage"
         ]
     },
-
     "PCREnhanceAllButton": {
         "recognition": "TemplateMatch",
         "template": "enhance/all_enhance.png",
@@ -127,37 +116,34 @@
             "PCREnhancePickAll"
         ]
     },
-
     "PCREnhancePickAll": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             93,
             154,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1000,
         "next": [
             "PCREnhancePickTarget"
         ]
     },
-
     "PCREnhancePickTarget": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             133,
             518,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1000,
         "next": [
             "PCREnhanceDoneCheck"
         ]
     },
-
     "PCREnhanceDoneCheck": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -165,7 +151,6 @@
             "PCREnhanceAutoSelect"
         ]
     },
-
     "PCREnhanceAutoSelect": {
         "recognition": "TemplateMatch",
         "template": "enhance/auto_select.png",
@@ -176,15 +161,14 @@
             "PCREnhanceConfirm"
         ]
     },
-
     "PCREnhanceConfirm": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
             794,
             644,
-            0,
-            0
+            1,
+            1
         ],
         "next": [
             "PCREnhanceAllDone",
@@ -192,7 +176,6 @@
             "PCREnhanceConfirm"
         ]
     },
-
     "PCREnhanceAllDone": {
         "recognition": "TemplateMatch",
         "template": "enhance/pick_role.png",
@@ -202,7 +185,6 @@
             "PCREnhanceRankNext"
         ]
     },
-
     "PCREnhanceRankUp": {
         "recognition": "TemplateMatch",
         "template": "enhance/rank_up.png",
@@ -212,7 +194,6 @@
             "PCREnhanceBack"
         ]
     },
-
     "PCREnhanceBack": {
         "recognition": "DirectHit",
         "action": "Key",
@@ -222,13 +203,11 @@
             "PCREnhanceBack2"
         ]
     },
-
     "PCREnhanceBack2": {
         "recognition": "DirectHit",
         "action": "Key",
         "key": 111
     },
-
     "PCREnhanceRankNext": {
         "recognition": "DirectHit",
         "action": "Click",
@@ -238,7 +217,6 @@
             "PCREnhanceAutoSelect"
         ]
     },
-
     "PCREnhanceStopIfNoTarget": {
         "recognition": "TemplateMatch",
         "template": "enhance/all_enhance.png",
@@ -246,7 +224,6 @@
             "PCREnhanceBack2"
         ]
     },
-
     "PCREnhanceConfirmModal": {
         "recognition": "TemplateMatch",
         "template": "enhance/confirm.png",
@@ -254,15 +231,14 @@
         "target": [
             794,
             637,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
             "PCREnhanceComplete"
         ]
     },
-
     "PCREnhanceComplete": {
         "recognition": "TemplateMatch",
         "template": "enhance/done.png",
@@ -270,8 +246,8 @@
         "target": [
             654,
             644,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [

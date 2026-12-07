@@ -49,3 +49,7 @@ if(WIN32)
 else()
     target_link_libraries(cpp-agent PRIVATE dl pthread)
 endif()
+
+if(MSVC)
+    target_compile_options(cpp-agent PRIVATE /utf-8)
+endif()

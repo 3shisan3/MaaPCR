@@ -33,8 +33,8 @@
         "target": [
             729,
             684,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 2000,
         "next": [
@@ -89,12 +89,16 @@
         "target": [
             661,
             514,
-            0,
-            0
+            1,
+            1
         ],
-        "pre_delay": 3000,
-        "post_delay": 2870,
-        "timeout": 60000
+        "pre_delay": 2000,
+        "post_delay": 2500,
+        "timeout": 60000,
+        "next": [
+            "PCRArenaCooldownReturn",
+            "PCRArenaBattleStartHook"
+        ]
     },
     "PCRArenaDefenseResultTemplate": {
         "recognition": "TemplateMatch",
@@ -119,9 +123,17 @@
     },
     "PCRArenaLeaveDefenseResult": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111,
-        "post_delay": 1500
+        "action": "Click",
+        "target": [
+            640,
+            630,
+            1,
+            1
+        ],
+        "post_delay": 1500,
+        "next": [
+            "PCRArenaBattlePick"
+        ]
     },
     "PCRArenaBattleStartHook": {
         "recognition": "TemplateMatch",
@@ -130,10 +142,11 @@
             "arena/battle_start.jz.png"
         ],
         "action": "Click",
-        "post_delay": 200,
+        "post_delay": 1000,
         "timeout": 120000,
         "next": [
-            "PCRArenaSkip"
+            "PCRArenaSkip",
+            "PCRArenaNextStep"
         ]
     },
     "PCRArenaSkip": {
@@ -183,11 +196,16 @@
     },
     "PCRArenaRankFoundBack": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111,
-        "post_delay": 2013,
+        "action": "Click",
+        "target": [
+            640,
+            560,
+            1,
+            1
+        ],
+        "post_delay": 2000,
         "next": [
-            "PCRArenaBackToAdventure"
+            "PCRArenaReturnHome"
         ]
     },
     "PCRArenaNoRank": {
@@ -209,9 +227,14 @@
     },
     "PCRArenaReturnHome": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111,
-        "post_delay": 3000
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2500
     },
     "PCRArenaCooldownReturn": {
         "recognition": "TemplateMatch",
@@ -219,11 +242,16 @@
             "arena/cooldown.png",
             "arena/cooldown.jz.png"
         ],
-        "action": "Key",
-        "key": 111,
+        "action": "Click",
+        "target": [
+            640,
+            496,
+            1,
+            1
+        ],
         "post_delay": 1500,
         "next": [
-            "PCRArenaCooldownReturn2"
+            "PCRArenaReturnHome"
         ]
     },
     "PCRArenaCooldownReturn2": {
@@ -256,8 +284,8 @@
         "target": [
             686,
             698,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1000,
         "next": [
@@ -286,8 +314,8 @@
         "target": [
             661,
             514,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1000,
         "next": [
@@ -300,8 +328,8 @@
         "target": [
             1146,
             594,
-            0,
-            0
+            1,
+            1
         ],
         "pre_delay": 1100,
         "next": [
@@ -314,8 +342,8 @@
         "target": [
             1103,
             586,
-            0,
-            0
+            1,
+            1
         ],
         "pre_delay": 700,
         "timeout": 60000,
@@ -330,9 +358,11 @@
             "arena/battle_start.jz.png"
         ],
         "action": "Click",
+        "post_delay": 1000,
         "timeout": 420000,
         "next": [
-            "PCRPrincessArenaSkip"
+            "PCRPrincessArenaSkip",
+            "PCRPrincessArenaNextStep"
         ]
     },
     "PCRPrincessArenaSkip": {
@@ -382,11 +412,16 @@
     },
     "PCRPrincessArenaRankFoundBack": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111,
-        "post_delay": 3210,
+        "action": "Click",
+        "target": [
+            640,
+            560,
+            1,
+            1
+        ],
+        "post_delay": 2500,
         "next": [
-            "PCRPrincessArenaBackToAdventure"
+            "PCRPrincessArenaReturnHome"
         ]
     },
     "PCRPrincessArenaNoRank": {
@@ -399,17 +434,24 @@
     },
     "PCRPrincessArenaBackToAdventure": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111,
-        "post_delay": 2810,
-        "next": [
-            "PCRPrincessArenaReturnHome"
-        ]
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2500
     },
     "PCRPrincessArenaReturnHome": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111,
-        "post_delay": 2930
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2500
     }
 }

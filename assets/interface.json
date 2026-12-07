@@ -68,205 +68,7 @@
             "default_expand": false
         }
     ],
-    "task": [
-        {
-            "name": "LaunchAccelerator",
-            "entry": "PCRLaunchAcceleratorMain"
-        },
-        {
-            "name": "StartGame",
-            "entry": "PCRStartGameMain"
-        },
-        {
-            "name": "TaskReward",
-            "entry": "PCRTaskRewardMain"
-        },
-        {
-            "name": "DailyReward",
-            "entry": "PCRDailyRewardMain"
-        },
-        {
-            "name": "DailySchedule",
-            "entry": "PCRDailyScheduleEntry"
-        },
-        {
-            "name": "DailyGift",
-            "entry": "PCRDailyGiftEntry"
-        },
-        {
-            "name": "DailyActivity",
-            "entry": "PCRDailyActivityMain"
-        },
-        {
-            "name": "ExploreDaily",
-            "entry": "PCRExploreDailyMain"
-        },
-        {
-            "name": "ExploreAccelerate",
-            "entry": "PCRExploreAccelerateMain"
-        },
-        {
-            "name": "SweepStage",
-            "entry": "PCRSweepStageMain"
-        },
-        {
-            "name": "DungeonSweep",
-            "entry": "PCRDungeonSweepMain"
-        },
-        {
-            "name": "Temple",
-            "entry": "PCRTempleMain"
-        },
-        {
-            "name": "Relic",
-            "entry": "PCRRelicMain"
-        },
-        {
-            "name": "Arena",
-            "entry": "PCRArenaMain"
-        },
-        {
-            "name": "PrincessArena",
-            "entry": "PCRPrincessArenaMain"
-        },
-        {
-            "name": "AlchemyDaily",
-            "entry": "PCRAlchemyDailyMain"
-        },
-        {
-            "name": "AlchemyPerforate",
-            "entry": "PCRAlchemyPerforateMain"
-        },
-        {
-            "name": "ShopBuy",
-            "entry": "PCRShopBuyMain"
-        },
-        {
-            "name": "BuyStamina",
-            "entry": "PCRBuyStaminaMain"
-        },
-        {
-            "name": "FreeGacha",
-            "entry": "PCRFreeGachaMain"
-        },
-        {
-            "name": "Knight",
-            "entry": "PCRKnightMain"
-        },
-        {
-            "name": "Enhance",
-            "entry": "PCREnhanceMain"
-        },
-        {
-            "name": "CakeAffection",
-            "entry": "PCRCakeAffectionMain"
-        },
-        {
-            "name": "GuildHouseReward",
-            "entry": "PCRGuildHouseRewardMain"
-        },
-        {
-            "name": "GuildHouseLike",
-            "entry": "PCRGuildHouseLikeMain"
-        },
-        {
-            "name": "GuildBeg",
-            "entry": "PCRGuildBegMain"
-        },
-        {
-            "name": "GuildBattleLike",
-            "entry": "PCRGuildBattleLikeMain"
-        },
-        {
-            "name": "GuildClanBattle",
-            "entry": "PCRGuildClanBattleMain"
-        },
-        {
-            "name": "ToolCharSurvive",
-            "entry": "PCRToolCharSurviveMain"
-        },
-        {
-            "name": "ToolTimeRemain",
-            "entry": "PCRToolTimeRemainMain"
-        },
-        {
-            "name": "ToolGearEnhance",
-            "entry": "PCRToolGearEnhanceMain"
-        },
-        {
-            "name": "DailyFull",
-            "entry": "PCRDailyFullMain"
-        },
-        {
-            "name": "FragmentDungeon",
-            "entry": "PCRFragmentDungeonMain"
-        },
-        {
-            "name": "FragmentArena",
-            "entry": "PCRFragmentArenaMain"
-        },
-        {
-            "name": "FragmentPrincessArena",
-            "entry": "PCRFragmentPrincessMain"
-        },
-        {
-            "name": "StoryRole",
-            "entry": "PCRStoryRoleMain"
-        },
-        {
-            "name": "StoryTower",
-            "entry": "PCRStoryTowerMain"
-        },
-        {
-            "name": "StoryActivity",
-            "entry": "PCRStoryActivityMain"
-        },
-        {
-            "name": "StoryMain",
-            "entry": "PCRStoryMainMain"
-        },
-        {
-            "name": "StoryBirthday",
-            "entry": "PCRStoryBirthdayMain"
-        },
-        {
-            "name": "Cruise",
-            "entry": "PCRCruiseMain",
-            "option": [
-                "巡游吃料理"
-            ]
-        },
-        {
-            "name": "ExploreEvent",
-            "entry": "PCRExploreEventMain"
-        },
-        {
-            "name": "Breeding",
-            "entry": "PCRBreedingMain"
-        },
-        {
-            "name": "AutoActivity",
-            "entry": "PCRAutoActivityMain"
-        },
-        {
-            "name": "SideActivity",
-            "entry": "PCRSideActivityMain"
-        },
-        {
-            "name": "BattleReplay",
-            "entry": "PCRBattleReplayMain",
-            "option": [
-                "轮询间隔"
-            ]
-        },
-        {
-            "name": "BattleReplayDryRun",
-            "entry": "PCRBattleReplayDryRun",
-            "option": [
-                "轮询间隔"
-            ]
-        }
-    ],
+    "task": [],
     "import": [
         "tasks/Accelerator.json",
         "tasks/Startup.json",
@@ -2406,6 +2208,66 @@
                             "next": [
                                 "PCRCruiseNoDice",
                                 "PCRCruiseEatDispatch"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "活动剧情位置": {
+            "cases": [
+                {
+                    "name": "第1个",
+                    "pipeline_override": {
+                        "PCRStoryActivityPickLocation": {
+                            "action": "Click",
+                            "target": [
+                                791,
+                                172,
+                                1,
+                                1
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "第2个",
+                    "pipeline_override": {
+                        "PCRStoryActivityPickLocation": {
+                            "action": "Click",
+                            "target": [
+                                949,
+                                334,
+                                1,
+                                1
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "第3个",
+                    "pipeline_override": {
+                        "PCRStoryActivityPickLocation": {
+                            "action": "Click",
+                            "target": [
+                                945,
+                                475,
+                                1,
+                                1
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "第4个",
+                    "pipeline_override": {
+                        "PCRStoryActivityPickLocation": {
+                            "action": "Click",
+                            "target": [
+                                924,
+                                604,
+                                1,
+                                1
                             ]
                         }
                     }

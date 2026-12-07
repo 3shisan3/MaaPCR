@@ -61,13 +61,15 @@ MaaPCR/
 ├── docs/                         # 架构 / 构建 / 开发手册 / 路线图
 ├── tools/
 │   ├── init_submodules.ps1       # 初始化 submodule
-│   ├── build_and_install.py      # 构建 + 打包 install / install-mxu / install-cli
+│   ├── build_and_install.py      # 构建 + 打包 install / install-mxu / install-cli（自动拆分 pipeline）
+│   ├── run_task.py               # 零依赖 CLI 真机运行 / 截屏 / OCR / 节点探针（自动发现 MuMu）
+│   ├── verify_pipeline.py        # 自检 JSON / 模板 / 引用 / interface / OCR 模型 / v5 坐标规范
 │   ├── import_from_rino.py       # 从参考项目 Rino_PCRautomation 导入 pipeline / 图片素材
 │   ├── import_locale_assets.py   # 导入简中 / 日服图片变体，实现跨服通用
 │   ├── dump_locale_mapping.py    # 同步 LOCALE_ASSETS.md 的模板对照表附录
 │   ├── record_battle.py          # 录制战斗手操，输出战斗轴
 │   ├── crop_party.py             # 裁编队头像模板
-│   └── verify.py                 # 校验 install 结构
+│   └── verify.py                 # 校验工程结构与 JSON
 ├── install/                      # 基础 ProjectInterface 包（生成物，不包含 GUI exe）
 ├── install-mxu/                  # MXU GUI 目录（有 MXU 时才生成 MaaPCR.exe）
 └── install-cli/                  # MaaPiCli 风格预留目录
@@ -235,6 +237,14 @@ MaaPCR 本身不含 GUI，需要一个 MaaFramework 客户端来加载它。
 - **用 MaaX**：打开 MaaX → 添加项目 → 选择 `install\interface.json`。
 - **用 MXU（推荐，双击即用）**：先按 [第 5 节](#5-生成-mxu-gui-目录) 生成 MXU
   目录，然后双击 `install-mxu\MaaPCR.exe`。
+- **用内置 CLI 调试器（零依赖，自动发现 MuMu）**：
+
+```powershell
+python tools\run_task.py --list                          # 查看全部 47 个任务
+python tools\run_task.py --task StartGame                # 启动游戏并进入主页
+python tools\run_task.py --ocr --probe PCRHomeGuard      # 实时截屏 OCR 与节点探针
+```
+
 - **用 MaaPiCli**：把 `install\` 内容和 MaaPiCli 一起使用（`install-cli/` 目前是预留目录）。
 
 **冒烟测试**：客户端里选一个 CN 官服的 ADB 模拟器（1280×720 DPI 240），
@@ -399,17 +409,17 @@ MAAFW_INSTALL          ← 兼容旧变量名
 
 ## 8. 当前完成度 & 文档索引
 
-**已实现**：
+**已实现（MuMu 15.0 简中 B 服真机联调通过）**：
 
-- C++ Agent 按 MaaAgentServer C API 完成启动骨架；
-- 通用回调：`Log`、`SubTask`、`PipelineOverride`、`Expression`；
-- PCR 业务占位回调：`PCRLogin`、`PCRDailyReward`、`PCRSweep`、`PCRShopBuy`；
-- `build_maafw` 自动下载 MaaDeps 并构建 MaaFramework；
-- `cpp-agent.exe` 可在本地完成链接和运行；
-- `install/` 项目包 + 可选 `install-mxu/MaaPCR.exe` GUI 目录 + `install-cli/` 预留目录；
-- 参考资源导入脚本 `tools\import_from_rino.py`。
+- **C++ Agent**（零警告 MSVC `/utf-8` 构建）：
+  - 通用回调：`Log`、`SubTask`、`PipelineOverride`、`Expression`（支持 `{NodeName}` / `{NodeName.max}` OCR 数值解析与 `&&`/`||`/`+`/`-` 表达式）；
+  - PCR 业务回调：`PCRLogin`（支持 `config/accounts/<id>.json` 覆写包名）、`PCRDailyReward`、`PCRSweep`（接入体力 OCR 阈值门禁）、`PCRShopBuy`、`PCRBattleReplay`（基于游戏倒计时的战斗轴回放与 dry-run 校验）；
+- **任务与资源**：47 个任务入口、28 份 task JSON、699 个 pipeline 节点、424+ 张多服模板（繁中 / 简中 `.jz.png` / 日服 `.jp.png`）、内置 `ppocr_v5/zh_cn` OCR 模型；
+- **打包与自检**：`build_and_install.py` 自动将 `assets/tasks/` 拆分为纯净 PI import 片段与 `resource/pipeline/` 运行时管道，同步产出 `install/`、`install-mxu/MaaPCR.exe`、`install-cli/`；`verify_pipeline.py` 校验节点引用、图片、interface option、OCR 模型及 MaaFramework v5 坐标规范；
+- **CLI 真机调试器**：`tools/run_task.py` 自动通过 `MaaToolkit` 发现 MuMu（启用 `EmulatorExtras` 多屏直采），支持单任务运行、实时截屏、OCR 与节点分数探测；
+- **已真机跑通任务**：`StartGame`（含更新下载弹窗与通知公告关闭）、`DailySchedule`、`DailyGift`、`TaskReward`、`ExploreDaily`、`AlchemyDaily`、`GuildHouseReward`、`ShopBuy`、`Arena`、`BattleReplayDryRun`、`PCRStaminaEnough`。
 
-**下一步（详见 ROADMAP）**：真实 PCR 模板 + 真实 Pipeline + 完善 C++ 业务回调 + CI。
+**下一步（详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)）**：深度实测剩余活动/巡游/主线扫荡/公主竞技场/公会战模块，继续补全简中素材与缺失玩法。
 
 **文档**：
 

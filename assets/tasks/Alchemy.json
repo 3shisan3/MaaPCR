@@ -69,16 +69,39 @@
         "target": [
             801,
             496,
-            0,
-            0
+            1,
+            1
         ],
         "next": [
-            "PCRAlchemyDailyGained"
+            "PCRAlchemyDailyGained",
+            "PCRAlchemyDailyGainedOCR"
         ]
     },
     "PCRAlchemyDailyGained": {
         "recognition": "TemplateMatch",
-        "template": "alchemy/gained.png",
+        "template": [
+            "alchemy/gained.png",
+            "alchemy/gained.jz.png"
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRAlchemyDailyLeave"
+        ]
+    },
+    "PCRAlchemyDailyGainedOCR": {
+        "recognition": "OCR",
+        "expected": [
+            "获得了",
+            "獲得了"
+        ],
+        "roi": [
+            360,
+            420,
+            560,
+            120
+        ],
         "action": "Click",
         "post_delay": 2000,
         "timeout": 60000,
@@ -88,9 +111,14 @@
     },
     "PCRAlchemyDailyLeave": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111,
-        "post_delay": 1500
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2500
     },
     "_comment_perforate": "===== 刷贯通3 =====",
     "PCRAlchemyPerforateMain": {
@@ -138,8 +166,8 @@
         "target": [
             647,
             381,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
@@ -216,8 +244,8 @@
         "target": [
             176,
             331,
-            0,
-            0
+            1,
+            1
         ]
     },
     "PCRAlchemyCheckLv2": {
@@ -259,8 +287,8 @@
         "target": [
             427,
             331,
-            0,
-            0
+            1,
+            1
         ]
     },
     "PCRAlchemyCheckLv3": {
@@ -301,8 +329,8 @@
         "target": [
             176,
             370,
-            0,
-            0
+            1,
+            1
         ]
     },
     "PCRAlchemyCheckLv4": {
@@ -342,8 +370,8 @@
         "target": [
             427,
             367,
-            0,
-            0
+            1,
+            1
         ]
     }
 }

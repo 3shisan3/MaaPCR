@@ -11,5 +11,34 @@
     "Noop": {
         "recognition": "DirectHit",
         "action": "DoNothing"
+    },
+    "PCRBackToHome": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2500
+    },
+    "PCRStaminaOCR": {
+        "recognition": "OCR",
+        "roi": [
+            305,
+            4,
+            115,
+            32
+        ],
+        "action": "DoNothing"
+    },
+    "PCRStaminaEnough": {
+        "recognition": "Custom",
+        "custom_recognition": "Expression",
+        "custom_recognition_param": {
+            "expression": "{PCRStaminaOCR} >= 12"
+        },
+        "action": "DoNothing"
     }
 }

@@ -181,7 +181,7 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 - `jp` — 有日服变体（`<名>.jp.png`）
 - `—` — Rino 也只有一套图（纯图形元素，繁简通用）
 
-统计：**93 个有简中变体，8 个有日服变体，89 个无变体**。
+统计：**98 个有简中变体，8 个有日服变体，84 个无变体**。
 
 > 本附录由脚本生成，请勿手工编辑。修改 `MAAPCR_TO_RINO` 后运行：
 >
@@ -211,7 +211,7 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 | `alchemy_icon.png` | `究极炼成.png` | — |
 | `badge.png` | `究极炼成叹号.png` | — |
 | `badge2.png` | `究极炼成叹号2.png` | — |
-| `gained.png` | `探险门获得了.png` | — |
+| `gained.png` | `探险门获得了.png` | jz |
 | `locked.png` | `贯通上锁.png` | — |
 | `ok.png` | `OK.png` | jz |
 | `perforate.png` | `炼成.png` | — |
@@ -274,7 +274,7 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 | `exp_adventure.png` | `经验值冒险.png` | jz |
 | `gift_claim_all.png` | `礼物全部领取.png` | jz |
 | `gift_icon.png` | `礼物.png` | — |
-| `gift_limit.png` | `礼物持有上限.png` | — |
+| `gift_limit.png` | `礼物持有上限.png` | jz |
 | `guild_like.png` | `公会点赞.png` | jz |
 | `mana_adventure.png` | `mana冒险.png` | jz |
 | `mana_buy.png` | `购买mana.png` | jz |
@@ -364,10 +364,10 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 | `beg.png` | `装备请求.png` | — |
 | `guild_icon.png` | `公会.png` | — |
 | `house.png` | `公会小屋.png` | — |
-| `house_claim_all.png` | `公会小屋全部领取.png` | — |
+| `house_claim_all.png` | `公会小屋全部领取.png` | jz |
 | `house_confirm.png` | `公会小屋确定领取.png` | — |
 | `house_done.png` | `公会小屋领取完毕.png` | — |
-| `house_random.png` | `公会小屋随机前往.png` | — |
+| `house_random.png` | `公会小屋随机前往.png` | jz |
 | `like.png` | `Like.png` | — |
 | `like_confirm.png` | `公会点赞确定.png` | — |
 | `like_reward.png` | `获得Like奖励.png` | — |
@@ -417,7 +417,7 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 
 | MaaPCR 模板 | Rino 原名 | 变体 |
 |---|---|---|
-| `announce_close.png` | `游戏公告.png` | — |
+| `announce_close.png` | `游戏公告.png` | jz |
 | `announce_page.png` | `公告.png` | jz |
 | `clan_last_day.png` | `战队竞赛最终日.png` | jz |
 | `clan_last_day_leave.png` | `战队竞赛最终日离开.png` | jz |

@@ -23,11 +23,13 @@
     "PCRStartApp": {
         "recognition": "DirectHit",
         "action": "StartApp",
-        "package": "com.bilibili.priconnect",
+        "package": "com.bilibili.priconne/com.bilibili.permission.PermissionActivity",
         "post_delay": 3000,
         "timeout": 180000,
         "next": [
-            "PCRTouchToStart"
+            "PCRHomeGuard",
+            "PCRTouchToStart",
+            "PCRLoginDispatch"
         ]
     },
     "PCRTouchToStart": {
@@ -49,10 +51,12 @@
         "timeout": 120000,
         "rate_limit": 1000,
         "next": [
+            "PCRHomeGuard",
             "PCRSkipSignIn",
             "PCRCloseAnnouncePopup",
             "PCRNewbieSprint",
             "PCRDownloadResources",
+            "PCRDownloadResourcesOCR",
             "PCRHandleDisconnect",
             "PCRTouchToStart",
             "PCRFallbackDismissDialog"
@@ -65,20 +69,27 @@
             "startup/skip.jz.png"
         ],
         "action": "Click",
-        "post_delay": 1000,
+        "post_delay": 1500,
         "next": [
-            "PCRCloseAnnouncePopup"
+            "PCRCloseAnnouncePopup",
+            "PCRHomeGuard",
+            "PCRLoginDispatch"
         ]
     },
     "PCRCloseAnnouncePopup": {
         "recognition": "TemplateMatch",
-        "template": "startup/announce_close.png",
+        "template": [
+            "startup/announce_close.png",
+            "startup/announce_close.jz.png",
+            "startup/announce_page.png",
+            "startup/announce_page.jz.png"
+        ],
         "action": "Click",
         "target": [
-            647,
             640,
-            0,
-            0
+            638,
+            1,
+            1
         ],
         "post_delay": 1500,
         "next": [
@@ -90,7 +101,8 @@
         "action": "DoNothing",
         "next": [
             "PCRClanBattleLastDay",
-            "PCRHomeGuard"
+            "PCRHomeGuard",
+            "PCRLoginDispatch"
         ]
     },
     "PCRHomeGuard": {
@@ -154,15 +166,71 @@
             "startup/download_data.jz.png",
             "startup/download_res.png"
         ],
-        "threshold": 0.9,
+        "threshold": 0.85,
+        "action": "DoNothing",
+        "post_delay": 300,
+        "next": [
+            "PCRDownloadConfirmBtn",
+            "PCRDownloadConfirmCoord"
+        ]
+    },
+    "PCRDownloadResourcesOCR": {
+        "recognition": "OCR",
+        "expected": [
+            "数据下载",
+            "数据更新",
+            "资料下载",
+            "資料下載",
+            "追加数据",
+            "下载数据",
+            "更新数据"
+        ],
+        "roi": [
+            360,
+            140,
+            560,
+            260
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "next": [
+            "PCRDownloadConfirmBtn",
+            "PCRDownloadConfirmCoord"
+        ]
+    },
+    "PCRDownloadConfirmBtn": {
+        "recognition": "OCR",
+        "expected": [
+            "下载",
+            "下載",
+            "确定",
+            "確定",
+            "确认",
+            "確認",
+            "OK"
+        ],
+        "roi": [
+            580,
+            420,
+            400,
+            180
+        ],
+        "action": "Click",
+        "post_delay": 3000,
+        "next": [
+            "PCRLoginDispatch"
+        ]
+    },
+    "PCRDownloadConfirmCoord": {
+        "recognition": "DirectHit",
         "action": "Click",
         "target": [
             794,
             496,
-            0,
-            0
+            1,
+            1
         ],
-        "post_delay": 2000,
+        "post_delay": 3000,
         "next": [
             "PCRLoginDispatch"
         ]
@@ -186,8 +254,8 @@
         "target": [
             755,
             72,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 2000,
         "next": [
@@ -226,8 +294,8 @@
         "target": [
             787,
             496,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1500,
         "next": [

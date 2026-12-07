@@ -56,7 +56,9 @@
         "post_delay": 1000,
         "timeout": 60000,
         "next": [
-            "PCRShopSelectNormal"
+            "PCRShopSelectNormal",
+            "PCRShopSelectNormalOCR",
+            "PCRShopFilterAll"
         ]
     },
     "PCRShopSelectNormal": {
@@ -64,6 +66,31 @@
         "template": [
             "shop/shop_normal.png",
             "shop/shop_normal.jz.png"
+        ],
+        "roi": [
+            100,
+            60,
+            160,
+            65
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 60000,
+        "next": [
+            "PCRShopFilterAll"
+        ]
+    },
+    "PCRShopSelectNormalOCR": {
+        "recognition": "OCR",
+        "expected": [
+            "通常",
+            "一般"
+        ],
+        "roi": [
+            100,
+            60,
+            160,
+            65
         ],
         "action": "Click",
         "post_delay": 1000,
@@ -101,8 +128,8 @@
         "target": [
             1053,
             583,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1000,
         "next": [
@@ -129,8 +156,11 @@
             "shop/ok.jz.png"
         ],
         "action": "Click",
-        "post_delay": 1000,
-        "timeout": 60000
+        "post_delay": 1500,
+        "timeout": 60000,
+        "next": [
+            "PCRBackToHome"
+        ]
     },
     "PCRShopReturnHomeIfDone": {
         "recognition": "TemplateMatch",
@@ -138,8 +168,13 @@
             "shop/shop_done.png",
             "shop/shop_done.jz.png"
         ],
-        "action": "Key",
-        "key": 111,
-        "post_delay": 1000
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2000
     }
 }

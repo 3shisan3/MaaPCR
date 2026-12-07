@@ -106,11 +106,48 @@ def build_cpp_agent(maafw_install: Path, generator: str | None, config: str) -> 
     return candidates[0]
 
 
+PI_FRAGMENT_KEYS = {"task", "option", "preset", "group", "pretask", "global_option", "setting"}
+
+
+def sync_tasks_and_pipelines(assets_tasks: Path, dst_tasks: Path, dst_pipeline: Path) -> None:
+    """将 assets/tasks/*.json 拆分为：
+    1) dst/tasks/<rel>.json：纯净 ProjectInterface v2 import 片段（只含 task/option 等 PI 字段）；
+    2) dst/resource/pipeline/tasks_<flat>.json：纯净 MaaFramework pipeline 节点。
+    """
+    if dst_tasks.exists():
+        shutil.rmtree(dst_tasks)
+    dst_tasks.mkdir(parents=True, exist_ok=True)
+    dst_pipeline.mkdir(parents=True, exist_ok=True)
+
+    for src in sorted(assets_tasks.rglob("*.json")):
+        rel = src.relative_to(assets_tasks)
+        raw = json.loads(src.read_text(encoding="utf-8-sig"))
+        if not isinstance(raw, dict):
+            continue
+
+        pi_part: dict = {}
+        pipe_part: dict = {}
+        for k, v in raw.items():
+            if k in PI_FRAGMENT_KEYS:
+                pi_part[k] = v
+            elif isinstance(v, dict) and ("recognition" in v or "action" in v or "next" in v):
+                pipe_part[k] = v
+
+        out_task = dst_tasks / rel
+        out_task.parent.mkdir(parents=True, exist_ok=True)
+        out_task.write_text(json.dumps(pi_part, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
+
+        if pipe_part:
+            flat_name = "tasks_" + "_".join(rel.with_suffix("").parts) + ".json"
+            out_pipe = dst_pipeline / flat_name
+            out_pipe.write_text(json.dumps(pipe_part, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
+
+
 def copy_common_project_files(dst: Path) -> None:
     assets = ROOT / "assets"
     shutil.copy2(assets / "interface.json", dst / "interface.json")
     copytree(assets / "resource", dst / "resource")
-    copytree(assets / "tasks", dst / "tasks")
+    sync_tasks_and_pipelines(assets / "tasks", dst / "tasks", dst / "resource" / "pipeline")
     if (assets / "logo.png").exists():
         shutil.copy2(assets / "logo.png", dst / "logo.png")
     if (ROOT / "README.md").exists():
@@ -311,13 +348,28 @@ def install_mxu(
     download_mxu: bool,
     config: str,
 ) -> bool:
+    # Preserve existing MaaPCR.exe / user MXU config if rebuilding in place without explicit mxu_path.
+    preserved_exe: Path | None = None
+    existing_target = INSTALL_MXU / ("MaaPCR.exe" if os.name == "nt" else "MaaPCR")
+    if mxu_path is None and detect_deps_mxu() is None and existing_target.exists():
+        cache_dir = ROOT / "deps" / "mxu"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        cached = cache_dir / mxu_exe_name()
+        shutil.copy2(existing_target, cached)
+        preserved_exe = cached
+    existing_mxu_cfg = INSTALL_MXU / "config" / "mxu-MaaPCR.json"
+    saved_mxu_cfg = existing_mxu_cfg.read_bytes() if existing_mxu_cfg.exists() else None
+
     ensure_clean_dir(INSTALL_MXU)
     (INSTALL_MXU / "agent").mkdir()
     copy_common_project_files(INSTALL_MXU)
     shutil.copy2(cpp_agent, INSTALL_MXU / "agent" / cpp_agent.name)
     install_maafw_to(INSTALL_MXU, maafw_install)
     update_interface_for_build(INSTALL_MXU, version, title=f"MaaPCR {version}", mirrorchyan_rid="MaaPCR-MXU")
-    return install_mxu_executable(INSTALL_MXU, mxu_path, build_mxu, download_mxu, config)
+    if saved_mxu_cfg is not None:
+        (INSTALL_MXU / "config").mkdir(parents=True, exist_ok=True)
+        (INSTALL_MXU / "config" / "mxu-MaaPCR.json").write_bytes(saved_mxu_cfg)
+    return install_mxu_executable(INSTALL_MXU, mxu_path or preserved_exe, build_mxu, download_mxu, config)
 
 
 def install_cli(cpp_agent: Path, maafw_install: Path, version: str) -> None:
@@ -349,6 +401,7 @@ def main() -> None:
     parser.add_argument("--generator", help="CMake generator, e.g. Ninja or Visual Studio 17 2022")
     parser.add_argument("--config", default="Release")
     parser.add_argument("--version", default="v0.1.0-dev")
+    parser.add_argument("--skip-build", action="store_true", help="Reuse existing cpp-agent executable without invoking CMake")
     parser.add_argument("--skip-mxu", action="store_true")
     parser.add_argument("--skip-cli", action="store_true")
     args = parser.parse_args()
@@ -370,7 +423,14 @@ def main() -> None:
             mxu_path = mxu_candidate
     download_mxu = args.download_mxu or (args.build_mxu and not args.no_download_mxu)
 
-    cpp_agent = build_cpp_agent(maafw_install, args.generator, args.config)
+    if args.skip_build:
+        exe_name = "cpp-agent.exe" if os.name == "nt" else "cpp-agent"
+        candidates = list((BUILD / "cpp-agent").rglob(exe_name))
+        if not candidates:
+            raise FileNotFoundError(f"--skip-build specified but {exe_name} not found under {BUILD / 'cpp-agent'}")
+        cpp_agent = candidates[0]
+    else:
+        cpp_agent = build_cpp_agent(maafw_install, args.generator, args.config)
     install_basic(cpp_agent, maafw_install, args.version)
 
     if not args.skip_mxu:

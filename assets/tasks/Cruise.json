@@ -6,10 +6,12 @@
             "entry": "PCRCruiseMain",
             "group": [
                 "combat"
+            ],
+            "option": [
+                "巡游吃料理"
             ]
         }
     ],
-
     "PCRCruiseMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -19,11 +21,15 @@
             "PCRCruisePickAdventure"
         ]
     },
-
     "PCRCruisePickAdventure": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [729, 684, 0, 0],
+        "target": [
+            729,
+            684,
+            1,
+            1
+        ],
         "post_delay": 2000,
         "timeout": 60000,
         "next": [
@@ -31,17 +37,18 @@
             "PCRCruisePickAdventure"
         ]
     },
-
     "PCRCruiseStart": {
         "recognition": "TemplateMatch",
-        "template": ["cruise/cruise.png", "cruise/cruise2.png"],
+        "template": [
+            "cruise/cruise.png",
+            "cruise/cruise2.png"
+        ],
         "action": "Click",
         "timeout": 180000,
         "next": [
             "PCRCruiseEntered"
         ]
     },
-
     "PCRCruiseEntered": {
         "recognition": "TemplateMatch",
         "template": "cruise/entered.png",
@@ -51,10 +58,12 @@
             "PCRCruiseRoll"
         ]
     },
-
     "PCRCruiseRoll": {
         "recognition": "TemplateMatch",
-        "template": ["cruise/roll_dice.png", "cruise/roll_three.png"],
+        "template": [
+            "cruise/roll_dice.png",
+            "cruise/roll_three.png"
+        ],
         "threshold": 0.8,
         "action": "Click",
         "post_delay": 3000,
@@ -64,23 +73,27 @@
             "PCRCruiseEvent"
         ]
     },
-
     "PCRCruiseNoDice": {
         "recognition": "TemplateMatch",
         "template": "cruise/no_dice.png",
         "threshold": 0.9,
         "action": "Click",
-        "target": [129, 684, 0, 0],
+        "target": [
+            129,
+            684,
+            1,
+            1
+        ],
         "post_delay": 1000,
         "timeout": 60000,
-        "next": ["PCRCruiseStop"]
+        "next": [
+            "PCRCruiseStop"
+        ]
     },
-
     "PCRCruiseStop": {
         "recognition": "DirectHit",
         "action": "StopTask"
     },
-
     "PCRCruiseEvent": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -106,177 +119,265 @@
             "PCRCruiseEvent"
         ]
     },
-
     "PCRCruiseGotTicket": {
         "recognition": "TemplateMatch",
         "template": "cruise/got_ticket.png",
         "threshold": 0.9,
         "post_delay": 1000,
-        "next": ["PCRCruiseClaimTicket"]
+        "next": [
+            "PCRCruiseClaimTicket"
+        ]
     },
-
     "PCRCruiseClaimTicket": {
         "recognition": "DirectHit",
         "action": "Key",
         "key": 111
     },
-
     "PCRCruiseGotReward": {
         "recognition": "TemplateMatch",
         "template": "cruise/activity_reward.png",
         "action": "Click"
     },
-
     "PCRCruiseGotTreasureTouch": {
         "recognition": "OCR",
         "expected": "TOUCH!",
         "action": "Click",
         "post_delay": 6210,
-        "next": ["PCRCruiseGotTreasureTouch2"]
+        "next": [
+            "PCRCruiseGotTreasureTouch2"
+        ]
     },
-
     "PCRCruiseGotTreasureTouch2": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [647, 644, 0, 0],
+        "target": [
+            647,
+            644,
+            1,
+            1
+        ],
         "pre_delay": 2002,
         "post_delay": 1000
     },
-
     "PCRCruiseGotDish": {
         "recognition": "TemplateMatch",
         "template": "cruise/got_dish.png",
         "post_delay": 5430,
-        "next": ["PCRCruiseGotDish2"]
+        "next": [
+            "PCRCruiseGotDish2"
+        ]
     },
-
     "PCRCruiseGotDish2": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [686, 637, 0, 0],
+        "target": [
+            686,
+            637,
+            1,
+            1
+        ],
         "post_delay": 1400
     },
-
     "PCRCruiseBondEffect": {
         "recognition": "TemplateMatch",
         "template": "cruise/bond_effect.png",
         "action": "Click",
-        "target_offset": [-180, 0, 0, 0],
+        "target_offset": [
+            -180,
+            0,
+            0,
+            0
+        ],
         "pre_delay": 2500,
         "post_delay": 300
     },
-
     "PCRCruiseCatchFruit": {
         "recognition": "TemplateMatch",
-        "template": ["cruise/catch_fruit.png", "cruise/catch_fruit2.png"],
+        "template": [
+            "cruise/catch_fruit.png",
+            "cruise/catch_fruit2.png"
+        ],
         "action": "Click",
-        "target": [1139, 601, 0, 0],
+        "target": [
+            1139,
+            601,
+            1,
+            1
+        ],
         "pre_delay": 1000,
         "post_delay": 2000,
         "timeout": 240000,
-        "next": ["PCRCruiseCatchFruitNext"]
+        "next": [
+            "PCRCruiseCatchFruitNext"
+        ]
     },
-
     "PCRCruiseCatchFruitNext": {
         "recognition": "TemplateMatch",
         "template": "cruise/catch_fruit_next.png",
         "action": "Click",
-        "target": [1136, 651, 0, 0],
+        "target": [
+            1136,
+            651,
+            1,
+            1
+        ],
         "timeout": 240000
     },
-
     "PCRCruiseCrossroads": {
         "recognition": "TemplateMatch",
         "template": "cruise/crossroads.png",
         "action": "Click",
-        "target_offset": [0, 100, 0, 0]
+        "target_offset": [
+            0,
+            100,
+            0,
+            0
+        ]
     },
-
     "PCRCruiseRoundReached": {
         "recognition": "TemplateMatch",
         "template": "cruise/round_reached.png",
         "action": "Click",
-        "target": [697, 637, 0, 0],
+        "target": [
+            697,
+            637,
+            1,
+            1
+        ],
         "post_delay": 5230,
-        "next": ["PCRCruiseRoundReached2"]
+        "next": [
+            "PCRCruiseRoundReached2"
+        ]
     },
-
     "PCRCruiseRoundReached2": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [654, 644, 0, 0],
+        "target": [
+            654,
+            644,
+            1,
+            1
+        ],
         "post_delay": 12000,
-        "next": ["PCRCruiseRoundReached3"]
+        "next": [
+            "PCRCruiseRoundReached3"
+        ]
     },
-
     "PCRCruiseRoundReached3": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [693, 619, 0, 0],
+        "target": [
+            693,
+            619,
+            1,
+            1
+        ],
         "post_delay": 6000,
-        "next": ["PCRCruiseRoundReached4"]
+        "next": [
+            "PCRCruiseRoundReached4"
+        ]
     },
-
     "PCRCruiseRoundReached4": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [704, 633, 0, 0],
+        "target": [
+            704,
+            633,
+            1,
+            1
+        ],
         "post_delay": 1600
     },
-
     "PCRCruiseDishFull": {
         "recognition": "TemplateMatch",
-        "template": ["cruise/dish_over_limit.png", "cruise/dish_full.png"],
+        "template": [
+            "cruise/dish_over_limit.png",
+            "cruise/dish_full.png"
+        ],
         "action": "Click",
-        "target": [654, 496, 0, 0],
+        "target": [
+            654,
+            496,
+            1,
+            1
+        ],
         "post_delay": 1000,
-        "next": ["PCRCruiseDishFull2"]
+        "next": [
+            "PCRCruiseDishFull2"
+        ]
     },
-
     "PCRCruiseDishFull2": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [701, 496, 0, 0],
+        "target": [
+            701,
+            496,
+            1,
+            1
+        ],
         "post_delay": 1000,
-        "next": ["PCRCruiseDishFull3"]
+        "next": [
+            "PCRCruiseDishFull3"
+        ]
     },
-
     "PCRCruiseDishFull3": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [801, 572, 0, 0],
+        "target": [
+            801,
+            572,
+            1,
+            1
+        ],
         "post_delay": 1000,
-        "next": ["PCRCruiseDishFull4"]
+        "next": [
+            "PCRCruiseDishFull4"
+        ]
     },
-
     "PCRCruiseDishFull4": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [690, 489, 0, 0],
+        "target": [
+            690,
+            489,
+            1,
+            1
+        ],
         "post_delay": 1500,
-        "next": ["PCRCruiseDishFull5"]
+        "next": [
+            "PCRCruiseDishFull5"
+        ]
     },
-
     "PCRCruiseDishFull5": {
         "recognition": "DirectHit",
         "action": "Key",
         "key": 111,
         "post_delay": 200,
-        "next": ["PCRCruiseDishOverflow"]
+        "next": [
+            "PCRCruiseDishOverflow"
+        ]
     },
-
     "PCRCruiseDishOverflow": {
         "recognition": "TemplateMatch",
         "template": "cruise/dish_overflow.png",
         "post_delay": 600,
-        "next": ["PCRCruiseDishFull"]
+        "next": [
+            "PCRCruiseDishFull"
+        ]
     },
-
     "PCRCruiseMileShop": {
         "recognition": "TemplateMatch",
-        "template": ["cruise/mile_shop.png", "cruise/mile_shop2.png"],
+        "template": [
+            "cruise/mile_shop.png",
+            "cruise/mile_shop2.png"
+        ],
         "action": "Click",
-        "target": [1031, 162, 0, 0],
+        "target": [
+            1031,
+            162,
+            1,
+            1
+        ],
         "pre_delay": 1000,
         "post_delay": 1000,
         "next": [
@@ -284,90 +385,120 @@
             "PCRCruiseMileBuy"
         ]
     },
-
     "PCRCruiseMileInsufficient": {
         "recognition": "TemplateMatch",
         "template": "cruise/mile_insufficient.png",
         "threshold": 0.8,
-        "next": ["PCRCruiseMileLeave"]
+        "next": [
+            "PCRCruiseMileLeave"
+        ]
     },
-
     "PCRCruiseMileBuy": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [1089, 612, 0, 0],
+        "target": [
+            1089,
+            612,
+            1,
+            1
+        ],
         "post_delay": 1000,
         "next": [
             "PCRCruiseMileInsufficient",
             "PCRCruiseMileBuy2"
         ]
     },
-
     "PCRCruiseMileBuy2": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [812, 644, 0, 0],
+        "target": [
+            812,
+            644,
+            1,
+            1
+        ],
         "post_delay": 1000,
-        "next": ["PCRCruiseMileBought"]
+        "next": [
+            "PCRCruiseMileBought"
+        ]
     },
-
     "PCRCruiseMileBought": {
         "recognition": "TemplateMatch",
         "template": "cruise/mile_bought.png",
         "action": "Click",
-        "target": [654, 644, 0, 0],
+        "target": [
+            654,
+            644,
+            1,
+            1
+        ],
         "post_delay": 1500,
         "timeout": 120000,
-        "next": ["PCRCruiseMileLeave"]
+        "next": [
+            "PCRCruiseMileLeave"
+        ]
     },
-
     "PCRCruiseMileLeave": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [791, 615, 0, 0]
+        "target": [
+            791,
+            615,
+            1,
+            1
+        ]
     },
-
     "PCRCruiseGacha": {
         "recognition": "TemplateMatch",
         "template": "cruise/rare_gacha.png",
         "action": "Click",
         "post_delay": 1000,
-        "next": ["PCRCruiseGacha2"]
+        "next": [
+            "PCRCruiseGacha2"
+        ]
     },
-
     "PCRCruiseGacha2": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [801, 484, 0, 0],
+        "target": [
+            801,
+            484,
+            1,
+            1
+        ],
         "post_delay": 6100,
-        "next": ["PCRCruiseGotGachaTreasure"]
+        "next": [
+            "PCRCruiseGotGachaTreasure"
+        ]
     },
-
     "PCRCruiseGotGachaTreasure": {
         "recognition": "TemplateMatch",
         "template": "cruise/got_gacha_treasure.png",
         "action": "Click",
-        "target": [607, 637, 0, 0],
+        "target": [
+            607,
+            637,
+            1,
+            1
+        ],
         "timeout": 180000
     },
-
     "PCRCruiseShortcut": {
         "recognition": "TemplateMatch",
         "template": "cruise/shortcut.png",
         "action": "Click",
         "post_delay": 1000,
-        "next": ["PCRCruiseShortcutLeave"]
+        "next": [
+            "PCRCruiseShortcutLeave"
+        ]
     },
-
     "PCRCruiseShortcutLeave": {
         "recognition": "TemplateMatch",
         "template": "cruise/shortcut_leave.png",
         "action": "Click",
         "timeout": 180000
     },
-
     "_comment_eat_dish": "===== 吃料理分支（对应 Rino cruise_task.json 是否吃料理，由 interface option 启用） =====",
-
     "PCRCruiseEatDispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -377,7 +508,6 @@
             "PCRCruiseEvent"
         ]
     },
-
     "PCRCruiseEat": {
         "recognition": "TemplateMatch",
         "template": [
@@ -395,7 +525,6 @@
             "PCRCruiseEvent"
         ]
     },
-
     "PCRCruiseOneDishPerTurn": {
         "recognition": "TemplateMatch",
         "template": "cruise/one_dish_per_turn.png",
@@ -405,7 +534,6 @@
             "PCRCruiseRoll"
         ]
     },
-
     "PCRCruiseNoDish": {
         "recognition": "TemplateMatch",
         "template": "cruise/no_dish.png",
@@ -416,7 +544,6 @@
             "PCRCruiseEvent"
         ]
     },
-
     "PCRCruiseDishMenu": {
         "recognition": "TemplateMatch",
         "template": "cruise/dish_menu.png",
@@ -426,7 +553,6 @@
             "PCRCruiseDishJudge"
         ]
     },
-
     "PCRCruiseDishJudge": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -441,19 +567,27 @@
             "PCRCruiseDishSwipe"
         ]
     },
-
     "PCRCruiseDishSwipe": {
         "recognition": "DirectHit",
         "action": "Swipe",
-        "begin": [550, 511, 0, 0],
-        "end": [557, 300, 0, 0],
+        "begin": [
+            550,
+            511,
+            1,
+            1
+        ],
+        "end": [
+            557,
+            300,
+            1,
+            1
+        ],
         "duration": 300,
         "post_delay": 800,
         "next": [
             "PCRCruiseDishJudge2"
         ]
     },
-
     "PCRCruiseDishJudge2": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -468,19 +602,27 @@
             "PCRCruiseDishSwipe2"
         ]
     },
-
     "PCRCruiseDishSwipe2": {
         "recognition": "DirectHit",
         "action": "Swipe",
-        "begin": [550, 511, 0, 0],
-        "end": [557, 160, 0, 0],
+        "begin": [
+            550,
+            511,
+            1,
+            1
+        ],
+        "end": [
+            557,
+            160,
+            1,
+            1
+        ],
         "duration": 300,
         "post_delay": 800,
         "next": [
             "PCRCruiseDishJudge3"
         ]
     },
-
     "PCRCruiseDishJudge3": {
         "recognition": "DirectHit",
         "action": "DoNothing",
@@ -495,7 +637,6 @@
             "PCRCruiseDishLeave"
         ]
     },
-
     "PCRCruiseDishNoWindow": {
         "recognition": "TemplateMatch",
         "template": [
@@ -507,13 +648,17 @@
         ],
         "threshold": 0.9,
         "action": "Click",
-        "target_offset": [407, 58, 0, 0],
+        "target_offset": [
+            407,
+            58,
+            0,
+            0
+        ],
         "timeout": 180000,
         "next": [
             "PCRCruiseDishEatNoWindow"
         ]
     },
-
     "PCRCruiseDishFreeItem": {
         "recognition": "TemplateMatch",
         "template": [
@@ -530,37 +675,49 @@
         ],
         "threshold": 0.9,
         "action": "Click",
-        "target_offset": [407, 58, 0, 0],
+        "target_offset": [
+            407,
+            58,
+            0,
+            0
+        ],
         "timeout": 180000,
         "next": [
             "PCRCruiseDishEatConfirm"
         ]
     },
-
     "PCRCruiseDishShop": {
         "recognition": "TemplateMatch",
         "template": "cruise/dish/开运点心拼盘.png",
         "threshold": 0.9,
         "action": "Click",
-        "target_offset": [407, 58, 0, 0],
+        "target_offset": [
+            407,
+            58,
+            0,
+            0
+        ],
         "timeout": 180000,
         "next": [
             "PCRCruiseDishEatConfirm2"
         ]
     },
-
     "PCRCruiseDishShopNoWindow": {
         "recognition": "TemplateMatch",
         "template": "cruise/dish/秘密隐形蛋糕.png",
         "threshold": 0.9,
         "action": "Click",
-        "target_offset": [407, 58, 0, 0],
+        "target_offset": [
+            407,
+            58,
+            0,
+            0
+        ],
         "timeout": 180000,
         "next": [
             "PCRCruiseDishShopNoWindowConfirm"
         ]
     },
-
     "PCRCruiseDishShopNoWindowConfirm": {
         "recognition": "TemplateMatch",
         "template": "cruise/eat_confirm.png",
@@ -570,19 +727,22 @@
             "PCRCruiseDishMileShop"
         ]
     },
-
     "PCRCruiseDishActivity": {
         "recognition": "TemplateMatch",
         "template": "cruise/dish/番茄炖煮混沌蛋.png",
         "threshold": 0.9,
         "action": "Click",
-        "target_offset": [407, 58, 0, 0],
+        "target_offset": [
+            407,
+            58,
+            0,
+            0
+        ],
         "timeout": 180000,
         "next": [
             "PCRCruiseDishActivityConfirm"
         ]
     },
-
     "PCRCruiseDishActivityConfirm": {
         "recognition": "TemplateMatch",
         "template": [
@@ -590,14 +750,18 @@
             "cruise/got_treasure.png"
         ],
         "action": "Click",
-        "target": [686, 637, 0, 0],
+        "target": [
+            686,
+            637,
+            1,
+            1
+        ],
         "post_delay": 1000,
         "timeout": 180000,
         "next": [
             "PCRCruiseDishActivityEat"
         ]
     },
-
     "PCRCruiseDishActivityEat": {
         "recognition": "TemplateMatch",
         "template": "cruise/eat_confirm.png",
@@ -607,7 +771,6 @@
             "PCRCruiseDishActivityEvent"
         ]
     },
-
     "PCRCruiseDishActivityEvent": {
         "recognition": "TemplateMatch",
         "template": "cruise/dish_activity_reward.png",
@@ -631,7 +794,6 @@
             "PCRCruiseRoundReached"
         ]
     },
-
     "PCRCruiseDishEatNoWindow": {
         "recognition": "TemplateMatch",
         "template": "cruise/eat_confirm.png",
@@ -641,7 +803,6 @@
             "PCRCruiseRoll"
         ]
     },
-
     "PCRCruiseDishEatConfirm": {
         "recognition": "TemplateMatch",
         "template": "cruise/eat_confirm.png",
@@ -651,7 +812,6 @@
             "PCRCruiseDishGotItem"
         ]
     },
-
     "PCRCruiseDishGotItem": {
         "recognition": "TemplateMatch",
         "template": [
@@ -659,13 +819,17 @@
             "cruise/got_treasure.png"
         ],
         "action": "Click",
-        "target": [686, 637, 0, 0],
+        "target": [
+            686,
+            637,
+            1,
+            1
+        ],
         "timeout": 180000,
         "next": [
             "PCRCruiseRoll"
         ]
     },
-
     "PCRCruiseDishEatConfirm2": {
         "recognition": "TemplateMatch",
         "template": "cruise/eat_confirm.png",
@@ -675,7 +839,6 @@
             "PCRCruiseDishGotItem2"
         ]
     },
-
     "PCRCruiseDishGotItem2": {
         "recognition": "TemplateMatch",
         "template": [
@@ -683,18 +846,27 @@
             "cruise/got_treasure.png"
         ],
         "action": "Click",
-        "target": [686, 637, 0, 0],
+        "target": [
+            686,
+            637,
+            1,
+            1
+        ],
         "timeout": 180000,
         "next": [
             "PCRCruiseDishMileShop"
         ]
     },
-
     "PCRCruiseDishMileShop": {
         "recognition": "TemplateMatch",
         "template": "cruise/mile_shop.png",
         "action": "Click",
-        "target": [1031, 162, 0, 0],
+        "target": [
+            1031,
+            162,
+            1,
+            1
+        ],
         "post_delay": 1000,
         "timeout": 60000,
         "next": [
@@ -702,28 +874,35 @@
             "PCRCruiseDishMileShop2"
         ]
     },
-
     "PCRCruiseDishMileShop2": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [1089, 612, 0, 0],
+        "target": [
+            1089,
+            612,
+            1,
+            1
+        ],
         "post_delay": 1000,
         "next": [
             "PCRCruiseMileInsufficient",
             "PCRCruiseDishMileShop3"
         ]
     },
-
     "PCRCruiseDishMileShop3": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [812, 644, 0, 0],
+        "target": [
+            812,
+            644,
+            1,
+            1
+        ],
         "post_delay": 1000,
         "next": [
             "PCRCruiseDishMileShop4"
         ]
     },
-
     "PCRCruiseDishMileShop4": {
         "recognition": "OCR",
         "expected": [
@@ -737,11 +916,15 @@
             "PCRCruiseMileLeave"
         ]
     },
-
     "PCRCruiseDishLeave": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [632, 637, 0, 0],
+        "target": [
+            632,
+            637,
+            1,
+            1
+        ],
         "timeout": 180000,
         "next": [
             "PCRCruiseRoll"

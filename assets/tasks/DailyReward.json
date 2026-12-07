@@ -129,8 +129,8 @@
         "target": [
             539,
             500,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1000,
         "next": [
@@ -147,8 +147,8 @@
         "target": [
             668,
             504,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 2000,
         "next": [
@@ -165,8 +165,8 @@
         "target": [
             808,
             496,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 2000,
         "timeout": 60000,
@@ -180,8 +180,8 @@
         "target": [
             665,
             648,
-            0,
-            0
+            1,
+            1
         ],
         "next": [
             "PCRScheduleDungeonSweepOk"
@@ -197,8 +197,8 @@
         "target": [
             665,
             648,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
@@ -215,8 +215,8 @@
         "target": [
             826,
             482,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 2000,
         "timeout": 60000,
@@ -230,8 +230,8 @@
         "target": [
             636,
             640,
-            0,
-            0
+            1,
+            1
         ],
         "next": [
             "PCRScheduleManaAdventureOk"
@@ -247,8 +247,8 @@
         "target": [
             636,
             640,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
@@ -265,8 +265,8 @@
         "target": [
             834,
             489,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 2000,
         "timeout": 60000,
@@ -280,8 +280,8 @@
         "target": [
             661,
             648,
-            0,
-            0
+            1,
+            1
         ],
         "next": [
             "PCRScheduleExpAdventureOk"
@@ -297,8 +297,8 @@
         "target": [
             661,
             648,
-            0,
-            0
+            1,
+            1
         ],
         "timeout": 60000,
         "next": [
@@ -326,8 +326,8 @@
         "target": [
             647,
             493,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 1000,
         "timeout": 60000,
@@ -345,8 +345,8 @@
         "target": [
             647,
             633,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 3000,
         "timeout": 60000,
@@ -360,8 +360,8 @@
         "target": [
             391,
             648,
-            0,
-            0
+            1,
+            1
         ]
     },
     "_comment_gift": "===== 礼物 / 邮件：从主页进入 → 全部领取 → 处理上限 → 返回 =====",
@@ -405,8 +405,8 @@
         "target": [
             798,
             640,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 2000,
         "timeout": 60000,
@@ -417,15 +417,18 @@
     },
     "PCRGiftLimit": {
         "recognition": "TemplateMatch",
-        "template": "daily/gift_limit.png",
+        "template": [
+            "daily/gift_limit.png",
+            "daily/gift_limit.jz.png"
+        ],
         "action": "Click",
         "target": [
-            675,
-            493,
-            0,
-            0
+            640,
+            492,
+            1,
+            1
         ],
-        "post_delay": 2000,
+        "post_delay": 1500,
         "timeout": 60000,
         "next": [
             "PCRGiftReturnHome"
@@ -437,8 +440,8 @@
         "target": [
             668,
             637,
-            0,
-            0
+            1,
+            1
         ],
         "post_delay": 2000,
         "next": [
@@ -447,7 +450,57 @@
     },
     "PCRGiftReturnHome": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111
+        "action": "DoNothing",
+        "post_delay": 500,
+        "next": [
+            "PCRHomeConfirm",
+            "PCRGiftLimit",
+            "PCRGiftCloseHistory",
+            "PCRGiftCloseBox",
+            "PCRBackToHome"
+        ]
+    },
+    "PCRGiftCloseHistory": {
+        "recognition": "OCR",
+        "expected": [
+            "收取履历",
+            "領取履歷"
+        ],
+        "roi": [
+            520,
+            20,
+            240,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            640,
+            636,
+            1,
+            1
+        ],
+        "post_delay": 1500,
+        "next": [
+            "PCRGiftReturnHome"
+        ]
+    },
+    "PCRGiftCloseBox": {
+        "recognition": "OCR",
+        "expected": [
+            "取消",
+            "关闭",
+            "關閉"
+        ],
+        "roi": [
+            660,
+            590,
+            240,
+            90
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "PCRGiftReturnHome"
+        ]
     }
 }
