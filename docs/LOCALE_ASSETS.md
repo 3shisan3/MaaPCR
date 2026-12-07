@@ -181,7 +181,7 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 - `jp` — 有日服变体（`<名>.jp.png`）
 - `—` — Rino 也只有一套图（纯图形元素，繁简通用）
 
-统计：**98 个有简中变体，8 个有日服变体，84 个无变体**。
+统计：**105 个有简中变体，8 个有日服变体，77 个无变体**。
 
 > 本附录由脚本生成，请勿手工编辑。修改 `MAAPCR_TO_RINO` 后运行：
 >
@@ -193,7 +193,7 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 
 | MaaPCR 模板 | Rino 原名 | 变体 |
 |---|---|---|
-| `activity.png` | `活动.png` | — |
+| `activity.png` | `活动.png` | jz |
 | `beat_boss.png` | `击败一只活动BOSS.png` | — |
 | `claim_task.png` | `领取活动任务奖励.png` | — |
 | `leave.png` | `离开活动任务奖励.png` | — |
@@ -288,14 +288,14 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 | MaaPCR 模板 | Rino 原名 | 变体 |
 |---|---|---|
 | `main_adventure.png` | `主线冒险.png` | jz |
-| `tower.png` | `露娜之塔.png` | — |
+| `tower.png` | `露娜之塔.png` | jz |
 | `tower_sweep.png` | `露娜塔扫荡.png` | — |
 
 #### `enhance/` — 角色强化
 
 | MaaPCR 模板 | Rino 原名 | 变体 |
 |---|---|---|
-| `all_enhance.png` | `角色全部强化.png` | — |
+| `all_enhance.png` | `角色全部强化.png` | jz |
 | `auto_select.png` | `自动选择.png` | — |
 | `confirm.png` | `强化确认.png` | — |
 | `done.png` | `自动强化完成.png` | — |
@@ -322,8 +322,8 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 | `door.png` | `探险门.png` | — |
 | `door_fail.png` | `探险门失败.png` | — |
 | `door_gain.png` | `探险门获得了.png` | — |
-| `door_go.png` | `探险门前进.png` | — |
-| `end.png` | `探索结束.png` | — |
+| `door_go.png` | `探险门前进.png` | jz |
+| `end.png` | `探索结束.png` | jz |
 | `event_70.png` | `概率事件70.png` | — |
 | `talk_skip.png` | `探险对话事件跳过.png` | jz |
 
@@ -349,7 +349,7 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 
 | MaaPCR 模板 | Rino 原名 | 变体 |
 |---|---|---|
-| `done.png` | `已抽完免费十连抽.png` | — |
+| `done.png` | `已抽完免费十连抽.png` | jz |
 | `free10.png` | `免费10连抽.png` | — |
 | `menu.png` | `扭蛋2.png` | — |
 | `ok.png` | `OK.png` | jz |
@@ -377,7 +377,7 @@ Rino 也只有一套，脚本会报告为「无对应变体」。
 
 | MaaPCR 模板 | Rino 原名 | 变体 |
 |---|---|---|
-| `enhance_all.png` | `公主骑士全部强化.png` | — |
+| `enhance_all.png` | `公主骑士全部强化.png` | jz |
 | `no_material.png` | `公主骑士素材不足.png` | — |
 
 #### `relic/` — 遗迹

@@ -44,7 +44,10 @@
     },
     "PCRKnightEnhanceAll": {
         "recognition": "TemplateMatch",
-        "template": "knight/enhance_all.png",
+        "template": [
+            "knight/enhance_all.png",
+            "knight/enhance_all.jz.png"
+        ],
         "action": "Click",
         "post_delay": 500,
         "timeout": 60000,
@@ -77,8 +80,14 @@
     },
     "PCRKnightReturnHome": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2000
     },
     "_comment_enhance": "===== 角色全部强化 =====",
     "PCREnhanceMain": {
@@ -108,7 +117,10 @@
     },
     "PCREnhanceAllButton": {
         "recognition": "TemplateMatch",
-        "template": "enhance/all_enhance.png",
+        "template": [
+            "enhance/all_enhance.png",
+            "enhance/all_enhance.jz.png"
+        ],
         "action": "Click",
         "post_delay": 2500,
         "timeout": 60000,
@@ -196,17 +208,28 @@
     },
     "PCREnhanceBack": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111,
-        "post_delay": 1000,
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 1500,
         "next": [
             "PCREnhanceBack2"
         ]
     },
     "PCREnhanceBack2": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 1500
     },
     "PCREnhanceRankNext": {
         "recognition": "DirectHit",
@@ -219,7 +242,10 @@
     },
     "PCREnhanceStopIfNoTarget": {
         "recognition": "TemplateMatch",
-        "template": "enhance/all_enhance.png",
+        "template": [
+            "enhance/all_enhance.png",
+            "enhance/all_enhance.jz.png"
+        ],
         "next": [
             "PCREnhanceBack2"
         ]

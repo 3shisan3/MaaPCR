@@ -12,7 +12,10 @@
     "_comment_outfit": "===== 装备一键强化（对应 Rino tool_outfit.json 小工具_装备强化） =====",
     "PCRToolGearEnhanceMain": {
         "recognition": "TemplateMatch",
-        "template": "enhance/all_enhance.png",
+        "template": [
+            "enhance/all_enhance.png",
+            "enhance/all_enhance.jz.png"
+        ],
         "threshold": 0.9,
         "timeout": 60000,
         "next": [
@@ -153,7 +156,10 @@
     },
     "PCRGearAutoEquipConfirm2": {
         "recognition": "TemplateMatch",
-        "template": "shop/ok.png",
+        "template": [
+            "shop/ok.png",
+            "shop/ok.jz.png"
+        ],
         "action": "Click",
         "timeout": 60000,
         "next": [

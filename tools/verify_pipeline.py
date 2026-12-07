@@ -29,6 +29,10 @@ for p in files:
             for ref in tl:
                 if not (ASSETS / "resource" / "image" / ref).exists():
                     errs.append(f"MISSING IMG {ref} (node {name})")
+                elif ref.endswith(".png") and ".jz." not in ref and ".jp." not in ref:
+                    jz_ref = ref[:-4] + ".jz.png"
+                    if (ASSETS / "resource" / "image" / jz_ref).exists() and jz_ref not in tl:
+                        errs.append(f"MISSING JZ REF {jz_ref} in {p.name}:{name}")
             for coord_key in ("target", "begin", "end"):
                 cv = node.get(coord_key)
                 if isinstance(cv, list) and len(cv) == 4 and all(isinstance(n, (int, float)) for n in cv):
@@ -45,7 +49,10 @@ for p in files:
             continue
         for key in ("next", "on_error", "interrupt"):
             for ref in node.get(key) or []:
-                if not str(ref).startswith("[") and ref not in nodes:
+                target_ref = str(ref)
+                while target_ref.startswith("[") and "]" in target_ref:
+                    target_ref = target_ref.split("]", 1)[1]
+                if target_ref not in nodes:
                     errs.append(f"DANGLING {p.name}: {name}.{key} -> {ref}")
 
 iface = json.loads((ASSETS / "interface.json").read_text(encoding="utf-8-sig"))

@@ -30,7 +30,10 @@
     },
     "PCRActivityEnterAdventurePage": {
         "recognition": "TemplateMatch",
-        "template": "startup/home_shop.png",
+        "template": [
+            "startup/home_shop.png",
+            "startup/home_shop.jz.png"
+        ],
         "action": "Click",
         "target": [
             726,
@@ -41,21 +44,22 @@
         "post_delay": 2000,
         "timeout": 60000,
         "next": [
-            "PCRActivityEnter",
-            "PCRActivityStartTouch",
-            "PCRActivityStoryMenu",
-            "PCRActivityAdventure",
+            "[JumpBack]PCRActivityEnter",
+            "[JumpBack]PCRActivityStartTouch",
+            "[JumpBack]PCRActivityStoryMenu",
+            "[JumpBack]PCRActivityAdventure",
             "PCRActivityStartAdventure",
-            "PCRActivityNpc",
-            "PCRActivityLoginReward",
-            "PCRActivityConfirmReward"
+            "[JumpBack]PCRActivityNpc",
+            "[JumpBack]PCRActivityLoginReward",
+            "[JumpBack]PCRActivityConfirmReward"
         ]
     },
     "PCRActivityEnter": {
         "recognition": "TemplateMatch",
         "template": [
             "activity/activity.png",
-            "activity/rerun.png"
+            "activity/rerun.png",
+            "activity/activity.jz.png"
         ],
         "threshold": 0.6,
         "action": "Click",
@@ -68,7 +72,10 @@
     },
     "PCRActivityAppendDownload": {
         "recognition": "TemplateMatch",
-        "template": "story/append_download.png",
+        "template": [
+            "story/append_download.png",
+            "story/append_download.jz.png"
+        ],
         "action": "Click",
         "post_delay": 2631,
         "timeout": 180000,
@@ -78,7 +85,10 @@
     },
     "PCRActivityNoVoice": {
         "recognition": "TemplateMatch",
-        "template": "story/no_voice.png",
+        "template": [
+            "story/no_voice.png",
+            "story/no_voice.jz.png"
+        ],
         "action": "Click",
         "timeout": 180000
     },
@@ -137,7 +147,10 @@
     },
     "PCRActivityStoryMenu": {
         "recognition": "TemplateMatch",
-        "template": "activity/story_menu.png",
+        "template": [
+            "activity/story_menu.png",
+            "activity/story_menu.jz.png"
+        ],
         "action": "Click",
         "post_delay": 630,
         "timeout": 360000,
@@ -307,8 +320,14 @@
     },
     "PCRActivityFinishLeave": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2000
     },
     "PCRActivityBossBeatenNext": {
         "recognition": "TemplateMatch",
@@ -375,7 +394,7 @@
         "timeout": 60000,
         "next": [
             "PCRSideFindNew",
-            "PCRSideSwipe"
+            "[JumpBack]PCRSideSwipe"
         ]
     },
     "PCRSideSwipe": {
@@ -449,7 +468,10 @@
     },
     "PCRSideDownload": {
         "recognition": "TemplateMatch",
-        "template": "startup/download_data.png",
+        "template": [
+            "startup/download_data.png",
+            "startup/download_data.jz.png"
+        ],
         "action": "Click",
         "target": [
             798,

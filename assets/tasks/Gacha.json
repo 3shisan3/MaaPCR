@@ -12,31 +12,83 @@
     "PCRFreeGachaMain": {
         "recognition": "DirectHit",
         "action": "DoNothing",
-        "post_delay": 3000,
+        "post_delay": 1500,
         "timeout": 60000,
         "next": [
             "PCRGachaAllDone",
+            "PCRGachaAllDoneOCR",
             "PCRGachaUpdated",
-            "PCRGachaStartFree10",
-            "PCRGachaNormalTab",
-            "PCRGachaMenu"
+            "[JumpBack]PCRGachaStartFree10",
+            "[JumpBack]PCRGachaStartFree10OCR",
+            "[JumpBack]PCRGachaNormalTab",
+            "[JumpBack]PCRGachaMenu",
+            "[JumpBack]PCRGachaMenuOCR"
         ]
     },
     "PCRGachaMenu": {
         "recognition": "TemplateMatch",
         "template": "gacha/menu.png",
-        "action": "Click"
+        "roi": [
+            920,
+            620,
+            190,
+            100
+        ],
+        "action": "Click",
+        "post_delay": 3000
+    },
+    "PCRGachaMenuOCR": {
+        "recognition": "OCR",
+        "expected": [
+            "扭蛋",
+            "轉蛋"
+        ],
+        "roi": [
+            940,
+            640,
+            150,
+            80
+        ],
+        "action": "Click",
+        "post_delay": 3000
     },
     "PCRGachaNormalTab": {
         "recognition": "OCR",
         "expected": "普通",
+        "roi": [
+            800,
+            40,
+            460,
+            120
+        ],
         "action": "Click",
-        "post_delay": 1330
+        "post_delay": 1500
     },
     "PCRGachaStartFree10": {
         "recognition": "TemplateMatch",
         "template": "gacha/free10.png",
         "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "PCRGachaConfirm"
+        ]
+    },
+    "PCRGachaStartFree10OCR": {
+        "recognition": "OCR",
+        "expected": [
+            "免费10连",
+            "免費10連",
+            "免费扭蛋",
+            "免费1次"
+        ],
+        "roi": [
+            700,
+            300,
+            560,
+            320
+        ],
+        "action": "Click",
+        "post_delay": 1000,
         "next": [
             "PCRGachaConfirm"
         ]
@@ -48,43 +100,108 @@
             "gacha/ok.jz.png"
         ],
         "action": "Click",
+        "post_delay": 1500,
         "next": [
-            "PCRGachaConfirmOk3"
+            "PCRGachaConfirmOk3",
+            "PCRGachaConfirmOkOCR"
         ]
     },
     "PCRGachaConfirmOk3": {
         "recognition": "TemplateMatch",
         "template": "gacha/ok3.png",
         "action": "Click",
-        "post_delay": 1510
+        "post_delay": 1500
+    },
+    "PCRGachaConfirmOkOCR": {
+        "recognition": "OCR",
+        "expected": [
+            "OK",
+            "确认",
+            "确定",
+            "关闭"
+        ],
+        "roi": [
+            440,
+            540,
+            400,
+            150
+        ],
+        "action": "Click",
+        "post_delay": 1500
     },
     "PCRGachaAllDone": {
-        "recognition": "FeatureMatch",
-        "template": "gacha/done.png",
-        "green_mask": true,
-        "action": "Key",
-        "key": 111
+        "recognition": "TemplateMatch",
+        "template": [
+            "gacha/done.png",
+            "gacha/done.jz.png"
+        ],
+        "roi": [
+            820,
+            400,
+            280,
+            150
+        ],
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2000
+    },
+    "PCRGachaAllDoneOCR": {
+        "recognition": "OCR",
+        "expected": [
+            "已经完成抽取",
+            "已經完成抽取"
+        ],
+        "roi": [
+            820,
+            400,
+            280,
+            150
+        ],
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2000
     },
     "PCRGachaUpdated": {
         "recognition": "TemplateMatch",
         "template": "gacha/updated.png",
-        "post_delay": 3320,
+        "post_delay": 2000,
         "next": [
             "PCRGachaUpdatedNext"
         ]
     },
     "PCRGachaUpdatedNext": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111,
-        "post_delay": 2810,
+        "action": "Click",
+        "target": [
+            640,
+            492,
+            1,
+            1
+        ],
+        "post_delay": 2000,
         "next": [
             "PCRGachaUpdatedClose"
         ]
     },
     "PCRGachaUpdatedClose": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2000
     }
 }

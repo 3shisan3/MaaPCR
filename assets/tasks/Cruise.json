@@ -101,20 +101,20 @@
         "rate_limit": 10,
         "timeout": 180000,
         "next": [
-            "PCRCruiseCatchFruit",
-            "PCRCruiseBondEffect",
-            "PCRCruiseMileShop",
-            "PCRCruiseMileBought",
-            "PCRCruiseCrossroads",
-            "PCRCruiseDishFull",
-            "PCRCruiseGacha",
-            "PCRCruiseGotReward",
-            "PCRCruiseGotDish",
-            "PCRCruiseGotTreasureTouch",
-            "PCRCruiseGotGachaTreasure",
-            "PCRCruiseGotTicket",
-            "PCRCruiseShortcut",
-            "PCRCruiseRoundReached",
+            "[JumpBack]PCRCruiseCatchFruit",
+            "[JumpBack]PCRCruiseBondEffect",
+            "[JumpBack]PCRCruiseMileShop",
+            "[JumpBack]PCRCruiseMileBought",
+            "[JumpBack]PCRCruiseCrossroads",
+            "[JumpBack]PCRCruiseDishFull",
+            "[JumpBack]PCRCruiseGacha",
+            "[JumpBack]PCRCruiseGotReward",
+            "[JumpBack]PCRCruiseGotDish",
+            "[JumpBack]PCRCruiseGotTreasureTouch",
+            "[JumpBack]PCRCruiseGotGachaTreasure",
+            "[JumpBack]PCRCruiseGotTicket",
+            "[JumpBack]PCRCruiseShortcut",
+            "[JumpBack]PCRCruiseRoundReached",
             "PCRCruiseRoll",
             "PCRCruiseEvent"
         ]
@@ -130,8 +130,14 @@
     },
     "PCRCruiseClaimTicket": {
         "recognition": "DirectHit",
-        "action": "Key",
-        "key": 111
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
+        "post_delay": 2000
     },
     "PCRCruiseGotReward": {
         "recognition": "TemplateMatch",
@@ -779,19 +785,19 @@
         "rate_limit": 10,
         "timeout": 180000,
         "next": [
-            "PCRCruiseCatchFruit",
-            "PCRCruiseBondEffect",
-            "PCRCruiseMileShop",
-            "PCRCruiseCrossroads",
-            "PCRCruiseDishFull",
-            "PCRCruiseGacha",
-            "PCRCruiseGotReward",
-            "PCRCruiseGotDish",
-            "PCRCruiseGotTreasureTouch",
-            "PCRCruiseGotGachaTreasure",
-            "PCRCruiseGotTicket",
-            "PCRCruiseShortcut",
-            "PCRCruiseRoundReached"
+            "[JumpBack]PCRCruiseCatchFruit",
+            "[JumpBack]PCRCruiseBondEffect",
+            "[JumpBack]PCRCruiseMileShop",
+            "[JumpBack]PCRCruiseCrossroads",
+            "[JumpBack]PCRCruiseDishFull",
+            "[JumpBack]PCRCruiseGacha",
+            "[JumpBack]PCRCruiseGotReward",
+            "[JumpBack]PCRCruiseGotDish",
+            "[JumpBack]PCRCruiseGotTreasureTouch",
+            "[JumpBack]PCRCruiseGotGachaTreasure",
+            "[JumpBack]PCRCruiseGotTicket",
+            "[JumpBack]PCRCruiseShortcut",
+            "[JumpBack]PCRCruiseRoundReached"
         ]
     },
     "PCRCruiseDishEatNoWindow": {

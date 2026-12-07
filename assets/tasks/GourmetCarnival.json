@@ -1,0 +1,139 @@
+{
+    "task": [
+        {
+            "name": "GourmetCarnival",
+            "label": "美食嘉年华（领取任务与等级奖励）",
+            "entry": "PCRGourmetCarnivalMain",
+            "group": [
+                "daily"
+            ]
+        }
+    ],
+    "_comment": "===== 美食嘉年华（简中通行证）：主页进入 → 任务页全部收取 → 奖励页全部收取 → 返回主页 =====",
+    "PCRGourmetCarnivalMain": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 1000,
+        "next": [
+            "PCRGourmetEnter"
+        ]
+    },
+    "PCRGourmetEnter": {
+        "recognition": "OCR",
+        "expected": [
+            "美食嘉年华",
+            "美食嘉年華"
+        ],
+        "roi": [
+            640,
+            520,
+            160,
+            110
+        ],
+        "action": "Click",
+        "post_delay": 3000,
+        "timeout": 15000,
+        "next": [
+            "PCRGourmetOpenTaskTab"
+        ]
+    },
+    "PCRGourmetOpenTaskTab": {
+        "recognition": "OCR",
+        "expected": [
+            "任务",
+            "任務"
+        ],
+        "roi": [
+            1090,
+            75,
+            150,
+            80
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 10000,
+        "next": [
+            "PCRGourmetClaimTaskAll",
+            "PCRGourmetOpenRewardTab"
+        ]
+    },
+    "PCRGourmetClaimTaskAll": {
+        "recognition": "OCR",
+        "expected": [
+            "全部收取",
+            "全部領取"
+        ],
+        "roi": [
+            820,
+            530,
+            250,
+            100
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 5000,
+        "next": [
+            "[JumpBack]PCRGourmetClosePopup",
+            "PCRGourmetOpenRewardTab"
+        ]
+    },
+    "PCRGourmetOpenRewardTab": {
+        "recognition": "OCR",
+        "expected": [
+            "奖励",
+            "獎勵"
+        ],
+        "roi": [
+            980,
+            75,
+            150,
+            80
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 10000,
+        "next": [
+            "PCRGourmetClaimRewardAll",
+            "PCRBackToHome"
+        ]
+    },
+    "PCRGourmetClaimRewardAll": {
+        "recognition": "OCR",
+        "expected": [
+            "全部收取",
+            "全部領取"
+        ],
+        "roi": [
+            820,
+            530,
+            250,
+            100
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 5000,
+        "next": [
+            "[JumpBack]PCRGourmetClosePopup",
+            "PCRBackToHome"
+        ]
+    },
+    "PCRGourmetClosePopup": {
+        "recognition": "OCR",
+        "expected": [
+            "关闭",
+            "關閉",
+            "确认",
+            "確認",
+            "OK"
+        ],
+        "roi": [
+            440,
+            450,
+            400,
+            220
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "timeout": 3000
+    }
+}

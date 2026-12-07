@@ -75,6 +75,7 @@
         "tasks/TaskReward.json",
         "tasks/DailyReward.json",
         "tasks/DailyActivity.json",
+        "tasks/GourmetCarnival.json",
         "tasks/Explore.json",
         "tasks/Combat.json",
         "tasks/Dungeon.json",

@@ -41,8 +41,11 @@
             "explore/explore_label.jz.png"
         ],
         "action": "Click",
-        "post_delay": 5000,
-        "timeout": 60000
+        "post_delay": 4000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventStart"
+        ]
     },
     "PCRExploreEventStart": {
         "recognition": "TemplateMatch",
@@ -106,11 +109,11 @@
         "recognition": "DirectHit",
         "action": "DoNothing",
         "next": [
-            "PCRExploreEventDoor",
-            "PCRExploreEventTalk",
-            "PCRExploreEventGetGear",
-            "PCRExploreEventProb",
-            "PCRExploreEventDispatch"
+            "[JumpBack]PCRExploreEventDoor",
+            "[JumpBack]PCRExploreEventTalk",
+            "[JumpBack]PCRExploreEventGetGear",
+            "[JumpBack]PCRExploreEventProb",
+            "PCRExploreEventStart"
         ]
     },
     "PCRExploreEventProb": {
@@ -142,14 +145,40 @@
         "post_delay": 1000,
         "timeout": 60000,
         "next": [
-            "PCRExploreEventDoorGo"
+            "PCRExploreEventDoorGo",
+            "PCRExploreEventDoorGoOCR"
         ]
     },
     "PCRExploreEventDoorGo": {
         "recognition": "TemplateMatch",
-        "template": "exploreEvent/door_go.png",
+        "template": [
+            "exploreEvent/door_go.png",
+            "exploreEvent/door_go.jz.png"
+        ],
         "action": "Click",
-        "post_delay": 6000,
+        "post_delay": 4000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventDoorGo2"
+        ]
+    },
+    "PCRExploreEventDoorGoOCR": {
+        "recognition": "OCR",
+        "expected": [
+            "前进",
+            "前進",
+            "确定",
+            "确认",
+            "OK"
+        ],
+        "roi": [
+            150,
+            300,
+            980,
+            260
+        ],
+        "action": "Click",
+        "post_delay": 4000,
         "timeout": 60000,
         "next": [
             "PCRExploreEventDoorGo2"
@@ -173,9 +202,11 @@
         "recognition": "DirectHit",
         "action": "DoNothing",
         "next": [
-            "PCRExploreEventDoorFail",
-            "PCRExploreEventDoorGain",
-            "PCRExploreEventDoor",
+            "[JumpBack]PCRExploreEventDoorFail",
+            "[JumpBack]PCRExploreEventDoorFailOCR",
+            "[JumpBack]PCRExploreEventDoorGain",
+            "[JumpBack]PCRExploreEventDoorGainOCR",
+            "[JumpBack]PCRExploreEventDoor",
             "PCRExploreEventDoorEnd",
             "PCRExploreEventDoorLoop"
         ]
@@ -192,13 +223,70 @@
         "recognition": "TemplateMatch",
         "template": "exploreEvent/door_gain.png",
         "action": "Click",
+        "post_delay": 1500,
+        "timeout": 60000
+    },
+    "PCRExploreEventDoorGainOCR": {
+        "recognition": "OCR",
+        "expected": [
+            "获得",
+            "獲得",
+            "成功",
+            "确认",
+            "OK"
+        ],
+        "roi": [
+            360,
+            240,
+            560,
+            360
+        ],
+        "action": "Click",
+        "post_delay": 1500,
         "timeout": 60000
     },
     "PCRExploreEventDoorFail": {
         "recognition": "TemplateMatch",
         "template": [
             "exploreEvent/door_fail.png",
-            "exploreEvent/end.png"
+            "exploreEvent/end.png",
+            "exploreEvent/end.jz.png"
+        ],
+        "action": "Click",
+        "target": [
+            640,
+            360,
+            1,
+            1
+        ],
+        "post_delay": 2000,
+        "timeout": 60000,
+        "next": [
+            "PCRExploreEventDoorFail2"
+        ]
+    },
+    "PCRExploreEventDoorFailOCR": {
+        "recognition": "OCR",
+        "expected": [
+            "探索结束",
+            "探索結束",
+            "失败",
+            "失敗",
+            "结束",
+            "結束"
+        ],
+        "roi": [
+            300,
+            80,
+            680,
+            420
+        ],
+        "action": "Click",
+        "target": [
+            640,
+            360,
+            1,
+            1
         ],
         "post_delay": 2000,
         "timeout": 60000,
@@ -240,7 +328,7 @@
         "timeout": 60000,
         "next": [
             "PCRExploreEventGetGear",
-            "PCRExploreEventTalkClick"
+            "[JumpBack]PCRExploreEventTalkClick"
         ]
     },
     "PCRExploreEventTalkClick": {

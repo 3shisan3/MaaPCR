@@ -414,10 +414,10 @@ MAAFW_INSTALL          ← 兼容旧变量名
 - **C++ Agent**（零警告 MSVC `/utf-8` 构建）：
   - 通用回调：`Log`、`SubTask`、`PipelineOverride`、`Expression`（支持 `{NodeName}` / `{NodeName.max}` OCR 数值解析与 `&&`/`||`/`+`/`-` 表达式）；
   - PCR 业务回调：`PCRLogin`（支持 `config/accounts/<id>.json` 覆写包名）、`PCRDailyReward`、`PCRSweep`（接入体力 OCR 阈值门禁）、`PCRShopBuy`、`PCRBattleReplay`（基于游戏倒计时的战斗轴回放与 dry-run 校验）；
-- **任务与资源**：47 个任务入口、28 份 task JSON、699 个 pipeline 节点、424+ 张多服模板（繁中 / 简中 `.jz.png` / 日服 `.jp.png`）、内置 `ppocr_v5/zh_cn` OCR 模型；
-- **打包与自检**：`build_and_install.py` 自动将 `assets/tasks/` 拆分为纯净 PI import 片段与 `resource/pipeline/` 运行时管道，同步产出 `install/`、`install-mxu/MaaPCR.exe`、`install-cli/`；`verify_pipeline.py` 校验节点引用、图片、interface option、OCR 模型及 MaaFramework v5 坐标规范；
-- **CLI 真机调试器**：`tools/run_task.py` 自动通过 `MaaToolkit` 发现 MuMu（启用 `EmulatorExtras` 多屏直采），支持单任务运行、实时截屏、OCR 与节点分数探测；
-- **已真机跑通任务**：`StartGame`（含更新下载弹窗与通知公告关闭）、`DailySchedule`、`DailyGift`、`TaskReward`、`ExploreDaily`、`AlchemyDaily`、`GuildHouseReward`、`ShopBuy`、`Arena`、`BattleReplayDryRun`、`PCRStaminaEnough`。
+- **任务与资源**：48 个任务入口（新增 `GourmetCarnival` 美食嘉年华）、29 份 task JSON、716 个 pipeline 节点、432+ 张多服模板（繁中 / 简中 `.jz.png` / 日服 `.jp.png`）、内置 `ppocr_v5/zh_cn` OCR 模型；
+- **打包与自检**：`build_and_install.py` 自动将 `assets/tasks/` 拆分为纯净 PI import 片段与 `resource/pipeline/` 运行时管道，同步产出 `install/`、`install-mxu/MaaPCR.exe`、`install-cli/`；`verify_pipeline.py` 校验节点引用、`[JumpBack]`、图片与 `.jz.png` 绑定、interface option、OCR 模型及 MaaFramework v5 坐标规范；
+- **CLI 真机调试器**：`tools/run_task.py` 与 `tools/smoke_probe.py` 自动通过 `MaaToolkit` 发现 MuMu（启用 `EmulatorExtras` 多屏直采），支持单任务运行、全界面扫描、实时截屏、OCR 与节点分数探测；
+- **已真机跑通任务**：`StartGame`（含更新下载弹窗与通知公告关闭）、`DailySchedule`、`DailyGift`、`TaskReward`、`ExploreDaily`、`AlchemyDaily`、`GuildHouseReward`、`ShopBuy`、`Arena`、`PrincessArena`、`FreeGacha`、`BattleReplayDryRun`、`PCRStaminaEnough`。
 
 **下一步（详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)）**：深度实测剩余活动/巡游/主线扫荡/公主竞技场/公会战模块，继续补全简中素材与缺失玩法。
 

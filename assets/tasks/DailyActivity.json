@@ -42,7 +42,8 @@
         "recognition": "TemplateMatch",
         "template": [
             "activity/activity.png",
-            "activity/rerun.png"
+            "activity/rerun.png",
+            "activity/activity.jz.png"
         ],
         "action": "Click",
         "post_delay": 1000,

@@ -48,15 +48,21 @@
         ]
     },
     "PCRTemplePick": {
-        "recognition": "DirectHit",
-        "action": "Click",
-        "target": [
-            1096,
-            453,
-            1,
-            1
+        "recognition": "OCR",
+        "expected": [
+            "神殿调查",
+            "神殿調查",
+            "神殿"
         ],
-        "post_delay": 2990,
+        "roi": [
+            930,
+            260,
+            310,
+            200
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "timeout": 10000,
         "next": [
             "PCRRelicPickSubStage"
         ]

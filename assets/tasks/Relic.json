@@ -49,15 +49,21 @@
         ]
     },
     "PCRRelicSelect": {
-        "recognition": "DirectHit",
-        "action": "Click",
-        "target": [
-            787,
-            453,
-            1,
-            1
+        "recognition": "OCR",
+        "expected": [
+            "圣迹调查",
+            "聖跡調查",
+            "圣迹"
         ],
-        "post_delay": 2990,
+        "roi": [
+            640,
+            260,
+            300,
+            200
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "timeout": 10000,
         "next": [
             "PCRRelicPickSubStage"
         ]
@@ -231,8 +237,13 @@
             "relic/leave_btn.jz.png"
         ],
         "threshold": 0.6,
-        "action": "Key",
-        "key": 111,
+        "action": "Click",
+        "target": [
+            92,
+            680,
+            1,
+            1
+        ],
         "post_delay": 2310,
         "timeout": 60000,
         "next": [

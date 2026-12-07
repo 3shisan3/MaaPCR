@@ -1,18 +1,30 @@
 # MaaPCR 开发路线图
 
-## 当前状态（2026-12 MuMu 简中服真机联调通过）
+## 当前状态（2026-12 MuMu 简中服多轮真机联调通过）
 
-**Rino 上游 47 份 pipeline 全部迁移到 MaaPCR 架构，并已在 MuMu 15.0（简中 B 服 `com.bilibili.priconne`）完成真机实测与多轮修复**：47 个任务入口、28 份 task JSON、27 个功能域、424 张 PNG 模板、699 个 pipeline 节点、完整 `ppocr_v5/zh_cn` OCR 模型。
-同步与自检工具：`tools/diff_against_rino.py`、`tools/verify_pipeline.py`、`tools/run_task.py`（零依赖 CLI 真机运行与节点探针）。
+**Rino 上游 47 份 pipeline 全部迁移到 MaaPCR 架构，并已在 MuMu 15.0（简中 B 服 `com.bilibili.priconne`）完成多轮真机实测与架构完善**：48 个任务入口、29 份 task JSON、28 个功能域、432 张 PNG 模板、716 个 pipeline 节点、完整 `ppocr_v5/zh_cn` OCR 模型。
+同步与自检工具：`tools/diff_against_rino.py`、`tools/verify_pipeline.py`、`tools/run_task.py`（零依赖 CLI 真机运行与节点探针）、`tools/smoke_probe.py`（全界面一键探测与多任务回归）。
 
 ### 本轮真机联调已解决的关键问题
 
 - **打包与资源加载**：`tools/build_and_install.py` 自动将 `assets/tasks/**/*.json` 拆分为纯净 PI import 片段（`tasks/`）与运行时 pipeline（`resource/pipeline/tasks_*.json`），去除 `interface.json` 与 `tasks/*.json` 的 47 处重复任务定义，补齐 `活动剧情位置` option、`ppocr_v5/zh_cn` OCR 模型与 `logo.png`，并更新 `install-mxu/` 到 `MaaFramework v5.12.2`。
-- **MaaFramework v5 零宽高坐标全量修复**：将全仓库 24 份 JSON 中 259 处 `[x, y, 0, 0]` 坐标修正为 `[x, y, 1, 1]`（避免 v5 `normalize_rect` 扩展到右下角随机点击），并在 `verify_pipeline.py` 加入回归门禁。
-- **简中 B 服启动、更新与日常实测通过**：
+- **MaaFramework v5 零宽高坐标 & `[JumpBack]` 状态机全量修复**：
+  - 将全仓库 24 份 JSON 中 259 处 `[x, y, 0, 0]` 坐标修正为 `[x, y, 1, 1]`（避免 v5 `normalize_rect` 扩展到右下角随机点击）；
+  - 恢复迁移时遗失的 `[JumpBack]` 状态机循环前缀（覆盖 `Gacha`、`Story`、`ExploreEvent`、`Cruise`、`ActivityAdvanced`），并在 `verify_pipeline.py` 加入坐标规范、`[JumpBack]` 引用、缺失 `.jz.png` 与 OCR 模型门禁。
+- **简中 B 服启动、更新、日常与 2026 新 UI 适配**：
   - `StartGame`：修正包名为 `com.bilibili.priconne/com.bilibili.permission.PermissionActivity`，新增数据更新弹窗 OCR+模板双重确认下载，补充 `startup/announce_close.jz.png`（通知标题），支持主页快速通过；
-  - `DailySchedule` / `DailyGift` / `TaskReward` / `ExploreDaily` / `AlchemyDaily` / `GuildHouseReward` / `ShopBuy` / `Arena` 全部完成真机跑通，实机裁切补充 `announce_close.jz.png`、`gained.jz.png`、`depart_confirm.jz.png`、`gift_limit.jz.png`、`house_claim_all.jz.png`、`house_random.jz.png`，更新 `shop_normal.jz.png`，修复多处 `Key: 111` 无法返回主页、竞技场跳过后直达「下一步」与缺失 `next` 的断点。
+  - 已真机跑通：`StartGame`、`DailySchedule`、`DailyGift`、`TaskReward`、`ExploreDaily`、`AlchemyDaily`、`GuildHouseReward`、`ShopBuy`、`Arena`、`PrincessArena`、`FreeGacha`、`BattleReplayDryRun`、`PCRStaminaEnough`；
+  - 适配 2026 简中「特别关卡」二级布局（修正 `Relic` 圣迹调查、`Temple` 神殿调查、`DungeonSweep` 露娜之塔入口与坐标），新增简中 `GourmetCarnival`（美食嘉年华任务+等级奖励领取）；
+  - 实机裁切补充 14 张简中 `.jz.png` 模板（`announce_close` / `gained` / `depart_confirm` / `gift_limit` / `house_claim_all` / `house_random` / `done` / `adventure_entry`×2 / `activity` / `all_enhance` / `enhance_all` / `door_go` / `end` / `tower`，并更新 `shop_normal.jz.png`）。
 - **C++ Agent 升级**：`Expression` 支持 `{NodeName}` / `{NodeName.max}` OCR 数值解析与 `&&`/`||`/`+`/`-` 表达式求值（真机实测 `{PCRStaminaOCR} >= 12` 识别 `960/419` 命中）；`PCRSweep` 接入体力 OCR 阈值门禁；`PCRLogin` 支持读取 `config/accounts/<id>.json` 覆写包名；CMake 补齐 MSVC `/utf-8` 消除编译警告。
+
+### 2026 简中服尚待补充的新玩法（实机探测清单）
+
+在 MuMu 实机界面中探测到以下尚未完全覆盖的 2026 简中服玩法，后续可按需求逐项补充：
+
+- **深域关卡（红焰/苍波/翠岚/珀天/紫冥深域）**：右上角有每日「扫荡」入口及 5 属性 10/10 挑战次数；
+- **追忆的战场**、**深渊讨伐战**、**黎明界迷宫**（均位于冒险页）；
+- **公主骑士强化 4 标签页**（`属性等级` / `属性技能` / `大师技能` / `职能精通`）。
 
 ### Daily / 日常入口
 
