@@ -1,5 +1,10 @@
 # MaaPCR
 
+> **⚠️ 免责声明**
+> 本项目为第三方开源工具，**与《公主连结 Re:Dive》游戏官方无关**，未获官方授权或认可。
+> 游戏自动化操作可能违反游戏用户协议，使用本项目所产生的一切后果（包括但不限于账号风险）由使用者自行承担。
+> 请在自行确认符合游戏规则的前提下使用。
+
 MaaPCR 是一个面向《公主连结 Re:Dive》的 MaaFramework 自动化项目。当前架构：
 
 ```text
@@ -433,3 +438,7 @@ MAAFW_INSTALL          ← 兼容旧变量名
 - [`docs/BATTLE_REPLAY.md`](docs/BATTLE_REPLAY.md) — 战斗轴复现（手操回放 + 录制）；
 - [`docs/LOCALE_ASSETS.md`](docs/LOCALE_ASSETS.md) — 多语言资源（简中 / 繁中 / 日服）；
 - [`docs/GO_CONSIDERATION.md`](docs/GO_CONSIDERATION.md) — 为什么当前不使用 Go。
+
+---
+
+如果这个项目帮到你，欢迎赞赏支持：https://sszc.space/support/
