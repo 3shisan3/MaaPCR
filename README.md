@@ -250,7 +250,15 @@ python tools\run_task.py --task StartGame                # 启动游戏并进入
 python tools\run_task.py --ocr --probe PCRHomeGuard      # 实时截屏 OCR 与节点探针
 ```
 
-- **用 MaaPiCli**：把 `install\` 内容和 MaaPiCli 一起使用（`install-cli/` 目前是预留目录）。
+- **用 MaaPiCli（命令行，自带于 `install-cli/`）**：
+
+  ```powershell
+  cd install-cli
+  .\MaaPiCli.exe          # 交互模式，首次使用会引导选控制器 / 设备 / 任务
+  .\MaaPiCli.exe -d       # 直接运行已保存的配置（config\maa_pi_config.json）
+  ```
+
+  详见 [`docs/GUI.md`](docs/GUI.md) 第 5 节。
 
 **冒烟测试**：客户端里选一个 CN 官服的 ADB 模拟器（1280×720 DPI 240），
 勾选 `完整日常 (DailyFull)` 任务，跑一次。C++ Agent 会在控制台打印：
@@ -263,7 +271,7 @@ MaaPCR cpp-agent starting, identifier=...
 [MaaPCR][PCRSweep] node=... param=...
 ```
 
-看到这四条日志 → 架构链路已跑通，接下来就是按 [`docs/ROADMAP.md`](docs/ROADMAP.md)
+看到这几条日志 → 架构链路已跑通，接下来就是按 [`docs/ROADMAP.md`](docs/ROADMAP.md)
 填 Pipeline 和 C++ 回调实体逻辑。
 
 ---

@@ -169,7 +169,31 @@ def update_interface_for_build(dst: Path, version: str, title: str | None = None
         data["title"] = title
     if mirrorchyan_rid:
         data["mirrorchyan_rid"] = mirrorchyan_rid
+    normalize_agent_exec(data)
     interface_path.write_text(json.dumps(data, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
+
+
+def normalize_agent_exec(data: dict) -> None:
+    """给 agent child_exec 补上平台可执行文件后缀。
+
+    PI 协议只要求 child_exec 是可执行文件路径，MaaPiCli 用 boost::process 启动它，
+    Windows 下不会自动补 `.exe`，缺后缀会让子进程启动失败。
+    """
+    ext = ".exe" if os.name == "nt" else ""
+    if not ext:
+        return
+
+    agents = data.get("agent")
+    if isinstance(agents, dict):
+        agents = [agents]
+    if not isinstance(agents, list):
+        return
+
+    for agent in agents:
+        if isinstance(agent, dict) and agent.get("child_exec"):
+            exec_path = str(agent["child_exec"])
+            if not exec_path.lower().endswith(ext):
+                agent["child_exec"] = exec_path + ext
 
 
 def detect_deps_maafw() -> Path | None:
@@ -179,21 +203,30 @@ def detect_deps_maafw() -> Path | None:
     return None
 
 
-def install_maafw_to(dst: Path, maafw_install: Path) -> None:
+def copy_maafw_bin(dst: Path, maafw_install: Path, flatten: bool = False) -> None:
     bin_dir = maafw_install / "bin"
     share_agent = maafw_install / "share" / "MaaAgentBinary"
     if not bin_dir.exists():
         raise FileNotFoundError(f"MaaFramework bin directory not found: {bin_dir}")
-    maafw_dir = dst / "maafw"
-    maafw_dir.mkdir(parents=True, exist_ok=True)
+
+    target_dir = dst if flatten else dst / "maafw"
+    target_dir.mkdir(parents=True, exist_ok=True)
+
     for item in bin_dir.iterdir():
-        target = maafw_dir / item.name
+        # msvc-debug 只放调试版 DLL，Release 运行不需要
+        if flatten and item.name == "msvc-debug":
+            continue
+        target = target_dir / item.name
         if item.is_dir():
             copytree(item, target)
         else:
             shutil.copy2(item, target)
     if share_agent.exists():
-        copytree(share_agent, maafw_dir / "MaaAgentBinary")
+        copytree(share_agent, target_dir / "MaaAgentBinary")
+
+
+def install_maafw_to(dst: Path, maafw_install: Path) -> None:
+    copy_maafw_bin(dst, maafw_install)
 
 
 def detect_deps_mxu() -> Path | None:
@@ -377,7 +410,9 @@ def install_cli(cpp_agent: Path, maafw_install: Path, version: str) -> None:
     (INSTALL_CLI / "agent").mkdir()
     copy_common_project_files(INSTALL_CLI)
     shutil.copy2(cpp_agent, INSTALL_CLI / "agent" / cpp_agent.name)
-    install_maafw_to(INSTALL_CLI, maafw_install)
+    # MaaPiCli 以 MaaUtils.dll 所在目录作为项目根，因此运行时事实上要平铺在
+    # install-cli/ 根目录，与 interface.json 同级，而不是放到 maafw/ 子目录。
+    copy_maafw_bin(INSTALL_CLI, maafw_install, flatten=True)
     update_interface_for_build(INSTALL_CLI, version, title=f"MaaPCR {version} CLI")
 
 

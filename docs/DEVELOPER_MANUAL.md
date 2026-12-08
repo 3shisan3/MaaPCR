@@ -454,6 +454,10 @@ LNK1104: cannot open input file MaaAgentServer.lib
 
 MaaFramework 会自动把 socket identifier 追加传给 Agent，因此 C++ Agent 中通过 `argv[1]` 获取。
 
+> `child_exec` 必须能被操作系统直接解析：Windows 上 `build_and_install.py` 会自动补
+> `.exe` 后缀（见 `normalize_agent_exec`）。MaaPiCli 用 `boost::process` 启动子进程，
+> 不会自动补后缀，缺 `.exe` 会导致子进程启动失败。
+
 资源配置：
 
 ```json
@@ -471,6 +475,11 @@ MaaFramework 会自动把 socket identifier 追加传给 Agent，因此 C++ Agen
     }
 ]
 ```
+
+> `assets/tasks/*.json` 是 PI 片段（`task` 定义 + `_comment_*` 注释）与 pipeline 节点的
+> 混合体。MaaFramework 只从 resource 包的 `pipeline/` 目录加载节点，所以
+> `build_and_install.py` 会把 tasks 拆分为纯净 PI 片段（`<install>/tasks/`）与 pipeline 节点
+> （`<install>/resource/pipeline/tasks_*.json`，见 `sync_tasks_and_pipelines`）。
 
 当前任务 import：
 

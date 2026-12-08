@@ -40,6 +40,7 @@
         ],
         "action": "Click",
         "timeout": 120000,
+        "rate_limit": 1000,
         "post_delay": 3000,
         "next": [
             "PCRLoginDispatch"
@@ -59,6 +60,7 @@
             "PCRDownloadResourcesOCR",
             "PCRHandleDisconnect",
             "PCRTouchToStart",
+            "PCRClanBattleLastDay",
             "PCRFallbackDismissDialog"
         ]
     },

@@ -121,14 +121,16 @@ python tools\build_and_install.py --maafw-install build\maafw-install --build-mx
 python tools\build_and_install.py --maafw-install build\maafw-install --download-mxu
 ```
 
-## 5. `install-cli/`：CLI 预留目录
+## 5. `install-cli/`：可直接运行的 CLI 目录
 
-`install-cli/` 当前生成 MaaPiCli 风格项目目录：
+`install-cli/` 生成 MaaPiCli 风格项目目录：
 
 ```text
 install-cli/
+├── MaaPiCli.exe        # 双击或在命令行运行
 ├── interface.json
-├── maafw/
+├── MaaFramework.dll    # 运行时 DLL 与 interface.json 同级
+├── MaaAgentBinary/
 ├── agent/cpp-agent.exe
 ├── resource/
 ├── tasks/
@@ -136,7 +138,17 @@ install-cli/
 └── python-tools/
 ```
 
-目前它还没有复制或封装独立的 CLI 启动器。后续可以接入 MaaPiCli release，形成可直接命令行运行的包。
+> MaaPiCli 以 `MaaUtils.dll` 所在目录作为项目根（`library_dir`），所以运行时文件
+> 必须和 `interface.json` 放在同一层。这正是 `install-cli/` 与 `install/` 的
+> 区别：后者把运行时放进 `maafw/` 子目录，供 MXU 这类自带 runtime 的客户端加载。
+
+运行方式：
+
+```powershell
+cd install-cli
+.\MaaPiCli.exe          # 交互模式，首次使用会引导选控制器 / 设备 / 任务
+.\MaaPiCli.exe -d       # 直接运行已保存的配置（config/maa_pi_config.json）
+```
 
 ## 6. 当前推荐使用方式
 
