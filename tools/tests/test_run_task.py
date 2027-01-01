@@ -111,4 +111,69 @@ class RuntimeTests(unittest.TestCase):
         session.address = "b"
         session._prepare_device(0)
         self.assertEqual(json.loads(session.config_json)["extras"]["mumu"],
-                         {"enable": True, "index": 4, "display_id": 0})
+                         {"enable": True, "index": 4, "display_id": 0,
+                          "app_package": "com.bilibili.priconne"})
+
+    def test_discovered_app_package(self):
+        session = cli.MaaSession(self.root, "adb", "a", self.root)
+        self.addCleanup(session.close)
+        mumu = {"enable": True, "app_cloned_index": 3}
+        for extras in ({"mumu": mumu}, {"mumu": dict(mumu, app_package="custom.app")},
+                       {"mumu": {"enable": False}}, {"other": {"enable": True}}):
+            with self.subTest(extras=extras):
+                session.config_json = None
+                cfg = json.dumps({"extras": extras})
+                with patch.object(session, "_discover_device", return_value=("mock", "adb", "a", cfg)):
+                    session._prepare_device()
+                if extras.get("mumu") == mumu:
+                    extras = {"mumu": dict(mumu, app_package="com.bilibili.priconne")}
+                self.assertEqual(json.loads(session.config_json), {"extras": extras})
+
+    def test_discovered_app_package_preserves_invalid_or_non_object(self):
+        session = cli.MaaSession(self.root, "adb", "a", self.root)
+        self.addCleanup(session.close)
+        raw_cases = [
+            "{",
+            "null",
+            "[]",
+            '"text"',
+            "1",
+            json.dumps({"extras": None}),
+            json.dumps({"extras": []}),
+            json.dumps({"extras": "x"}),
+            json.dumps({"extras": {"mumu": None}}),
+            json.dumps({"extras": {"mumu": []}}),
+            json.dumps({"extras": {"mumu": "x"}}),
+            '{"extras": {"mumu": {"enable": 1}}}',
+            '{"extras": {"mumu": {"enable": "true"}}}',
+            '{"extras": {"mumu": {"enable": true, "app_package": null}}}',
+            '{"extras": {"mumu": {"enable": true, "app_package": "custom"}}}',
+        ]
+        for raw in raw_cases:
+            with self.subTest(raw=raw):
+                session.config_json = None
+                with patch.object(session, "_discover_device", return_value=("mock", "adb", "a", raw)):
+                    session._prepare_device()
+                self.assertEqual(session.config_json, raw)
+
+    def test_discovered_app_package_strict_enable(self):
+        session = cli.MaaSession(self.root, "adb", "a", self.root)
+        self.addCleanup(session.close)
+        raw = '{"extras": {"mumu": {"enable": true, "index": 0}}}'
+        session.config_json = None
+        with patch.object(session, "_discover_device", return_value=("mock", "adb", "a", raw)):
+            session._prepare_device()
+        self.assertEqual(json.loads(session.config_json),
+                         {"extras": {"mumu": {"enable": True, "index": 0,
+                                              "app_package": "com.bilibili.priconne"}}})
+
+    def test_display_id_requires_strict_enable(self):
+        session = cli.MaaSession(self.root, "adb", "a", self.root)
+        self.addCleanup(session.close)
+        for raw in ("{", "null", '{"extras": {"mumu": {"enable": 1}}}',
+                    '{"extras": {"mumu": {"enable": "true"}}}',
+                    '{"extras": {"mumu": null}}'):
+            with self.subTest(raw=raw):
+                session.config_json = raw
+                with self.assertRaisesRegex(ValueError, "--display-id"):
+                    session._prepare_device(0)

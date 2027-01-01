@@ -170,6 +170,19 @@ class MaaSession:
                 self.address = self.address or d_addr
                 if self.config_json is None:
                     self.config_json = d_cfg
+                    try:
+                        cfg = json.loads(d_cfg)
+                    except (ValueError, TypeError):
+                        cfg = None
+                    extras = cfg.get("extras") if isinstance(cfg, dict) else None
+                    mumu = extras.get("mumu") if isinstance(extras, dict) else None
+                    if (
+                        isinstance(mumu, dict)
+                        and mumu.get("enable") is True
+                        and "app_package" not in mumu
+                    ):
+                        mumu["app_package"] = "com.bilibili.priconne"
+                        self.config_json = json.dumps(cfg)
                 print(f"[MaaPCR] MaaToolkit 发现设备: {d_name} ({self.address})")
         if not self.adb_path:
             self.adb_path = find_adb(None)
@@ -178,9 +191,13 @@ class MaaSession:
         if self.config_json is None:
             self.config_json = "{}"
         if display_id is not None:
-            cfg = json.loads(self.config_json)
-            mumu = cfg.get("extras", {}).get("mumu", {})
-            if not mumu.get("enable"):
+            try:
+                cfg = json.loads(self.config_json)
+            except (ValueError, TypeError):
+                cfg = None
+            extras = cfg.get("extras") if isinstance(cfg, dict) else None
+            mumu = extras.get("mumu") if isinstance(extras, dict) else None
+            if not (isinstance(mumu, dict) and mumu.get("enable") is True):
                 raise ValueError("--display-id 需要匹配的 MuMu 设备配置")
             mumu["display_id"] = display_id
             self.config_json = json.dumps(cfg)

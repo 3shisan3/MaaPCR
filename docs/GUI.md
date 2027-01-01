@@ -138,6 +138,21 @@ python tools/run_task.py --install dist/MaaPCR-win-x86_64-v0.1.0-local-debug-MXU
 它不会降低已有进程权限，也不修改 Windows 安全设置。从管理员终端启动仍可能继承管理员权限。
 调试包仅供本机验证，不作为正式版分发。
 
+### 4.5 MuMu 多屏排查
+
+- **预览仍是模拟器桌面**：不要启动任务，先在模拟器内打开游戏进入目标画面，再连接或刷新设备并核对实时截图。首次确认画面时只用 `Startup.json` 中的“主页识别检查（不点击）”，不要用会启动游戏的 `StartGame` 代替人工确认。
+- **普通上游 MXU 不保证包含 MuMu 多屏适配**。需要 MaaPCR 专用构建时，先运行 `python tools/build_mxu_mumu.py`（可加 `--debug`），再用产物通过 `--mxu-install` 打包：
+
+```powershell
+$mxu = python tools/build_mxu_mumu.py --standard-user | Select-Object -Last 1
+if ($LASTEXITCODE -ne 0 -or !$mxu -or !(Test-Path -LiteralPath $mxu -PathType Leaf)) { throw "MXU build failed" }
+python tools/build_and_install.py --portable --version v0.1.0-mumu --maafw-install build/maafw-install --mxu-install "$mxu"
+```
+
+- **CLI 自动发现设备**：`tools/run_task.py` 发现启用 `extras.mumu` 的设备配置时，若缺少 `app_package` 会补 `com.bilibili.priconne`；`--display-id` 会透传，但当前 MaaFramework 5.12.2 的 MuMu 后端会忽略该字段，因此 `display_id` 无效。
+
+`--standard-user` 用独立源码副本构建 Release 客户端，不主动请求提升权限，适用于 ADB。它不改变系统、已有进程或第三方子模块。显式指定的游戏包名和克隆序号不覆盖。若游戏还没启动或当前是登录奖励页，主页检查失败不代表连接异常。
+
 ## 5. `install-cli/`：可直接运行的 CLI 目录
 
 `install-cli/` 生成 MaaPiCli 项目目录：
