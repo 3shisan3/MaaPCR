@@ -11,6 +11,13 @@ def load(name):
 
 
 class FirstRunTests(unittest.TestCase):
+    def test_new_profile_only_selects_check_home(self):
+        interface = load("../interface.json")
+        tasks = list(interface.get("task", []))
+        for fragment in interface["import"]:
+            tasks.extend(load("../" + fragment).get("task", []))
+        self.assertEqual([task["name"] for task in tasks if task.get("default_check")], ["CheckHome"])
+
     def test_check_home_only_recognizes(self):
         startup = load("Startup.json")
         task = next(t for t in startup["task"] if t["name"] == "CheckHome")
