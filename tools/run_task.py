@@ -82,19 +82,44 @@ def find_adb(explicit: str | None) -> str:
     raise FileNotFoundError("未找到 adb.exe，请通过 --adb 指定路径")
 
 
+def load_agent_exe(install_dir: Path) -> Path:
+    root = install_dir.resolve()
+    agents = json.loads((root / "interface.json").read_text(encoding="utf-8-sig")).get("agent")
+    if not isinstance(agents, list) or len(agents) != 1 or not isinstance(agents[0], dict):
+        raise ValueError("MaaPCR 要求 agent 数组仅包含一个对象")
+    agent = agents[0]
+    if agent.get("child_args", []) != [] or agent.keys() - {"child_exec", "child_args"}:
+        raise ValueError("不支持额外的 agent 参数，child_args 必须为空数组或省略")
+    child = agent.get("child_exec")
+    if child not in ("agent/cpp-agent.exe", "maafw/cpp-agent.exe"):
+        raise ValueError(f"不支持的 agent.child_exec: {child!r}")
+    exe = root / child
+    if exe.resolve() != exe:
+        raise ValueError(f"agent.child_exec 指向非预期路径: {exe}")
+    if not exe.is_file():
+        raise FileNotFoundError(f"缺少 agent.child_exec 文件: {exe}")
+    return exe
+
+
 def load_interface_tasks(install_dir: Path) -> dict[str, dict]:
     iface_path = install_dir / "interface.json"
     data = json.loads(iface_path.read_text(encoding="utf-8-sig"))
     tasks: dict[str, dict] = {}
-    for t in data.get("task", []):
-        tasks[t["name"]] = t
+
+    def add_tasks(fragment: dict) -> None:
+        for task in fragment.get("task", []):
+            name = task["name"]
+            if name in tasks:
+                raise ValueError(f"任务名重复: {name}")
+            tasks[name] = task
+
+    add_tasks(data)
     for imp in data.get("import", []):
         p = install_dir / imp
         if not p.is_file():
             raise FileNotFoundError(f"缺少任务文件: {p}")
         sub = json.loads(p.read_text(encoding="utf-8-sig"))
-        for t in sub.get("task", []):
-            tasks[t["name"]] = t
+        add_tasks(sub)
     return tasks
 
 
@@ -359,6 +384,7 @@ class MaaSession:
             self.fw.MaaStringListBufferDestroy(node_list)
 
         if with_agent:
+            agent_exe = load_agent_exe(self.install_dir)
             ident = f"maapcr-{uuid.uuid4().hex[:8]}"
             ident_buf = self.fw.MaaStringBufferCreate()
             try:
@@ -372,11 +398,8 @@ class MaaSession:
             if not self.ac.MaaAgentClientBindResource(self.client, self.res):
                 raise RuntimeError("代理绑定资源失败")
 
-            agent_exe = self.install_dir / "maafw" / "cpp-agent.exe"
             env = None
-            if not agent_exe.is_file():
-                # 兼容旧包及平铺 CLI；新 MXU 包必须能在原始环境下启动。
-                agent_exe = self.install_dir / "agent" / "cpp-agent.exe"
+            if agent_exe.parent.name == "agent":
                 env = dict(os.environ, PATH=str(self.maafw_dir) + os.pathsep + os.environ.get("PATH", ""))
             self.agent_proc = subprocess.Popen(
                 [str(agent_exe), ident],

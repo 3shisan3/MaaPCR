@@ -21,6 +21,9 @@ python tools/run_task.py --install dist/MaaPCR-win-x86_64-v0.1.0-rc.2-MXU --chec
 python -B -m unittest discover -s tools/tests
 ```
 
+`--check` 验证任务入口、当前包的 Agent 启动配置和实际握手；`--no-agent` 只验证资源与入口。
+这两种检查都不会打开 MXU 或连接设备。若清单指向的 Agent 缺失，请重新解压到空目录，不要从不同版本的包里拼接文件。
+
 `dist/` 下生成独立目录和同名 ZIP，不重建 `install*`，同名产物已存在时换版本号。
 仅打包示例配置和架构，不从旧目录迁移账号。以干净源码打包，勿把运行过的目录重新压缩发给别人。
 普通构建（不带 `--portable`）会清空对应安装目录，重建前请另存个人配置。
