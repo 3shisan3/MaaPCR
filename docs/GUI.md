@@ -122,6 +122,22 @@ python tools\build_and_install.py --maafw-install build\maafw-install --build-mx
 python tools\build_and_install.py --maafw-install build\maafw-install --download-mxu
 ```
 
+### 4.4 用普通权限调试 Windows ADB 连接
+
+项目固定的 MXU Windows 正式版会主动请求管理员权限；若窗口权限高于桌面工具，可能只能查看界面。
+需要本机联调时，可在**普通用户终端**中单独构建调试客户端，Agent 和框架仍使用 Release。
+请先准备上述工具链、已初始化的 MXU 子模块和运行库。首次构建可能下载 pnpm 和 Cargo 依赖。
+
+```powershell
+python tools/build_and_install.py --portable --debug-mxu --version v0.1.0-local-debug --maafw-install build/maafw-install
+python tools/run_task.py --install dist/MaaPCR-win-x86_64-v0.1.0-local-debug-MXU --check
+```
+
+打开新目录中的 `MaaPCR.exe`，选择 Android 模拟器，只启动“主页识别检查”。
+此模式不复用旧客户端、不下载 MXU 正式版，缺少工具或调试产物时停止。
+它不会降低已有进程权限，也不修改 Windows 安全设置。从管理员终端启动仍可能继承管理员权限。
+调试包仅供本机验证，不作为正式版分发。
+
 ## 5. `install-cli/`：可直接运行的 CLI 目录
 
 `install-cli/` 生成 MaaPiCli 项目目录：

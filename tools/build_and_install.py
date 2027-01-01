@@ -349,9 +349,18 @@ def build_mxu_from_source(config: str) -> Path | None:
         return None
     if not mxu_source_toolchain_available():
         return None
+    if config == "Debug":
+        # MXU 调试版不主动请求提升权限。绝不能从旧 release 目录兜底。
+        run(["pnpm", "install", "--frozen-lockfile"], cwd=mxu_root)
+        run(["pnpm", "tauri", "build", "--debug", "--no-bundle"], cwd=mxu_root)
+        executable = mxu_root / "src-tauri" / "target" / "debug" / mxu_exe_name()
+        if not executable.is_file():
+            raise FileNotFoundError(f"MXU debug build output not found: {executable}")
+        return executable
     run(["pnpm", "install"], cwd=mxu_root)
     run(["pnpm", "tauri", "build"], cwd=mxu_root)
-    candidates = list((mxu_root / "src-tauri" / "target").rglob(mxu_exe_name()))
+    candidates = [p for p in (mxu_root / "src-tauri" / "target").rglob(mxu_exe_name())
+                  if p.parent.name == "release"]
     if not candidates:
         raise FileNotFoundError("MXU build output not found")
     return candidates[0]
@@ -523,7 +532,11 @@ def main() -> None:
     parser.add_argument("--skip-mxu", action="store_true")
     parser.add_argument("--skip-cli", action="store_true")
     parser.add_argument("--portable", action="store_true", help="Only create Windows x64 MXU folder and zip in dist/")
+    parser.add_argument("--debug-mxu", action="store_true",
+                        help="Build the portable GUI from MXU debug sources; never reuse or download a release")
     args = parser.parse_args()
+    if args.debug_mxu and (not args.portable or args.mxu_install or args.build_mxu or args.download_mxu or args.skip_mxu):
+        parser.error("--debug-mxu requires --portable and excludes other MXU sources and --skip-mxu")
     if args.portable:
         if detect_mxu_release_asset()[0] != "MXU-win-x86_64-" or args.skip_mxu or args.config != "Release":
             parser.error("--portable requires Windows x64, Release and MXU")
@@ -542,7 +555,11 @@ def main() -> None:
         raise SystemExit(2)
 
     mxu_path = None
-    if args.mxu_install:
+    if args.debug_mxu:
+        mxu_path = build_mxu_from_source("Debug")
+        if mxu_path is None:
+            parser.error("--debug-mxu requires third_party/MXU, pnpm and Rust (cargo); no release fallback")
+    elif args.mxu_install:
         mxu_candidate = args.mxu_install.resolve()
         if mxu_candidate.is_dir():
             mxu_path = mxu_candidate / mxu_exe_name()
