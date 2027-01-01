@@ -11,6 +11,20 @@ MaaFramework 源码 submodule
   -> build_and_install.py 生成 install / install-mxu / install-cli
 ```
 
+## 便携构建
+
+Windows x64，先按下文准备 Release 运行库、编译环境、两个子模块和可信的 MXU 客户端。仓库根目录执行：
+
+```powershell
+python tools/build_and_install.py --portable --maafw-install build/maafw-install --mxu-install deps/mxu/mxu.exe --version v0.1.0-rc.2
+python tools/run_task.py --install dist/MaaPCR-win-x86_64-v0.1.0-rc.2-MXU --check
+python -B -m unittest discover -s tools/tests
+```
+
+`dist/` 下生成独立目录和同名 ZIP，不重建 `install*`，同名产物已存在时换版本号。
+仅打包示例配置和架构，不从旧目录迁移账号。以干净源码打包，勿把运行过的目录重新压缩发给别人。
+普通构建（不带 `--portable`）会清空对应安装目录，重建前请另存个人配置。
+
 ## 1. 构建产物说明
 
 ### 1.1 `install/`
@@ -44,8 +58,7 @@ install/
 install-mxu/
 ├── MaaPCR.exe
 ├── interface.json
-├── maafw/
-├── agent/cpp-agent.exe
+├── maafw/  # 含 cpp-agent.exe 与运行库
 ├── resource/
 ├── tasks/
 ├── config/
@@ -56,7 +69,25 @@ install-mxu/
 
 ### 1.3 `install-cli/`
 
-`install-cli/` 当前是 MaaPiCli 风格预留目录，会复制项目文件和 MaaFramework runtime，但还没有额外封装独立 CLI 启动器。
+`install-cli/` 生成可直接运行的 MaaPiCli 目录：运行时平铺在根目录（MaaPiCli 以
+`MaaUtils.dll` 所在目录作为项目根），并跳过 `bin/msvc-debug`：
+
+```text
+install-cli/
+├── MaaPiCli.exe
+├── interface.json
+├── MaaFramework.dll
+├── MaaUtils.dll / MaaToolkit.dll / ...
+├── MaaAgentBinary/
+├── agent/cpp-agent.exe
+├── resource/
+├── tasks/
+├── config/
+└── python-tools/
+```
+
+打包脚本还会在 Windows 下为 `interface.json` 的 `agent.child_exec` 自动补 `.exe` 后缀
+（MaaPiCli 不会自动补全）。
 
 ## 2. 初始化 submodule
 
@@ -186,6 +217,14 @@ install-cli/
 ```
 
 如果没有提供 MXU，`install-mxu/` 中不会有 `MaaPCR.exe`，脚本会输出提示。
+
+打包后做离线自检与任务列表确认（不连接设备）；`--no-agent` 可跳过 Agent 仅检查资源：
+
+```powershell
+python tools\run_task.py --install install-cli --check
+python tools\run_task.py --install install-cli --check --no-agent
+python tools\run_task.py --install install-cli --list
+```
 
 ### 4.3 使用外部 MaaFramework runtime
 
@@ -348,3 +387,6 @@ python tools\build_and_install.py --maafw-install build\maafw-install --skip-mxu
 - MaaFramework 可构建安装到 `build/maafw-install`；
 - `cpp-agent.exe` 可完成链接；
 - 基础 `install/` 可生成。
+
+完整打包后可用 `python tools\verify.py`、`python tools\verify_pipeline.py` 与
+`python tools\run_task.py --install install-cli --check` 验收。

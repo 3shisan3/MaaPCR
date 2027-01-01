@@ -3,6 +3,7 @@
         {
             "name": "BuyStamina",
             "label": "宝石买体力",
+            "description": "此任务会确认购买并消耗宝石，请单独按需添加。",
             "entry": "PCRBuyStaminaMain",
             "group": [
                 "shop"

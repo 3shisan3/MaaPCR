@@ -2,7 +2,8 @@
     "task": [
         {
             "name": "DailyFull",
-            "label": "完整日常（涵盖大部分日常操作）",
+            "label": "完整日常（含扫荡、商店和强化）",
+            "description": "会消耗体力、货币和强化材料，部分子任务失败后仍会继续。宝石买体力已拆为独立任务。",
             "entry": "PCRDailyFullMain",
             "group": [
                 "daily"
@@ -27,7 +28,6 @@
                 "PCRRelicMain",
                 "PCRTempleMain",
                 "PCRShopBuyMain",
-                "PCRBuyStaminaMain",
                 "PCRArenaMain",
                 "PCRPrincessArenaMain",
                 "PCRGuildBattleLikeMain",

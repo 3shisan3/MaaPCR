@@ -8,6 +8,13 @@ install-*/
 logs/
 debug/
 cache/
+/.env
+/.secrets/
+/config/accounts/*
+!/config/accounts/example.json
+/config/maa_pi_config.json
+/config/mxu-*.json
+/ops/local-*/
 
 # MaaFramework/MXU runtime drops; keep README placeholders
 /deps/**

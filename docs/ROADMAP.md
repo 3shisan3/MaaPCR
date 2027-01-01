@@ -75,7 +75,8 @@
 
 | 任务 | 说明 |
 |---|---|
-| DailyFull | 一键完整日常，SubTask 串起 22 个子任务 |
+| CheckHome | 只识别游戏主页，不点击 |
+| DailyFull | 串联 21 个子任务，包含商店和强化，不含宝石买体力 |
 
 ### 关键机制
 
@@ -144,7 +145,7 @@ python tools\diff_against_rino.py --only coverage  # 与 Rino 上游覆盖率比
    或在提供 MXU 后双击 install-mxu/MaaPCR.exe
    ```
 
-验收：执行 `DailyFull`，看到 C++ Agent 输出 `PCRLogin/PCRDailyReward/PCRShopBuy/PCRSweep` 日志。
+首次验收：先用 `--check` 验证 Agent 连接，再单独执行 `CheckHome`。不以消耗资源的 `DailyFull` 作为冒烟测试。
 
 ---
 

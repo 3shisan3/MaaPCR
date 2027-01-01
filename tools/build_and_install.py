@@ -4,7 +4,8 @@
 支持产物：
 - install/：基础 ProjectInterface 目录，可由 MaaX 手动加载。
 - install-mxu/：MXU 单文件客户端目录，双击 MaaPCR.exe 启动 GUI。
-- install-cli/：MaaPiCli 风格目录，预留给命令行版本。
+- install-cli/：运行库平铺的 MaaPiCli 目录。
+- --portable：仅生成 dist/ 下的 Windows x64 MXU 便携目录和 ZIP。
 """
 
 from __future__ import annotations
@@ -13,9 +14,11 @@ import argparse
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import tarfile
+import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -103,7 +106,7 @@ def build_cpp_agent(maafw_install: Path, generator: str | None, config: str) -> 
     candidates = list(build_dir.rglob(exe_name))
     if not candidates:
         raise FileNotFoundError(f"cpp-agent build output not found under {build_dir}")
-    return candidates[0]
+    return next((p for p in candidates if p.parent.name == config), candidates[0])
 
 
 PI_FRAGMENT_KEYS = {"task", "option", "preset", "group", "pretask", "global_option", "setting"}
@@ -143,19 +146,28 @@ def sync_tasks_and_pipelines(assets_tasks: Path, dst_tasks: Path, dst_pipeline: 
             out_pipe.write_text(json.dumps(pipe_part, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
 
 
-def copy_common_project_files(dst: Path) -> None:
+CONFIG_FILES = ("accounts/example.json", "battle/axis.schema.json", "battle/example.json")
+
+
+def copy_common_project_files(dst: Path, portable: bool = False) -> None:
     assets = ROOT / "assets"
     shutil.copy2(assets / "interface.json", dst / "interface.json")
     copytree(assets / "resource", dst / "resource")
     sync_tasks_and_pipelines(assets / "tasks", dst / "tasks", dst / "resource" / "pipeline")
     if (assets / "logo.png").exists():
         shutil.copy2(assets / "logo.png", dst / "logo.png")
-    if (ROOT / "README.md").exists():
+    if portable:
+        shutil.copy2(ROOT / "docs/QUICKSTART.md", dst / "README.md")
+    elif (ROOT / "README.md").exists():
         shutil.copy2(ROOT / "README.md", dst / "README.md")
     if (ROOT / "LICENSE").exists():
         shutil.copy2(ROOT / "LICENSE", dst / "LICENSE")
-    if (ROOT / "config").exists():
-        copytree(ROOT / "config", dst / "config")
+    for rel in CONFIG_FILES:
+        target = dst / "config" / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / "config" / rel, target)
+    if portable:
+        return
     python_tools = ROOT / "agent" / "python-tools"
     if python_tools.exists():
         copytree(python_tools, dst / "python-tools")
@@ -170,6 +182,9 @@ def update_interface_for_build(dst: Path, version: str, title: str | None = None
     if mirrorchyan_rid:
         data["mirrorchyan_rid"] = mirrorchyan_rid
     normalize_agent_exec(data)
+    # Windows 子进程优先从自身所在目录解析 DLL，不依赖 MXU 修改 PATH。
+    if (dst / "maafw/cpp-agent.exe").is_file():
+        data["agent"][0]["child_exec"] = "maafw/cpp-agent.exe"
     interface_path.write_text(json.dumps(data, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
 
 
@@ -223,6 +238,8 @@ def copy_maafw_bin(dst: Path, maafw_install: Path, flatten: bool = False) -> Non
             shutil.copy2(item, target)
     if share_agent.exists():
         copytree(share_agent, target_dir / "MaaAgentBinary")
+    # v5.12.2 会把不存在的 plugins 路径当成待加载的 DLL。
+    (target_dir / "plugins").mkdir(exist_ok=True)
 
 
 def install_maafw_to(dst: Path, maafw_install: Path) -> None:
@@ -394,10 +411,11 @@ def install_mxu(
     saved_mxu_cfg = existing_mxu_cfg.read_bytes() if existing_mxu_cfg.exists() else None
 
     ensure_clean_dir(INSTALL_MXU)
-    (INSTALL_MXU / "agent").mkdir()
     copy_common_project_files(INSTALL_MXU)
-    shutil.copy2(cpp_agent, INSTALL_MXU / "agent" / cpp_agent.name)
     install_maafw_to(INSTALL_MXU, maafw_install)
+    agent_dir = INSTALL_MXU / ("maafw" if os.name == "nt" else "agent")
+    agent_dir.mkdir(exist_ok=True)
+    shutil.copy2(cpp_agent, agent_dir / cpp_agent.name)
     update_interface_for_build(INSTALL_MXU, version, title=f"MaaPCR {version}", mirrorchyan_rid="MaaPCR-MXU")
     if saved_mxu_cfg is not None:
         (INSTALL_MXU / "config").mkdir(parents=True, exist_ok=True)
@@ -425,6 +443,71 @@ def explain_maafw_source(maafw_source: Path) -> None:
     print("Platform:", platform.platform())
 
 
+PORTABLE_DLLS = (
+    "MaaFramework", "MaaUtils", "MaaToolkit", "MaaAgentClient", "MaaAgentServer",
+    "MaaAdbControlUnit", "MaaWin32ControlUnit", "MaaCustomControlUnit",
+    "MaaGamepadControlUnit", "MaaRecordControlUnit", "MaaReplayControlUnit",
+    "DirectML", "fastdeploy_ppocr_maa", "onnxruntime_maa", "opencv_world4_maa", "ViGEmClient",
+)
+
+
+def portable_target(version: str) -> Path:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,63}", version) or ".." in version:
+        raise ValueError("Invalid portable version")
+    dst = ROOT / "dist" / f"MaaPCR-win-x86_64-{version}-MXU"
+    for path in (dst, Path(f"{dst}.zip")):
+        if os.path.lexists(path):
+            raise FileExistsError(path)
+    return dst
+
+
+def package_portable(dst: Path, cpp: Path, fw: Path, mxu: Path | None, args: argparse.Namespace) -> None:
+    dst.parent.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dst.parent) as temp:
+        stage = Path(temp) / dst.name
+        stage.mkdir()
+        if not install_mxu_executable(stage, mxu, args.build_mxu, args.download_mxu, args.config):
+            raise FileNotFoundError("MXU required for --portable")
+        copy_common_project_files(stage, portable=True)
+        runtime = stage / "maafw"
+        (runtime / "plugins").mkdir(parents=True)
+        shutil.copy2(cpp, runtime / "cpp-agent.exe")
+        update_interface_for_build(stage, args.version, title=f"MaaPCR {args.version}")
+        for name in PORTABLE_DLLS:
+            shutil.copy2(fw / "bin" / f"{name}.dll", runtime)
+        binary = fw / "share/MaaAgentBinary"
+        for rel in ("LICENSE", "maatouch/universal/maatouch", *binary.glob("minitouch/*/minitouch")):
+            source = binary / rel
+            target = runtime / "MaaAgentBinary" / source.relative_to(binary)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+        for name, license_name in (("MXU", "LICENSE"), ("MaaFramework", "LICENSE.md")):
+            folder = Path("third_party") / name
+            (stage / folder).mkdir(parents=True)
+            shutil.copy2(ROOT / folder / license_name, stage / folder / "LICENSE")
+
+        data = json.loads((stage / "interface.json").read_text(encoding="utf-8"))
+        required = ["logo.png", "LICENSE", "MaaPCR.exe", data["agent"][0]["child_exec"], *data["import"]]
+        required.extend(f"resource/model/ocr/{name}" for name in ("det.onnx", "rec.onnx", "keys.txt"))
+        for rel in required:
+            path = stage / rel
+            if not path.resolve().is_relative_to(stage.resolve()) or not path.is_file() or not path.stat().st_size:
+                raise FileNotFoundError(path)
+        if not any((stage / "resource/pipeline").glob("tasks_*.json")):
+            raise FileNotFoundError("Missing task pipelines")
+
+        archive = Path(temp) / f"{dst.name}.zip"
+        with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED) as output:
+            output.write(runtime / "plugins", f"{dst.name}/maafw/plugins/")
+            for path in sorted(stage.rglob("*")):
+                if path.is_file():
+                    output.write(path, path.relative_to(temp))
+        # Windows rename refuses existing targets.
+        stage.rename(dst)
+        archive.rename(f"{dst}.zip")
+    print("Portable MXU generated:", dst)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--maafw-install", type=Path, help="Built MaaFramework install directory containing bin/, lib/ and share/")
@@ -439,7 +522,16 @@ def main() -> None:
     parser.add_argument("--skip-build", action="store_true", help="Reuse existing cpp-agent executable without invoking CMake")
     parser.add_argument("--skip-mxu", action="store_true")
     parser.add_argument("--skip-cli", action="store_true")
+    parser.add_argument("--portable", action="store_true", help="Only create Windows x64 MXU folder and zip in dist/")
     args = parser.parse_args()
+    if args.portable:
+        if detect_mxu_release_asset()[0] != "MXU-win-x86_64-" or args.skip_mxu or args.config != "Release":
+            parser.error("--portable requires Windows x64, Release and MXU")
+        dst = portable_target(args.version)
+        for path in (args.mxu_install, args.maafw_install):
+            if path and path.resolve().is_relative_to(ROOT) and path.resolve() != ROOT:
+                if path.resolve().relative_to(ROOT).parts[0].lower().startswith("install"):
+                    parser.error("--portable cannot use install* inputs")
 
     maafw_install = args.maafw_install.resolve() if args.maafw_install else detect_deps_maafw()
     if not maafw_install:
@@ -463,9 +555,14 @@ def main() -> None:
         candidates = list((BUILD / "cpp-agent").rglob(exe_name))
         if not candidates:
             raise FileNotFoundError(f"--skip-build specified but {exe_name} not found under {BUILD / 'cpp-agent'}")
-        cpp_agent = candidates[0]
+        cpp_agent = next((p for p in candidates if p.parent.name == args.config), candidates[0])
     else:
         cpp_agent = build_cpp_agent(maafw_install, args.generator, args.config)
+    if args.portable:
+        if "Debug" in cpp_agent.parts:
+            parser.error("--portable requires a Release agent")
+        package_portable(dst, cpp_agent, maafw_install, mxu_path, args)
+        return
     install_basic(cpp_agent, maafw_install, args.version)
 
     if not args.skip_mxu:

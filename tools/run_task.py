@@ -90,10 +90,11 @@ def load_interface_tasks(install_dir: Path) -> dict[str, dict]:
         tasks[t["name"]] = t
     for imp in data.get("import", []):
         p = install_dir / imp
-        if p.exists():
-            sub = json.loads(p.read_text(encoding="utf-8-sig"))
-            for t in sub.get("task", []):
-                tasks[t["name"]] = t
+        if not p.is_file():
+            raise FileNotFoundError(f"缺少任务文件: {p}")
+        sub = json.loads(p.read_text(encoding="utf-8-sig"))
+        for t in sub.get("task", []):
+            tasks[t["name"]] = t
     return tasks
 
 
@@ -107,23 +108,35 @@ class MaaSession:
         config_json: str | None = None,
         verbose: bool = True,
     ):
-        self.install_dir = install_dir
+        self.install_dir = install_dir = install_dir.resolve()
         self.maafw_dir = install_dir / "maafw"
+        if not (self.maafw_dir / "MaaFramework.dll").is_file():
+            self.maafw_dir = install_dir
         self.adb_path = adb_path
         self.address = address
         self.config_json = config_json
         self.log_dir = log_dir
         self.verbose = verbose
 
-        if os.name == "nt":
-            os.add_dll_directory(str(self.maafw_dir))
-            os.environ["PATH"] = str(self.maafw_dir) + os.pathsep + os.environ.get("PATH", "")
+        self._dll_dir = os.add_dll_directory(str(self.maafw_dir)) if os.name == "nt" else None
+        try:
+            self.fw = ctypes.CDLL(str(self.maafw_dir / "MaaFramework.dll"))
+            self.ac = ctypes.CDLL(str(self.maafw_dir / "MaaAgentClient.dll"))
+            self.tk = ctypes.CDLL(str(self.maafw_dir / "MaaToolkit.dll"))
+            self._bind_signatures()
+        except Exception:
+            if self._dll_dir:
+                self._dll_dir.close()
+            raise
 
-        self.fw = ctypes.CDLL(str(self.maafw_dir / "MaaFramework.dll"))
-        self.ac = ctypes.CDLL(str(self.maafw_dir / "MaaAgentClient.dll"))
-        self.tk = ctypes.CDLL(str(self.maafw_dir / "MaaToolkit.dll"))
-        self._bind_signatures()
+        self.res = None
+        self.ctrl = None
+        self.tasker = None
+        self.client = None
+        self.agent_proc: subprocess.Popen | None = None
+        self._sink_cb = None
 
+    def _prepare_device(self, display_id: int | None = None) -> None:
         if not self.adb_path or not self.address or self.config_json is None:
             discovered = self._discover_device(self.address)
             if discovered:
@@ -136,16 +149,17 @@ class MaaSession:
         if not self.adb_path:
             self.adb_path = find_adb(None)
         if not self.address:
-            self.address = "127.0.0.1:16384"
+            raise RuntimeError("未发现设备，请指定 --address")
         if self.config_json is None:
             self.config_json = "{}"
-
-        self.res = None
-        self.ctrl = None
-        self.tasker = None
-        self.client = None
-        self.agent_proc: subprocess.Popen | None = None
-        self._sink_cb = None
+        if display_id is not None:
+            cfg = json.loads(self.config_json)
+            mumu = cfg.get("extras", {}).get("mumu", {})
+            if not mumu.get("enable"):
+                raise ValueError("--display-id 需要匹配的 MuMu 设备配置")
+            mumu["display_id"] = display_id
+            self.config_json = json.dumps(cfg)
+            print("警告：已透传 display_id，但 MaaFramework 5.12.2 的 MuMu 后端会忽略该字段", file=sys.stderr)
 
     def _discover_device(self, preferred_address: str | None) -> tuple[str, str, str, str] | None:
         tk = self.tk
@@ -155,18 +169,17 @@ class MaaSession:
             n = tk.MaaToolkitAdbDeviceListSize(lst)
             if n == 0:
                 return None
-            picked = None
+            if not preferred_address and n > 1:
+                raise RuntimeError("发现多个设备，请指定 --address")
             for i in range(n):
                 dev = tk.MaaToolkitAdbDeviceListAt(lst, i)
                 name = tk.MaaToolkitAdbDeviceGetName(dev).decode("utf-8", errors="replace")
                 adb = tk.MaaToolkitAdbDeviceGetAdbPath(dev).decode("utf-8", errors="replace")
                 addr = tk.MaaToolkitAdbDeviceGetAddress(dev).decode("utf-8", errors="replace")
                 cfg = tk.MaaToolkitAdbDeviceGetConfig(dev).decode("utf-8", errors="replace")
-                if preferred_address and addr == preferred_address:
+                if not preferred_address or addr == preferred_address:
                     return (name, adb, addr, cfg)
-                if picked is None:
-                    picked = (name, adb, addr, cfg)
-            return picked
+            return None
         finally:
             tk.MaaToolkitAdbDeviceListDestroy(lst)
 
@@ -305,7 +318,8 @@ class MaaSession:
             f.argtypes = [vp]
             f.restype = cp
 
-    def start(self, with_agent: bool = True, save_draw: bool = False) -> None:
+    def start(self, with_agent: bool = True, save_draw: bool = False, *,
+              check_tasks: dict | None = None, display_id: int | None = None) -> None:
         self.log_dir.mkdir(parents=True, exist_ok=True)
         log_b = str(self.log_dir).encode("utf-8")
         self.fw.MaaGlobalSetOption(MAA_GLOBAL_LOG_DIR, ctypes.c_char_p(log_b), len(log_b))
@@ -319,6 +333,8 @@ class MaaSession:
         print(f"[MaaPCR] MaaFramework {self.fw.MaaVersion().decode()}")
 
         self.res = self.fw.MaaResourceCreate()
+        if not self.res:
+            raise RuntimeError("创建资源失败")
         res_path = str(self.install_dir / "resource").encode("utf-8")
         rid = self.fw.MaaResourcePostBundle(self.res, res_path)
         st = self.fw.MaaResourceWait(self.res, rid)
@@ -326,24 +342,46 @@ class MaaSession:
             raise RuntimeError(f"资源加载失败 (status={st}): {res_path.decode()}")
 
         node_list = self.fw.MaaStringListBufferCreate()
-        self.fw.MaaResourceGetNodeList(self.res, node_list)
-        node_cnt = self.fw.MaaStringListBufferSize(node_list)
-        self.fw.MaaStringListBufferDestroy(node_list)
-        print(f"[MaaPCR] 资源加载成功: {node_cnt} 个 pipeline 节点")
+        try:
+            if not node_list or not self.fw.MaaResourceGetNodeList(self.res, node_list):
+                raise RuntimeError("读取节点列表失败")
+            node_cnt = self.fw.MaaStringListBufferSize(node_list)
+            print(f"[MaaPCR] 资源加载成功: {node_cnt} 个 pipeline 节点")
+            if check_tasks is not None:
+                nodes = {
+                    self.fw.MaaStringBufferGet(self.fw.MaaStringListBufferAt(node_list, i)).decode()
+                    for i in range(node_cnt)
+                }
+                missing = [name for name, task in check_tasks.items() if task.get("entry") not in nodes]
+                if not check_tasks or missing:
+                    raise RuntimeError(f"任务列表为空或入口缺失: {missing}")
+        finally:
+            self.fw.MaaStringListBufferDestroy(node_list)
 
         if with_agent:
             ident = f"maapcr-{uuid.uuid4().hex[:8]}"
             ident_buf = self.fw.MaaStringBufferCreate()
-            self.fw.MaaStringBufferSet(ident_buf, ident.encode("utf-8"))
-            self.client = self.ac.MaaAgentClientCreateV2(ident_buf)
-            self.fw.MaaStringBufferDestroy(ident_buf)
-            self.ac.MaaAgentClientSetTimeout(self.client, 15000)
-            self.ac.MaaAgentClientBindResource(self.client, self.res)
+            try:
+                if not ident_buf or not self.fw.MaaStringBufferSet(ident_buf, ident.encode()):
+                    raise RuntimeError("创建代理标识失败")
+                self.client = self.ac.MaaAgentClientCreateV2(ident_buf)
+            finally:
+                self.fw.MaaStringBufferDestroy(ident_buf)
+            if not self.client or not self.ac.MaaAgentClientSetTimeout(self.client, 15000):
+                raise RuntimeError("初始化代理客户端失败")
+            if not self.ac.MaaAgentClientBindResource(self.client, self.res):
+                raise RuntimeError("代理绑定资源失败")
 
-            agent_exe = self.install_dir / "agent" / "cpp-agent.exe"
+            agent_exe = self.install_dir / "maafw" / "cpp-agent.exe"
+            env = None
+            if not agent_exe.is_file():
+                # 兼容旧包及平铺 CLI；新 MXU 包必须能在原始环境下启动。
+                agent_exe = self.install_dir / "agent" / "cpp-agent.exe"
+                env = dict(os.environ, PATH=str(self.maafw_dir) + os.pathsep + os.environ.get("PATH", ""))
             self.agent_proc = subprocess.Popen(
                 [str(agent_exe), ident],
                 cwd=str(self.install_dir),
+                env=env,
                 stdout=sys.stdout,
                 stderr=sys.stderr,
             )
@@ -351,6 +389,11 @@ class MaaSession:
                 raise RuntimeError("连接 cpp-agent.exe 失败")
             print(f"[MaaPCR] cpp-agent 已连接 (id={ident})")
 
+        if check_tasks is not None:
+            print(f"[MaaPCR] 检查通过: {len(check_tasks)} 个任务入口，未访问设备")
+            return
+
+        self._prepare_device(display_id)
         agent_bin = str(self.maafw_dir / "MaaAgentBinary").encode("utf-8")
         use_extras = "extras" in self.config_json
         screencap_method = (1 << 6) if use_extras else MAA_SCREENCAP_DEFAULT
@@ -561,8 +604,12 @@ class MaaSession:
             try:
                 self.agent_proc.wait(timeout=3)
             except subprocess.TimeoutExpired:
-                self.agent_proc.terminate()
+                self.agent_proc.kill()
+                self.agent_proc.wait()
             self.agent_proc = None
+        if self._dll_dir:
+            self._dll_dir.close()
+            self._dll_dir = None
 
 
 def main() -> int:
@@ -571,6 +618,7 @@ def main() -> int:
     parser.add_argument("--adb", help="adb.exe 路径（默认由 MaaToolkit 自动发现）")
     parser.add_argument("--address", help="ADB 设备地址（默认自动发现，如 127.0.0.1:16384）")
     parser.add_argument("--display-id", type=int, help="MuMu 多屏模式指定 display_id")
+    parser.add_argument("--check", action="store_true", help="离线检查资源、任务入口和代理，不访问设备")
     parser.add_argument("--list", action="store_true", help="列出所有已注册任务")
     parser.add_argument("--screencap", type=Path, help="截取当前 1280x720 画面并保存为 PNG")
     parser.add_argument("--ocr", nargs="?", const="full", help="对当前画面运行 OCR，可选 x,y,w,h")
@@ -578,11 +626,21 @@ def main() -> int:
     parser.add_argument("--task", help="执行任务名（interface.json 中定义）或直接传 pipeline 入口节点名")
     parser.add_argument("--override", help="JSON 格式 pipeline_override")
     parser.add_argument("--timeout", type=float, default=120.0, help="任务超时秒数（默认 120）")
-    parser.add_argument("--no-agent", action="store_true", help="不启动 cpp-agent（仅纯截屏/OCR/probe 时可用）")
+    parser.add_argument("--no-agent", action="store_true", help="不启动 cpp-agent")
     parser.add_argument("--save-draw", action="store_true", help="保存 MaaFramework 识别绘制图")
     parser.add_argument("--log-dir", type=Path, default=ROOT / "logs" / "cli-debug", help="日志目录")
     args = parser.parse_args()
 
+    if args.check and (args.list or args.probe or args.task is not None or args.screencap or args.ocr is not None):
+        parser.error("--check 不可与其他操作组合")
+    try:
+        return _run(args)
+    except Exception as exc:
+        print(f"[MaaPCR] 错误: {exc}", file=sys.stderr)
+        return 1
+
+
+def _run(args: argparse.Namespace) -> int:
     install_dir = args.install.resolve()
     tasks = load_interface_tasks(install_dir)
 
@@ -593,12 +651,11 @@ def main() -> int:
 
     need_agent = bool(args.task) and not args.no_agent
     session = MaaSession(install_dir, args.adb, args.address, args.log_dir)
-    if args.display_id is not None:
-        cfg = json.loads(session.config_json or "{}")
-        cfg.setdefault("extras", {}).setdefault("mumu", {})["display_id"] = args.display_id
-        session.config_json = json.dumps(cfg)
     try:
-        session.start(with_agent=need_agent, save_draw=args.save_draw)
+        if args.check:
+            session.start(with_agent=not args.no_agent, check_tasks=tasks)
+            return 0
+        session.start(with_agent=need_agent, save_draw=args.save_draw, display_id=args.display_id)
 
         if args.screencap:
             _, w, h = session.screencap(args.screencap)

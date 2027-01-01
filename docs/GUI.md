@@ -1,5 +1,7 @@
 # MaaPCR 图形界面方案
 
+普通用户请直接阅读[便携包首次使用](QUICKSTART.md)；生成独立 ZIP 见[便携构建](BUILD.md#便携构建)。以下是开发用安装目录。
+
 MaaPCR 当前不自研 GUI。它通过 MaaFramework 通用客户端提供界面，例如 MaaX、MXU、MaaPiCli 或其他兼容 ProjectInterfaceV2 的客户端。
 
 ## 1. 三类安装目录
@@ -9,7 +11,7 @@ MaaPCR 当前不自研 GUI。它通过 MaaFramework 通用客户端提供界面�
 ```text
 install/       # 基础 ProjectInterface 项目包，不包含 GUI exe
 install-mxu/   # MXU GUI 目录，提供 MXU 时包含 MaaPCR.exe
-install-cli/   # MaaPiCli 风格预留目录
+install-cli/   # MaaPiCli CLI 目录（runtime 平铺）
 ```
 
 ## 2. `install/`：基础项目包
@@ -47,8 +49,7 @@ MaaX / MaaPiCli / MXU
 install-mxu/
 ├── MaaPCR.exe
 ├── interface.json
-├── maafw/
-├── agent/cpp-agent.exe
+├── maafw/  # 含 cpp-agent.exe 与运行库
 ├── resource/
 ├── tasks/
 ├── config/
@@ -123,13 +124,14 @@ python tools\build_and_install.py --maafw-install build\maafw-install --download
 
 ## 5. `install-cli/`：可直接运行的 CLI 目录
 
-`install-cli/` 生成 MaaPiCli 风格项目目录：
+`install-cli/` 生成 MaaPiCli 项目目录：
 
 ```text
 install-cli/
 ├── MaaPiCli.exe        # 双击或在命令行运行
 ├── interface.json
 ├── MaaFramework.dll    # 运行时 DLL 与 interface.json 同级
+├── MaaUtils.dll / MaaToolkit.dll / ...
 ├── MaaAgentBinary/
 ├── agent/cpp-agent.exe
 ├── resource/
@@ -141,6 +143,19 @@ install-cli/
 > MaaPiCli 以 `MaaUtils.dll` 所在目录作为项目根（`library_dir`），所以运行时文件
 > 必须和 `interface.json` 放在同一层。这正是 `install-cli/` 与 `install/` 的
 > 区别：后者把运行时放进 `maafw/` 子目录，供 MXU 这类自带 runtime 的客户端加载。
+> 打包时会跳过 `bin/msvc-debug`，并为 Windows `agent.child_exec` 补 `.exe` 后缀。
+
+首次启动前可离线自检（不连接设备）：
+
+```powershell
+python tools\run_task.py --install install-cli --check              # 资源 + Agent
+python tools\run_task.py --install install-cli --check --no-agent   # 跳过 Agent，仅检查资源
+python tools\run_task.py --install install-cli --list               # 列出全部任务
+python tools\run_task.py --install install-cli --probe PCRHomeGuard --no-agent  # 只读识别
+```
+
+只读探针会连接模拟器但只截屏识别、不点击；显式设备与安全边界见仓库根
+[`README.md`](../README.md) 第 3 节 Step 7。
 
 运行方式：
 
@@ -174,11 +189,15 @@ install/interface.json
 python tools\build_and_install.py --maafw-install build\maafw-install --mxu-install <path-to-mxu.exe>
 ```
 
-然后运行：
+然后双击或运行：
 
-```text
-install-mxu/MaaPCR.exe
+```powershell
+.\install-mxu\MaaPCR.exe
 ```
+
+若 `install-mxu\` 中没有 `MaaPCR.exe`，检查 MXU 来源：放入 `deps\mxu\mxu.exe`、
+传 `--mxu-install <path>`、`--build-mxu` 或 `--download-mxu` 后重新打包。
+首次启动、显式设备与只读 probe 排障同 `install-cli\`，见上文第 5 节与 README。
 
 ## 7. 和 M9A / MaaEnd 的关系
 

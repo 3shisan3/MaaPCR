@@ -811,7 +811,7 @@ RecognizeA -> ClickA -> RecognizeB -> ClickC -> CheckD -> ClickE / Skip
 1. 构建 MaaFramework install；
 2. `python tools/build_and_install.py --maafw-install <dir>`；
 3. MaaX 加载 `install/interface.json`；
-4. 执行 `DailyFull`，确认 C++ 回调有日志。
+4. 运行 `python tools/run_task.py --install install --check` 验证 Agent，再在客户端单独运行 `CheckHome`，不要用有消费操作的 `DailyFull` 做冒烟测试。
 
 ### 阶段 1：模板和基础导航
 
