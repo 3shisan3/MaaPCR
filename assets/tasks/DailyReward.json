@@ -60,6 +60,8 @@
         "post_delay": 2000,
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleRunAll",
             "PCRScheduleOpenIcon"
         ]
@@ -70,6 +72,8 @@
         "action": "Click",
         "post_delay": 3000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleRunAll"
         ]
     },
@@ -82,6 +86,8 @@
         "action": "Click",
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleDoneCheck",
             "PCRScheduleEventLoop"
         ]
@@ -95,6 +101,8 @@
         "post_delay": 1000,
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleLeave"
         ]
     },
@@ -105,6 +113,7 @@
         "rate_limit": 100,
         "next": [
             "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleDungeonSweep",
             "PCRScheduleDungeonFail",
             "PCRScheduleManaAdventure",
@@ -117,25 +126,29 @@
             "daily/mana_buy.png",
             "daily/mana_buy.jz.png"
         ],
-        "post_delay": 1000,
-        "timeout": 60000,
-        "next": [
-            "PCRScheduleBuyManaConfirmGem"
-        ]
+        "action": "StopTask"
     },
-    "PCRScheduleBuyManaConfirmGem": {
-        "recognition": "DirectHit",
-        "action": "Click",
-        "target": [
-            539,
-            500,
-            1,
-            1
+    "PCRSchedulePaymentOCR": {
+        "recognition": "OCR",
+        "roi": [
+            120,
+            100,
+            1040,
+            570
         ],
-        "post_delay": 1000,
-        "next": [
-            "PCRScheduleEventLoop"
-        ]
+        "expected": [
+            "购买玛那",
+            "購買瑪那",
+            "买玛那",
+            "買瑪那",
+            "玛那购买",
+            "瑪那購買",
+            "宝石",
+            "寶石",
+            "ジュエル",
+            "マナ購入"
+        ],
+        "action": "StopTask"
     },
     "PCRScheduleDungeonFail": {
         "recognition": "TemplateMatch",
@@ -152,6 +165,8 @@
         ],
         "post_delay": 2000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleManaAdventure"
         ]
     },
@@ -171,37 +186,54 @@
         "post_delay": 2000,
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleDungeonSweepNext"
         ]
     },
     "PCRScheduleDungeonSweepNext": {
-        "recognition": "DirectHit",
-        "action": "Click",
-        "target": [
-            665,
-            648,
-            1,
-            1
+        "recognition": "OCR",
+        "roi": [
+            530,
+            600,
+            240,
+            90
         ],
+        "expected": [
+            "^下一步$",
+            "^下一页$",
+            "^下一頁$",
+            "^次へ$",
+            "^NEXT$"
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleDungeonSweepOk"
         ]
     },
     "PCRScheduleDungeonSweepOk": {
         "recognition": "OCR",
+        "roi": [
+            530,
+            600,
+            240,
+            90
+        ],
         "expected": [
-            "OK",
-            "确认"
+            "^OK$",
+            "^确认$",
+            "^確認$"
         ],
         "action": "Click",
-        "target": [
-            665,
-            648,
-            1,
-            1
-        ],
+        "post_delay": 2000,
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleManaAdventure"
         ]
     },
@@ -221,37 +253,54 @@
         "post_delay": 2000,
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleManaAdventureNext"
         ]
     },
     "PCRScheduleManaAdventureNext": {
-        "recognition": "DirectHit",
-        "action": "Click",
-        "target": [
-            636,
-            640,
-            1,
-            1
+        "recognition": "OCR",
+        "roi": [
+            530,
+            600,
+            240,
+            90
         ],
+        "expected": [
+            "^下一步$",
+            "^下一页$",
+            "^下一頁$",
+            "^次へ$",
+            "^NEXT$"
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleManaAdventureOk"
         ]
     },
     "PCRScheduleManaAdventureOk": {
         "recognition": "OCR",
+        "roi": [
+            530,
+            600,
+            240,
+            90
+        ],
         "expected": [
-            "OK",
-            "确认"
+            "^OK$",
+            "^确认$",
+            "^確認$"
         ],
         "action": "Click",
-        "target": [
-            636,
-            640,
-            1,
-            1
-        ],
+        "post_delay": 2000,
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleExpAdventure"
         ]
     },
@@ -271,37 +320,54 @@
         "post_delay": 2000,
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleExpAdventureNext"
         ]
     },
     "PCRScheduleExpAdventureNext": {
-        "recognition": "DirectHit",
-        "action": "Click",
-        "target": [
-            661,
-            648,
-            1,
-            1
+        "recognition": "OCR",
+        "roi": [
+            530,
+            600,
+            240,
+            90
         ],
+        "expected": [
+            "^下一步$",
+            "^下一页$",
+            "^下一頁$",
+            "^次へ$",
+            "^NEXT$"
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleExpAdventureOk"
         ]
     },
     "PCRScheduleExpAdventureOk": {
         "recognition": "OCR",
+        "roi": [
+            530,
+            600,
+            240,
+            90
+        ],
         "expected": [
-            "OK",
-            "确认"
+            "^OK$",
+            "^确认$",
+            "^確認$"
         ],
         "action": "Click",
-        "target": [
-            661,
-            648,
-            1,
-            1
-        ],
+        "post_delay": 2000,
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleTailLoop"
         ]
     },
@@ -311,6 +377,8 @@
         "timeout": 60000,
         "rate_limit": 100,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleGuildLike",
             "PCRScheduleClaim",
             "PCRScheduleTailLoop"
@@ -332,6 +400,8 @@
         "post_delay": 1000,
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleClaim"
         ]
     },
@@ -351,6 +421,8 @@
         "post_delay": 3000,
         "timeout": 60000,
         "next": [
+            "PCRScheduleBuyMana",
+            "PCRSchedulePaymentOCR",
             "PCRScheduleLeave"
         ]
     },
